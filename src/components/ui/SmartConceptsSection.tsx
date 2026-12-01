@@ -4,6 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { Check, MapPin, Pencil } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
 import BasePreciosRobustez from "./BasePreciosRobustez";
+import ConceptsComoFunciona from "./como-funciona/ConceptsComoFunciona";
 import DemoPlayer from "./DemoPlayer";
 
 const ACCENT = "#00D26A";
@@ -12,17 +13,17 @@ const FEATURES = [
     {
         icon: Check,
         title: "Configuración guiada",
-        body: "No hay que adivinar. Elige entre opciones predefinidas —tipo de obra, topografía, cimentación— y el sistema estructura todas las partidas necesarias automáticamente.",
+        body: "No hay que adivinar. Elige entre opciones predefinidas —tipo de obra, topografía, cimentación— y el sistema arma una propuesta de partidas para que la revises y completes.",
     },
     {
         icon: MapPin,
-        title: "Inteligencia de precios local",
-        body: "Nada de plantillas muertas. El sistema revisa el mercado de tu zona para ofrecerte un Análisis de Precios Unitarios realista y certero.",
+        title: "Precios ajustados a tu estado",
+        body: "Nada de plantillas muertas. Cada precio parte de una base de referencia, se ajusta a tu estado y trae un semáforo que te dice cuál revisar.",
     },
     {
         icon: Pencil,
-        title: "100% Editable y tuyo",
-        body: "El catálogo generado no está bloqueado. Añade partidas, edita precios y ajusta rendimientos en una interfaz limpia —sin perderte en celdas de Excel.",
+        title: "Editable y tuyo",
+        body: "Mientras lo revisas, añade partidas y edita cantidades y precios sin pelearte con Excel. Ya aprobado, lo cambias desde el chat con tu sí.",
     },
 ];
 
@@ -64,8 +65,8 @@ export default function SmartConceptsSection() {
                         De cero a un presupuesto <span style={{ color: ACCENT }}>exacto</span> en minutos.
                     </h2>
                     <p className="max-w-xl text-[15px] leading-relaxed text-white/45">
-                        Ya sea que subas tu catálogo en PDF o dejes que nuestra Inteligencia Artificial lo cree desde cero,{" "}
-                        <span className="font-medium text-white/65">seleccionando las características de tu proyecto con un clic.</span>
+                        Ya sea que subas tu catálogo (PDF, Excel o CSV) o dejes que nuestra Inteligencia Artificial lo cree desde cero,{" "}
+                        <span className="font-medium text-white/65">eligiendo las características de tu proyecto en unos clics.</span>
                     </p>
                 </motion.div>
 
@@ -103,17 +104,10 @@ export default function SmartConceptsSection() {
                 {/* Base de precios y comparativa (Luis 2026-11-24) */}
                 <BasePreciosRobustez />
 
-                {/* CTA */}
-                <div className="mt-12 flex justify-center">
-                    <a
-                        href="#bitacora"
-                        className="group inline-flex items-center gap-2 text-sm font-medium transition-colors"
-                        style={{ color: `${ACCENT}99` }}
-                    >
-                        Ver siguiente módulo
-                        <span className="transition-transform group-hover:translate-x-1">→</span>
-                    </a>
-                </div>
+                {/* Cómo funciona (2026-11-29, plan 8.1): de tus datos a tu
+                    catálogo, el precio de un muro paso a paso y de dónde viene
+                    cada precio. Textos y números en lib/comoFunciona/concepts.ts. */}
+                <ConceptsComoFunciona />
             </div>
         </section>
     );

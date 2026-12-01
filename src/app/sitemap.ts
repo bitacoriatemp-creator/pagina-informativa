@@ -57,13 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.7,
         },
         {
-            url: "https://bitacoria.com/el-problema",
-            lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 0.7,
-        },
-        {
-            url: "https://bitacoria.com/alcance-global",
+            // JC 2026-11-30: reemplaza a /el-problema y /alcance-global (redirigen aquí).
+            url: "https://bitacoria.com/como-funciona",
             lastModified: new Date(),
             changeFrequency: "monthly",
             priority: 0.7,

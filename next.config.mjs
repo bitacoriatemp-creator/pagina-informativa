@@ -22,6 +22,10 @@ const nextConfig = {
             { source: "/plataforma/:path*", destination: "/", permanent: false },
             // /planes es la página propia de precios; /pricing, su alias en inglés (308).
             { source: "/pricing", destination: "/planes", permanent: true },
+            // JC 2026-11-30: el problema y el mundo viven ahora en la página única
+            // /como-funciona, cada uno en su parte (308: se mudaron para siempre).
+            { source: "/el-problema", destination: "/como-funciona#el-problema", permanent: true },
+            { source: "/alcance-global", destination: "/como-funciona#donde-trabajamos", permanent: true },
             // Cuenta y producto viven en la app: el sitio solo vende y enlaza (307).
             { source: "/login", destination: `${APP_URL}/auth`, permanent: false },
             { source: "/app", destination: APP_URL, permanent: false },

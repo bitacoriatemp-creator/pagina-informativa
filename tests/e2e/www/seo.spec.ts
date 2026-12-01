@@ -27,8 +27,8 @@ const RUTAS_SITEMAP = [
     "/smart-calendar",
     "/smart-bim",
     "/smart-island",
-    "/el-problema",
-    "/alcance-global",
+    // JC 2026-11-30: /el-problema y /alcance-global viven ahora en /como-funciona (redirigen con 308).
+    "/como-funciona",
 ] as const;
 
 type Ruta = (typeof RUTAS_SITEMAP)[number];

@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { FolderPlus, Upload, MessageSquareText, type LucideIcon } from "lucide-react";
 import LogoMenu from "./LogoMenu";
 import { useAccount, clearStoredAccount } from "@/lib/account";
 import { AccountRowMobile } from "./AccountMenu";
@@ -21,41 +20,13 @@ import { AccountRowMobile } from "./AccountMenu";
    opacity/y + pointer-events. Transición suave por framer-motion.
    ══════════════════════════════════════════════════════════════ */
 
+/* JC 2026-11-30: "Cómo Funciona" ya no abre una ventana emergente: es una parte
+   de la página única /como-funciona (src/lib/comoFunciona/general.ts). */
 const NAV_LINKS = [
     { label: "Quiénes Somos", href: "/nosotros" },
-    { label: "Cómo Funciona", href: "#como-funciona" },
+    { label: "Cómo Funciona", href: "/como-funciona#pasos" },
     { label: "Planes de Pago", href: "/#soluciones" },
     { label: "Contacto", href: "/#contacto" },
-];
-
-/* Los tres pasos del modal "Cómo funciona", como datos: repetir el mismo
-   bloque tres veces escondía las diferencias entre ellos. */
-const PASOS: {
-    n: string;
-    Icon: LucideIcon;
-    titulo: string;
-    nota?: string;
-    texto: string;
-}[] = [
-    {
-        n: "01",
-        Icon: FolderPlus,
-        titulo: "Nuevo proyecto",
-        texto: "Crea tu proyecto. Solo necesitas el nombre de la obra.",
-    },
-    {
-        n: "02",
-        Icon: Upload,
-        titulo: "Contextualiza",
-        nota: "(opcional)",
-        texto: "Carga tu catálogo de conceptos o tu calendario de obra. Si no tienes, inicia una bitácora en blanco.",
-    },
-    {
-        n: "03",
-        Icon: MessageSquareText,
-        titulo: "Habla con tu obra",
-        texto: "Empieza a interactuar. La IA audita la información, cruza los datos y te da todo masticado.",
-    },
 ];
 
 const SCROLL_THRESHOLD = 100; // px — después de esto cambia a slim
@@ -79,7 +50,6 @@ export default function GlobalNavbar() {
     const enHome = usePathname() === "/";
     const lado = enHome ? "derecha" : "izquierda";
 
-    const [isHowItWorksOpen, setIsHowItWorksOpen] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const account = useAccount();
@@ -108,14 +78,6 @@ export default function GlobalNavbar() {
         marcar(slimRef.current, !isScrolled);
     }, [isScrolled]);
 
-    /* Escape cierra "Cómo Funciona", como en los demás modales del sitio. */
-    useEffect(() => {
-        if (!isHowItWorksOpen) return;
-        const alTeclear = (e: KeyboardEvent) => { if (e.key === "Escape") setIsHowItWorksOpen(false); };
-        window.addEventListener("keydown", alTeclear);
-        return () => window.removeEventListener("keydown", alTeclear);
-    }, [isHowItWorksOpen]);
-
     /* ── Scroll listener — toggle entre hero-pill y slim-bar ── */
     useEffect(() => {
         const onScroll = () => {
@@ -126,13 +88,7 @@ export default function GlobalNavbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    /* ── Handlers compartidos ── */
-    const handleComoFunciona = () => {
-        setIsHowItWorksOpen(true);
-        setIsMenuOpen(false);
-    };
-
-    /* ── Render de un nav link (decide entre button/anchor según href) ── */
+    /* ── Render de un nav link ── */
     const renderNavLink = (
         link: (typeof NAV_LINKS)[number],
         className: string,
@@ -150,13 +106,6 @@ export default function GlobalNavbar() {
                 (e.currentTarget as HTMLElement).style.color = style.color as string;
             },
         };
-        if (link.href === "#como-funciona") {
-            return (
-                <button {...baseProps} onClick={() => { handleComoFunciona(); onItemClick?.(); }}>
-                    {link.label}
-                </button>
-            );
-        }
         return (
             <a {...baseProps} href={link.href} onClick={() => onItemClick?.()}>
                 {link.label}
@@ -189,7 +138,6 @@ export default function GlobalNavbar() {
                     {/* El logo ES la navegación: enlaces, cuenta y todo lo demás
                         viven dentro de su menú (ver LogoMenu). */}
                     <LogoMenu
-                        onComoFunciona={handleComoFunciona}
                         account={account}
                         onSignOut={handleSignOut}
                         lado={lado}
@@ -279,7 +227,6 @@ export default function GlobalNavbar() {
                     {/* Mismo menú del logo, en tamaño reducido: al bajar no reaparece
                         una barra de enlaces distinta de la del hero. */}
                     <LogoMenu
-                        onComoFunciona={handleComoFunciona}
                         account={account}
                         onSignOut={handleSignOut}
                         variant="slim"
@@ -334,79 +281,6 @@ export default function GlobalNavbar() {
                     </div>
                 )}
             </motion.nav>
-
-            {/* ══════════════════════════════════════════════
-                CÓMO FUNCIONA MODAL (shared, ambos estados)
-                ══════════════════════════════════════════════ */}
-            {isHowItWorksOpen && (
-                <div
-                    className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-                    onClick={() => setIsHowItWorksOpen(false)}
-                >
-                    {/* max-h + scroll interno: sin ellos, los 3 pasos apilados en móvil
-                        desbordan y el centrado recorta ARRIBA, dejando la × fuera de la
-                        pantalla sin más salida que acertar en el borde del fondo. */}
-                    <div
-                        className="cream-glass relative flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl p-8"
-                        onClick={(e) => e.stopPropagation()}
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="Cómo funciona BitacorIA"
-                    >
-                        <button
-                            onClick={() => setIsHowItWorksOpen(false)}
-                            className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#f5f0e8]/[0.2] text-[#e8ddc9]/[0.7] transition-colors hover:border-[#e8ddc9]/[0.5] hover:text-[#f5f0e8]"
-                            aria-label="Cerrar"
-                        >
-                            ×
-                        </button>
-
-                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-fino pr-3" data-lenis-prevent>
-                        <p className="mb-1 text-center font-ui text-[10px] uppercase tracking-[0.3em] text-[#d8c4a8]">
-                            El Flujo de
-                        </p>
-                        <h2 className="mb-10 text-center font-display text-2xl font-extrabold uppercase tracking-tight text-[#f5f0e8] sm:text-3xl">
-                            BitacorIA
-                        </h2>
-
-                        {/* Tres pasos como entradas de bitácora: número en
-                            monoespaciada, icono desnudo y una regla que separa.
-                            Antes eran tres tarjetas con borde, relleno y flechas
-                            entre ellas — cajas dentro de una caja, y el mismo
-                            aspecto genérico que quitamos de la encuesta. */}
-                        <div className="divide-y divide-[#f5f0e8]/[0.08]">
-                            {PASOS.map(({ n, Icon, titulo, nota, texto }) => (
-                                <div key={n} className="flex gap-5 py-6 first:pt-0 last:pb-0">
-                                    <div className="flex shrink-0 flex-col items-center gap-3 pt-0.5">
-                                        <span className="font-mono text-[12px] tracking-[0.18em] text-[#c39767]/70">
-                                            {n}
-                                        </span>
-                                        <Icon size={19} strokeWidth={1.5} className="text-[#c39767]/55" />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <h3 className="mb-2 font-display text-[15px] font-bold uppercase tracking-wide text-[#f5f0e8]">
-                                            {titulo}
-                                            {nota && (
-                                                <span className="ml-2 font-sans text-[12px] font-normal normal-case tracking-normal text-[#f5f0e8]/35">
-                                                    {nota}
-                                                </span>
-                                            )}
-                                        </h3>
-                                        <p className="text-[15px] leading-relaxed text-[#f5f0e8]/55">
-                                            {texto}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        <p className="mt-8 text-center text-[11px] text-[#f5f0e8]/[0.35]">
-                            Sin curva de aprendizaje. Sin configuraciones innecesarias.
-                        </p>
-                        </div>
-                    </div>
-                </div>
-            )}
         </>
     );
 }

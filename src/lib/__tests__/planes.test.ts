@@ -248,10 +248,16 @@ describe("el copy no promete lo que no existe", () => {
         "src/components/ui/SmartConceptsSection.tsx",
         "src/components/ui/SmartBimSyncSection.tsx",
         "src/components/ui/CronogramaSection.tsx",
-        "src/components/ui/WorldAdaptiveSection.tsx",
         "src/app/smart-bim/page.tsx",
         "src/app/smart-calendar/page.tsx",
-        "src/app/alcance-global/page.tsx",
+        // JC 2026-11-30: /alcance-global y su sección (WorldAdaptiveSection) pasaron
+        // a la página única /como-funciona; se vigila lo nuevo en su lugar.
+        "src/app/como-funciona/page.tsx",
+        "src/app/como-funciona/Contenido.tsx",
+        "src/components/ui/como-funciona/ProblemaCaos.tsx",
+        "src/components/ui/como-funciona/PasosGenerales.tsx",
+        "src/components/ui/como-funciona/DondeTrabajamos.tsx",
+        "src/lib/comoFunciona/general.ts",
     ];
 
     it.each(SECCIONES)("%s no trae ninguna promesa sin respaldo", (ruta) => {

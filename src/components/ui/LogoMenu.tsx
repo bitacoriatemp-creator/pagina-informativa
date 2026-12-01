@@ -31,8 +31,7 @@ const CURVA_MENU = "220ms cubic-bezier(0.22,1,0.36,1)";
 type Elemento = {
     label: string;
     /* Destinos reales, todos existentes hoy. */
-    href?: string;
-    accion?: "comoFunciona";
+    href: string;
 };
 
 /* Anclas con "/" delante: desde una página que no es la home, un href
@@ -52,10 +51,15 @@ const COLUMNAS: { titulo: string; elementos: Elemento[] }[] = [
     },
     {
         titulo: "Descubre",
+        /* JC 2026-11-30: los tres primeros viven en una sola página, cada uno en su
+           parte (src/lib/comoFunciona/general.ts, ANCLAS). Antes "Cómo funciona"
+           abría una ventana emergente y los otros dos eran páginas sueltas. La parte
+           del mundo se llama "Dónde trabajamos": el nombre de antes está en las
+           promesas sin respaldo de la rama de Luis (hoy solo México). */
         elementos: [
-            { label: "Cómo funciona", accion: "comoFunciona" },
-            { label: "El problema", href: "/el-problema" },
-            { label: "Alcance global", href: "/alcance-global" },
+            { label: "Cómo funciona", href: "/como-funciona#pasos" },
+            { label: "El problema", href: "/como-funciona#el-problema" },
+            { label: "Dónde trabajamos", href: "/como-funciona#donde-trabajamos" },
             { label: "Planes y precios", href: "/#soluciones" },
         ],
     },
@@ -69,7 +73,6 @@ const COLUMNAS: { titulo: string; elementos: Elemento[] }[] = [
 ];
 
 interface Props {
-    onComoFunciona: () => void;
     account: Account | null;
     onSignOut: () => void;
     /* El hero lo lleva más grande que la barra delgada del scroll. */
@@ -80,7 +83,6 @@ interface Props {
 }
 
 export default function LogoMenu({
-    onComoFunciona,
     account,
     onSignOut,
     variant = "pill",
@@ -157,10 +159,7 @@ export default function LogoMenu({
         return () => window.removeEventListener("keydown", alTeclear);
     }, [abierto]);
 
-    const alElegir = (el: Elemento) => {
-        if (el.accion === "comoFunciona") onComoFunciona();
-        cerrarYa();
-    };
+    const alElegir = () => cerrarYa();
 
     /* Lockup horizontal (500x191): se mide por ancho y el alto sale solo.
        En slim debe caber en una barra de 48/56px de alto. */
@@ -277,15 +276,9 @@ export default function LogoMenu({
                                                     "flex items-center whitespace-nowrap text-left text-[15px] text-white/85 transition-colors duration-200 hover:text-[#c39767] focus-visible:text-[#c39767] focus-visible:outline-none";
                                                 return (
                                                     <li key={el.label}>
-                                                        {el.href ? (
-                                                            <a href={el.href} onClick={() => alElegir(el)} className={clases}>
-                                                                {el.label}
-                                                            </a>
-                                                        ) : (
-                                                            <button type="button" onClick={() => alElegir(el)} className={clases}>
-                                                                {el.label}
-                                                            </button>
-                                                        )}
+                                                        <a href={el.href} onClick={alElegir} className={clases}>
+                                                            {el.label}
+                                                        </a>
                                                     </li>
                                                 );
                                             })}

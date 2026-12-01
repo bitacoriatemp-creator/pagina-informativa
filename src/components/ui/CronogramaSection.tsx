@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import { RefreshCw, GanttChartSquare, HardHat } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
+import CalendarComoFunciona from "./como-funciona/CalendarComoFunciona";
 import DemoPlayer from "./DemoPlayer";
 
 const ACCENT = "#3B82F6";
@@ -10,7 +11,7 @@ const ACCENT = "#3B82F6";
 const FEATURES = [
     { Icon: RefreshCw, title: "Bitácora y cronograma conectados", body: "Si reportas un retraso por lluvia en una tarea, BitacorIA te propone registrarlo y, con tu sí, recorre las tareas que dependen de ella. Adiós a los Excels rotos." },
     { Icon: GanttChartSquare, title: "Visualización clara", body: "Controla tareas programadas, completadas y retrasadas en una interfaz fluida y moderna que todo tu equipo puede entender de un vistazo." },
-    { Icon: HardHat, title: "Staging & Producción", body: "Juega con escenarios en modo 'Borrador' antes de hacer Commit y afectar la línea base de tu obra real." },
+    { Icon: HardHat, title: "Borrador antes de aprobar", body: "Revisa y ajusta tu cronograma en borrador. Al aprobarlo pasa a la obra y, si la obra todavía no tiene programa original, se guarda como tal: el plan contra el que se miden los retrasos." },
 ];
 
 const fade: Variants = {
@@ -51,8 +52,8 @@ export default function CronogramaSection() {
                         Cronograma <span style={{ color: ACCENT }}>vivo.</span>
                     </h2>
                     <p className="max-w-xl text-[15px] leading-relaxed text-white/45">
-                        Gantt inteligente que ajustas desde el chat.{" "}
-                        <span className="font-medium text-white/65">Cuando reportas un cambio en obra, el cronograma te propone cómo ajustarse.</span>
+                        Lo ajustas a mano en borrador y desde el chat cuando ya está en obra.{" "}
+                        <span className="font-medium text-white/65">Cuando reportas un retraso, te propone recorrer lo que sigue y lo aplica solo con tu sí.</span>
                     </p>
                 </motion.div>
 
@@ -87,17 +88,11 @@ export default function CronogramaSection() {
                     ))}
                 </div>
 
-                {/* CTA */}
-                <div className="mt-12 flex justify-center">
-                    <a
-                        href="#bim-sync"
-                        className="group inline-flex items-center gap-2 text-sm font-medium transition-colors"
-                        style={{ color: `${ACCENT}99` }}
-                    >
-                        Ver siguiente módulo
-                        <span className="transition-transform group-hover:translate-x-1">→</span>
-                    </a>
-                </div>
+                {/* Cómo funciona (2026-11-29, plan 8.3): primero te pregunta cómo
+                    trabajas, de tus cantidades a tus días, el original y el real con
+                    un retraso de ejemplo, y cómo lo cambias. Textos y fechas en
+                    lib/comoFunciona/calendar.ts. */}
+                <CalendarComoFunciona />
             </div>
         </section>
     );

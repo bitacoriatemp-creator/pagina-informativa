@@ -3,6 +3,127 @@
 Registro corto de decisiones de producto sobre la landing. Cada entrada dice qué se decidió,
 qué pasó antes y qué regla queda. Se lee antes de tocar cualquier elemento visible del sitio.
 
+## 2026-11-30 — JC publica sin la revisión de Luis: páginas de módulos, franja de logros y "Cómo funciona"
+
+**Decisión (JC).** "Sube todos estos cambios ya a prod para que salga en bitacoria.com". Se le
+preguntó si primero iba el Preview para Luis y eligió publicar ya, sin esperar su OK, como el 25-09 y
+el 27-10. Entran las tres entradas de abajo y las páginas de módulos rehechas.
+
+**Las páginas de módulos (plan `LANDING_MODULOS_2026-11-29\PLAN.md`, fuera del repo).**
+- Smart Concepts, Smart Log, Smart Calendar, Smart BIM y Smart Island explican cómo funciona cada
+  módulo.
+- Usan réplicas de la app en tema claro (lo eligió JC el 29-11) y el Gantt de Smart Calendar en claro,
+  con el original contra el real, flechas, barras de partida y tareas completadas.
+- Los textos están en `src/lib/comoFunciona/`. Se comprobaron contra el código de producción de la app
+  y del servidor.
+- Las frases sin respaldo las vigilan `comoFunciona*.test.ts`.
+
+**Para Luis, cuando lo revise:**
+- el endpoint de los totales de la franja;
+- dos cosas que vienen de antes, en `LANDING_MODULOS_2026-11-29\COMO_FUNCIONA_RESULTADO_2026-11-30.md`;
+- las decisiones de las páginas de módulos que siguen abiertas en el plan.
+
+Vuelta atrás: "Promote to Production" del deploy anterior en Vercel (29073fc).
+
+## 2026-11-30 — "Cómo funciona", "El problema" y el mundo, en una sola página (JC, sin revisión de Luis)
+
+**Decisión (JC).** "Actualiza toda la sección de Cómo funciona, El problema y Alcance global, y esto
+sí lo dejes solo en un scroll que no sean diferentes páginas"; con la animación de los archivos que
+caen y el mundo "un poquito más tech, como una nube de puntos", respetando el lenguaje visual.
+
+**Qué cambia a la vista.**
+
+- **La página nueva `/como-funciona`** se lee de arriba abajo:
+  1. el problema (los archivos que caen);
+  2. los pasos, de la cuenta a la bitácora, cada uno con el color y el enlace de su módulo;
+  3. dónde trabajamos (el globo de puntos con México en bronce);
+  4. un cierre hacia los planes.
+
+  Los textos están en `src/lib/comoFunciona/general.ts`, comprobados contra la app como los de las
+  páginas de módulos.
+- **Fondo (JC, mismo día: "solo cambia el color de fondo, que se vea como el del hero"):** la página
+  va sobre el negro cálido del hero de la portada (`#060302`, token `FONDO_HERO` en
+  `como-funciona/piezas/tokens.ts`), no sobre el `#0c0604` de las demás páginas sueltas. Todo el
+  texto pasa 4.5 a 1 sobre ese fondo: el más bajo es el morado de Smart BIM, con 5.2 a 1. Lo vigila
+  `comoFuncionaGeneral.test.ts`.
+- **Menú del logo, columna "Descubre":** "Cómo funciona", "El problema" y "Dónde trabajamos" llevan a
+  su parte de la página. La barra del celular hace lo mismo con "Cómo Funciona". **Se quitó la ventana
+  emergente** de "Cómo funciona", que tenía "La IA audita la información", una frase sin respaldo.
+- **Las páginas viejas:** `/el-problema` y `/alcance-global` redirigen con 308 a
+  `/como-funciona#el-problema` y `/como-funciona#donde-trabajamos`. El sitemap lleva la página nueva
+  en su lugar.
+- **"Alcance global" ahora se llama "Dónde trabajamos".** El nombre viejo está en las promesas sin
+  respaldo de la rama de Luis, porque hoy solo trabajamos en México. Por la misma regla se fueron:
+  - el letrero de normativas que se sincronizan;
+  - "el mapa sigue creciendo";
+  - "de cada región".
+
+  El texto dice lo que la app sí hace: el catálogo que arma la IA sale en pesos y con precios
+  ajustados al estado, y cada catálogo aprobado trae su pestaña de normativa (en los planes de pago,
+  también en el PDF).
+- **Los pasos dicen lo comprobado** en la verificación de las páginas de módulos:
+  - **Smart Log:** la nota va con tus palabras. Lo que la IA ve en las fotos solo sale en los planes
+    de pago, y nada entra sin el «Sí, anótalo».
+  - **Smart BIM:** el avance se confirma en el chat, y lo ejecutado del presupuesto solo se mueve si
+    la actividad viene del catálogo.
+- **Las animaciones:**
+  - Los archivos que caen ocupan una pantalla en vez de dos. Llevan los colores de los módulos que
+    ponen orden: verde Smart Concepts, azul Smart Calendar y café Smart Log.
+  - El motor avanza en pasos fijos, deja dormir lo que cayó y se apaga solo. Antes React volvía a
+    pintar los íconos en cada cuadro y nunca se detenía.
+  - El piso y las paredes son gruesos: al girar el celular o cambiar el tamaño de la ventana, los
+    íconos se acomodan dentro.
+  - El título y el texto del problema salen en el HTML. Solo la capa de íconos se carga aparte, y si
+    falla, la página sigue entera.
+  - El globo usa puntos ya calculados (`public/globo-puntos.json`, generado por
+    `scripts/globo-puntos.mjs`, sin la Antártida y con los contornos que cruzan los 180° bien
+    tomados). Gira una vez hasta dejar a México de frente. Después el lienzo no se vuelve a dibujar,
+    y un anillo de CSS late tres veces sobre México y se queda quieto (sin bucles infinitos).
+  - Las dos animaciones se pausan fuera de pantalla y con la pestaña oculta. Con "reducir movimiento"
+    salen quietas.
+  - Medido el 30-11 contra el build de producción:
+    - **CLS 0** en todos los casos.
+    - **Celular con la CPU 4 veces más lenta:** la caída ocupa 26% del hilo durante unos 5 s y luego
+      0%; el giro del globo, 17% durante 3 s y luego 0.6%.
+    - **Sin tareas largas** de la página.
+    - **JS:** la carga inicial de la página es de 166 kB, menos que la portada.
+
+**Regla que queda.**
+
+1. Estas tres partes viven en `/como-funciona`; no vuelven a ser páginas sueltas ni ventana emergente.
+2. Su texto pasa por las frases prohibidas (`comoFunciona.test.ts` y `planes.test.ts`).
+   `comoFuncionaGeneral.test.ts` vigila el orden, las anclas, las redirecciones, el menú y que nada
+   enlace a las páginas viejas.
+
+**Publicado el 30-11 por decisión de JC** (ver arriba). Las capturas a 375 y 1440 están en
+`LANDING_MODULOS_2026-11-29\como-funciona-capturas\`, fuera del repo, y `src/app/muestras-temas/` se
+borró antes del commit.
+
+## 2026-11-30 — Franja de logros en la portada (JC, sin revisión de Luis; espera el dato del servidor)
+
+**Decisión (JC).** Entre el hero y los planes, "un contador de cuántos usuarios ya somos y cuántas
+obras hay registradas", discreto y con el lenguaje del sitio. La cifra se queda fija y cambia como
+reloj (el dígito nuevo baja desde arriba) solo cuando alguien se registra.
+
+**Cómo funciona.**
+
+- La portada trae la cifra en el HTML, con caché de 5 minutos, como las reseñas.
+- Con la franja a la vista, el navegador pregunta cada 20 segundos a `/api/totales`. Esa ruta lee del
+  servidor `GET /api/v1/public/totales`, con la variable `TOTALES_API_URL`, y guarda la respuesta 20
+  segundos.
+- La cifra nunca baja por una respuesta vieja.
+- Sin variable, sin endpoint o con menos de 50 usuarios, la franja no existe en el HTML.
+- Los números de ejemplo (`TOTALES_DEMO`) solo corren en `next dev`. Nada simula registros: es regla
+  de Luis.
+
+**Publicada el 30-11 pero sin verse:** sin `TOTALES_API_URL` en Vercel la franja no existe en el
+HTML. Para que salga hacen falta:
+- el endpoint de Luis, que cuente solo cuentas reales;
+- la variable en Vercel;
+- las decisiones de JC: el mínimo, qué cuenta como usuario y los textos.
+
+El detalle está en `LANDING_MODULOS_2026-11-29\FRANJA_DE_LOGROS_2026-11-30.md`, fuera del repo.
+
 ## 2026-11-13 — La solicitud de demo se guarda en el servidor (tanda 4; preparada, sin publicar)
 
 **Decisión (plan `registro_filtro_2026-11-13`, §9).** Cuando el servidor de BitacorIA reciba solicitudes

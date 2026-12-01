@@ -945,20 +945,24 @@ describe("la portada monta la sección debajo de los planes (hero → planes →
         const pagina = leer("app/page.tsx");
         expect(pagina).not.toMatch(/["']use client["']/);
         expect(pagina).toMatch(/export default async function/);
-        expect(pagina).toContain("await obtenerResenas()");
-        expect(pagina).toContain("<LandingHome resenas={resenas} />");
+        // JC 2026-11-30: las reseñas y los totales de la franja de logros, en paralelo.
+        expect(pagina).toContain("await Promise.all([obtenerResenas(), obtenerTotales()])");
+        expect(pagina).toContain("<LandingHome resenas={resenas} totales={totales} />");
     });
 
-    it("LandingHome: hero, luego planes, luego reseñas solo si hay datos, luego el pie", () => {
+    it("LandingHome: hero, logros solo si hay datos, planes, reseñas solo si hay datos, y el pie", () => {
         // JC 2026-09-25: JC pidió el orden hero → planes → reseñas.
+        // JC 2026-11-30: la franja de logros va entre el hero y los planes.
         const home = leer("components/ui/LandingHome.tsx");
         const hero = home.indexOf("<HeroHybrid");
+        const logros = home.indexOf("{totales && <LogrosSection totales={totales} />}");
         const planes = home.indexOf("<PlanesSection");
         const resenas = home.indexOf("{resenas && <ResenasSection resenas={resenas} />}");
         const pie = home.indexOf("<FooterSection");
 
         expect(hero).toBeGreaterThan(-1);
-        expect(planes).toBeGreaterThan(hero);
+        expect(logros).toBeGreaterThan(hero);
+        expect(planes).toBeGreaterThan(logros);
         expect(resenas).toBeGreaterThan(planes);
         expect(pie).toBeGreaterThan(resenas);
     });

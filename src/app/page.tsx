@@ -1,5 +1,6 @@
 import LandingHome from "@/components/ui/LandingHome";
 import { obtenerResenas } from "@/lib/resenas";
+import { obtenerTotales } from "@/lib/totales";
 
 /* JC 2026-09-25: la portada pasa a componente de servidor para leer las
    reseñas reales del backend antes de pintar (src/lib/resenas.ts: caché de
@@ -11,6 +12,7 @@ import { obtenerResenas } from "@/lib/resenas";
    en LandingHome, que sigue siendo cliente. Sin variable no hay fetch y la
    página se genera estática como siempre. */
 export default async function LandingPage() {
-    const resenas = await obtenerResenas();
-    return <LandingHome resenas={resenas} />;
+    /* JC 2026-11-30: también los totales de la franja de logros (src/lib/totales.ts), en paralelo. */
+    const [resenas, totales] = await Promise.all([obtenerResenas(), obtenerTotales()]);
+    return <LandingHome resenas={resenas} totales={totales} />;
 }
