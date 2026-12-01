@@ -3,6 +3,38 @@
 Registro corto de decisiones de producto sobre la landing. Cada entrada dice qué se decidió,
 qué pasó antes y qué regla queda. Se lee antes de tocar cualquier elemento visible del sitio.
 
+## 2026-12-01 — El menú del celular lleva todo lo del menú de computadora (JC, urgente, sin revisión de Luis)
+
+**Decisión (JC).** "En el celular el menú desplegable no salen todas las opciones… que active los
+otros menús porque no encontré cómo verlos y que los suba a prod ya. Es urgente porque la mayoría usa
+el celular para ver". Se publica sin esperar a Luis, como el 25-09, el 27-10 y el 30-11.
+
+**Qué pasaba.** La hamburguesa abría su propia lista de cuatro enlaces: Quiénes Somos, Cómo Funciona,
+Planes de Pago y Contacto. Las cinco páginas de módulos, "El problema" y "Dónde trabajamos" solo
+estaban en el menú del logo, que es de ratón y en el celular no se abre. Además, el panel era
+semitransparente y del alto de sus renglones, así que detrás se veía la página.
+
+**Qué cambia.**
+- Los enlaces viven en un solo lugar, `src/lib/menu.ts`. Los leen el menú del logo (computadora) y
+  el de la hamburguesa (celular y tableta). Son tres secciones:
+  - Producto: las cinco páginas de módulos.
+  - Descubre: Cómo funciona, El problema, Dónde trabajamos y Planes y precios.
+  - Compañía: Quiénes somos y Contacto.
+- El menú del celular es un panel de pantalla completa y opaco, con el negro `#060302` del hero.
+  Tiene su propio scroll: el último renglón no queda tapado y la página de atrás no se mueve.
+- Se cierra con su X, con Escape o al elegir un enlace. El foco entra al panel y, al cerrar, vuelve
+  a la hamburguesa.
+- Los nombres son los del menú de computadora: "Planes de Pago" pasa a "Planes y precios".
+
+**Regla.** El menú del celular y el de computadora salen de la misma lista; no se vuelve a escribir
+una lista aparte. Lo vigila `src/components/ui/__tests__/menuMovil.test.ts`.
+
+**Queda para después.** Una tableta acostada de 1024 px o más sin ratón (un iPad horizontal) no ve
+la hamburguesa, y el menú del logo no se abre sin ratón.
+
+Vuelta atrás: "Promote to Production" del deploy de 48c0ed9 en Vercel, o `git revert` del commit, sin
+forzar.
+
 ## 2026-11-30 — JC publica sin la revisión de Luis: páginas de módulos, franja de logros y "Cómo funciona"
 
 **Decisión (JC).** "Sube todos estos cambios ya a prod para que salga en bitacoria.com". Se le

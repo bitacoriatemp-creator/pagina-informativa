@@ -94,19 +94,23 @@ describe("2. lo viejo redirige y todo apunta a la página nueva", () => {
         );
     });
 
-    it("el menú del logo lleva los tres renglones a su parte de la página", () => {
-        const menu = textoVisible(leer("src/components/ui/LogoMenu.tsx"));
+    it("el menú lleva los tres renglones a su parte de la página", () => {
+        // Desde el 2026-12-01 los enlaces viven en src/lib/menu.ts: los usan el menú
+        // del logo (computadora) y el de la hamburguesa (celular y tableta).
+        const menu = textoVisible(leer("src/lib/menu.ts"));
         expect(menu).toContain('{ label: "Cómo funciona", href: "/como-funciona#pasos" }');
         expect(menu).toContain('{ label: "El problema", href: "/como-funciona#el-problema" }');
         expect(menu).toContain('{ label: "Dónde trabajamos", href: "/como-funciona#donde-trabajamos" }');
         // El nombre de antes está en las promesas sin respaldo de la rama de Luis (hoy solo México).
         expect(menu.toLowerCase()).not.toContain("alcance global");
+        expect(textoVisible(leer("src/components/ui/LogoMenu.tsx")).toLowerCase()).not.toContain("alcance global");
     });
 
-    it("la barra del celular también, y ya no hay ventana emergente", () => {
+    it("la barra del celular usa esos mismos enlaces, y ya no hay ventana de Cómo funciona", () => {
+        // El menú de celular sí es un panel modal (aria-modal) desde el 2026-12-01;
+        // lo que no vuelve es la ventana emergente propia de "Cómo funciona".
         const barra = textoVisible(leer("src/components/ui/GlobalNavbar.tsx"));
-        expect(barra).toContain('{ label: "Cómo Funciona", href: "/como-funciona#pasos" }');
-        expect(barra).not.toContain("aria-modal");
+        expect(barra).toContain("COLUMNAS_MENU");
         expect(barra).not.toContain("ComoFunciona");
         expect(textoVisible(leer("src/components/ui/LogoMenu.tsx"))).not.toContain("onComoFunciona");
     });

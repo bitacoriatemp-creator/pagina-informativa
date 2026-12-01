@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useId, useRef } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import LogoMenu from "./LogoMenu";
 import { useAccount, clearStoredAccount } from "@/lib/account";
+import { assetPath } from "@/lib/assetPath";
+import { COLUMNAS_MENU } from "@/lib/menu";
 import { AccountRowMobile } from "./AccountMenu";
 
 /* ══════════════════════════════════════════════════════════════
@@ -20,16 +23,24 @@ import { AccountRowMobile } from "./AccountMenu";
    opacity/y + pointer-events. Transición suave por framer-motion.
    ══════════════════════════════════════════════════════════════ */
 
-/* JC 2026-11-30: "Cómo Funciona" ya no abre una ventana emergente: es una parte
-   de la página única /como-funciona (src/lib/comoFunciona/general.ts). */
-const NAV_LINKS = [
-    { label: "Quiénes Somos", href: "/nosotros" },
-    { label: "Cómo Funciona", href: "/como-funciona#pasos" },
-    { label: "Planes de Pago", href: "/#soluciones" },
-    { label: "Contacto", href: "/#contacto" },
-];
-
+/* ── El menú de celular y tableta (JC 2026-12-01) ──
+   "En el celular el menú desplegable no salen todas las opciones… es urgente
+   porque la mayoría usa el celular para ver". Antes la hamburguesa abría un
+   desplegable con cuatro enlaces propios (sin las páginas de módulos, "El
+   problema" ni "Dónde trabajamos"), semitransparente y del alto de sus
+   renglones: detrás se veía la página. Ahora:
+   - Lleva exactamente los enlaces del menú del logo de computadora, de la
+     misma fuente (src/lib/menu.ts), con sus tres columnas como secciones.
+   - Es un panel de pantalla completa, opaco (el negro del hero) y con su
+     propio scroll: si no cabe, se desliza y el último renglón no queda tapado.
+     La página de atrás no se mueve mientras está abierto.
+   - Se cierra con su X, con Escape o al elegir un enlace; el foco entra al
+     panel al abrir, no se sale con Tab y vuelve a la hamburguesa al cerrar.
+   - Es uno solo para los dos estados de la barra (antes había una copia en
+     cada uno). */
 const SCROLL_THRESHOLD = 100; // px — después de esto cambia a slim
+/** El negro cálido del hero (HeroLiquidGlass): el panel es opaco, no deja ver la página. */
+const FONDO_MENU = "#060302";
 
 /* ── Sin botones hacia la app en la barra ──
    La barra es solo el logo y su menú. El embudo hacia la app vive donde el
@@ -53,6 +64,17 @@ export default function GlobalNavbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const account = useAccount();
+    const idMenu = useId();
+    const panelMenu = useRef<HTMLDivElement>(null);
+    const botonCerrar = useRef<HTMLButtonElement>(null);
+    /** Quién abrió el menú (la hamburguesa): ahí vuelve el foco al cerrar. */
+    const disparador = useRef<HTMLElement | null>(null);
+
+    const abrirMenu = () => {
+        disparador.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        setIsMenuOpen(true);
+    };
+    const cerrarMenu = () => setIsMenuOpen(false);
 
     /* "Cerrar sesión" solo olvida el registro local del lead: www no tiene
        sesión propia (la de la app vive en app.bitacoria.com). */
@@ -88,30 +110,68 @@ export default function GlobalNavbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    /* ── Render de un nav link ── */
-    const renderNavLink = (
-        link: (typeof NAV_LINKS)[number],
-        className: string,
-        style: React.CSSProperties,
-        onItemClick?: () => void,
-    ) => {
-        const baseProps = {
-            key: link.href,
-            className,
-            style,
-            onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-                (e.currentTarget as HTMLElement).style.color = "#c39767";
-            },
-            onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
-                (e.currentTarget as HTMLElement).style.color = style.color as string;
-            },
+    /* ── Menú abierto: la página no se mueve, Escape cierra y el foco se queda dentro ── */
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        const raiz = document.documentElement;
+        const antes = raiz.style.overflow;
+        raiz.style.overflow = "hidden";
+        botonCerrar.current?.focus();
+
+        const alTeclear = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                e.preventDefault();
+                setIsMenuOpen(false);
+                return;
+            }
+            if (e.key !== "Tab" || !panelMenu.current) return;
+            const enfocables = panelMenu.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+            if (enfocables.length === 0) return;
+            const primero = enfocables[0];
+            const ultimo = enfocables[enfocables.length - 1];
+            const activo = document.activeElement;
+            if (e.shiftKey && (activo === primero || !panelMenu.current.contains(activo))) {
+                e.preventDefault();
+                ultimo.focus();
+            } else if (!e.shiftKey && (activo === ultimo || !panelMenu.current.contains(activo))) {
+                e.preventDefault();
+                primero.focus();
+            }
         };
-        return (
-            <a {...baseProps} href={link.href} onClick={() => onItemClick?.()}>
-                {link.label}
-            </a>
-        );
-    };
+        window.addEventListener("keydown", alTeclear);
+        return () => {
+            window.removeEventListener("keydown", alTeclear);
+            raiz.style.overflow = antes;
+            /* Al cerrar, el foco vuelve a la hamburguesa (si sigue en la página). */
+            if (disparador.current?.isConnected) disparador.current.focus();
+        };
+    }, [isMenuOpen]);
+
+    /* Las dos hamburguesas (una por estado de la barra) abren el mismo panel. */
+    const hamburguesa = (tam: "pill" | "slim") => (
+        <button
+            className={`flex lg:hidden items-center justify-center rounded-full shrink-0 transition-colors ${tam === "pill" ? "w-9 h-9" : "w-8 h-8"}`}
+            style={{
+                background: tam === "pill" ? "rgba(195,151,103,0.1)" : "rgba(195,151,103,0.08)",
+                border: `1px solid ${tam === "pill" ? "rgba(195,151,103,0.25)" : "rgba(195,151,103,0.2)"}`,
+            }}
+            onClick={() => (isMenuOpen ? cerrarMenu() : abrirMenu())}
+            /* El nombre accesible sigue al estado: "Abrir menú" o "Cerrar menú". */
+            aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isMenuOpen}
+            aria-controls={idMenu}
+        >
+            <svg
+                width={tam === "pill" ? 16 : 14}
+                height={tam === "pill" ? 12 : 10}
+                viewBox="0 0 16 12"
+                fill="none"
+                aria-hidden="true"
+            >
+                <path d="M0 1h16M0 6h16M0 11h16" stroke="#c39767" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+        </button>
+    );
 
     return (
         <>
@@ -144,60 +204,8 @@ export default function GlobalNavbar() {
                     />
 
                     {/* HAMBURGER mobile (hero state) */}
-                    <button
-                        className="flex lg:hidden items-center justify-center w-9 h-9 rounded-full shrink-0 transition-colors"
-                        style={{
-                            background: "rgba(195,151,103,0.1)",
-                            border: "1px solid rgba(195,151,103,0.25)",
-                        }}
-                        onClick={() => setIsMenuOpen((o) => !o)}
-                        /* El icono ya cambia a X, pero el nombre accesible estaba fijo:
-                           el lector anunciaba "Abrir menú" mientras el botón cerraba. */
-                        aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
-                        aria-expanded={isMenuOpen}
-                    >
-                        {isMenuOpen ? (
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                                <path d="M1 1l12 12M13 1L1 13" stroke="#c39767" strokeWidth="1.8" strokeLinecap="round" />
-                            </svg>
-                        ) : (
-                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
-                                <path d="M0 1h16M0 6h16M0 11h16" stroke="#c39767" strokeWidth="1.6" strokeLinecap="round" />
-                            </svg>
-                        )}
-                    </button>
+                    {hamburguesa("pill")}
                 </div>
-
-                {/* MOBILE DROPDOWN (hero state) */}
-                {isMenuOpen && !isScrolled && (
-                    <div
-                        /* lg, no md: la hamburguesa del pill se muestra hasta 1024px
-                           (los links entran en lg). Con md:hidden, en tablet el botón
-                           abría un menú que este contenedor ocultaba. */
-                        className="absolute top-full left-0 right-0 mt-3 lg:hidden rounded-2xl overflow-hidden"
-                        style={{
-                            background: "rgba(8, 4, 2, 0.94)",
-                            backdropFilter: "blur(20px)",
-                            WebkitBackdropFilter: "blur(20px)",
-                            border: "1px solid rgba(195,151,103,0.15)",
-                            boxShadow: "0 16px 40px rgba(0,0,0,0.6)",
-                        }}
-                    >
-                        <nav className="flex flex-col py-4">
-                            {NAV_LINKS.map((link) =>
-                                renderNavLink(
-                                    link,
-                                    "w-full text-left font-ui text-xs uppercase tracking-widest px-6 py-3.5 transition-colors duration-200 border-b border-white/[0.04]",
-                                    { color: "rgba(255,255,255,0.55)" },
-                                    () => setIsMenuOpen(false),
-                                )
-                            )}
-                            {/* La cuenta local (lead de /registro o Google del sitio) no es
-                                sesión de la app; solo se muestra si existe. */}
-                            {account && <AccountRowMobile account={account} onSignOut={handleSignOut} />}
-                        </nav>
-                    </div>
-                )}
             </motion.nav>
 
             {/* ══════════════════════════════════════════════
@@ -234,53 +242,95 @@ export default function GlobalNavbar() {
                     />
 
                     {/* HAMBURGER mobile (slim state) */}
-                    <button
-                        className="flex lg:hidden items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors"
-                        style={{
-                            background: "rgba(195,151,103,0.08)",
-                            border: "1px solid rgba(195,151,103,0.2)",
-                        }}
-                        onClick={() => setIsMenuOpen((o) => !o)}
-                        aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
-                        aria-expanded={isMenuOpen}
+                    {hamburguesa("slim")}
+                </div>
+            </motion.nav>
+
+            {/* ══════════════════════════════════════════════
+                MENÚ DE CELULAR Y TABLETA: pantalla completa, opaco, con scroll
+                ══════════════════════════════════════════════ */}
+            {isMenuOpen && (
+                <div
+                    ref={panelMenu}
+                    id={idMenu}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Menú"
+                    /* data-lenis-prevent: el scroll suave del sitio (Lenis) no se
+                       queda con la rueda ni el dedo dentro del panel. */
+                    data-lenis-prevent
+                    className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain"
+                    style={{ backgroundColor: FONDO_MENU }}
+                >
+                    {/* La cabecera se queda arriba al deslizar: la X siempre a la mano. */}
+                    <div
+                        className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#c39767]/15 px-6 md:px-10"
+                        style={{ backgroundColor: FONDO_MENU }}
                     >
-                        {isMenuOpen ? (
-                            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <a
+                            href="/"
+                            onClick={cerrarMenu}
+                            aria-label="BitacorIA — ir al inicio"
+                            className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60"
+                        >
+                            <Image
+                                src={assetPath("/images/logo_horizontal-removebg-preview.png")}
+                                alt=""
+                                width={500}
+                                height={191}
+                                className="h-auto w-24 shrink-0"
+                                style={{
+                                    filter:
+                                        "brightness(0) invert(1) sepia(1) saturate(0.3) hue-rotate(350deg) brightness(0.85)",
+                                }}
+                            />
+                        </a>
+                        <button
+                            ref={botonCerrar}
+                            type="button"
+                            onClick={cerrarMenu}
+                            aria-label="Cerrar menú"
+                            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c39767]/25 bg-[#c39767]/10 transition-colors hover:bg-[#c39767]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                                 <path d="M1 1l12 12M13 1L1 13" stroke="#c39767" strokeWidth="1.8" strokeLinecap="round" />
                             </svg>
-                        ) : (
-                            <svg width="14" height="10" viewBox="0 0 16 12" fill="none">
-                                <path d="M0 1h16M0 6h16M0 11h16" stroke="#c39767" strokeWidth="1.6" strokeLinecap="round" />
-                            </svg>
-                        )}
-                    </button>
-                </div>
-
-                {/* MOBILE DROPDOWN (slim state) */}
-                {isMenuOpen && isScrolled && (
-                    <div
-                        className="lg:hidden border-t"
-                        style={{
-                            background: "rgba(8, 4, 2, 0.95)",
-                            backdropFilter: "blur(20px)",
-                            WebkitBackdropFilter: "blur(20px)",
-                            borderColor: "rgba(195,151,103,0.12)",
-                        }}
-                    >
-                        <nav className="flex flex-col py-2">
-                            {NAV_LINKS.map((link) =>
-                                renderNavLink(
-                                    link,
-                                    "w-full text-left font-ui text-xs uppercase tracking-widest px-5 py-3 transition-colors duration-200 border-b border-white/[0.04]",
-                                    { color: "rgba(255,255,255,0.55)" },
-                                    () => setIsMenuOpen(false),
-                                )
-                            )}
-                            {account && <AccountRowMobile account={account} onSignOut={handleSignOut} />}
-                        </nav>
+                        </button>
                     </div>
-                )}
-            </motion.nav>
+
+                    {/* Las tres columnas del menú del logo, como secciones. El relleno de
+                        abajo deja libre la barra de inicio del teléfono. */}
+                    <nav
+                        aria-label="Menú principal"
+                        className="flex flex-col gap-8 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6 md:px-10"
+                    >
+                        {COLUMNAS_MENU.map((columna) => (
+                            <div key={columna.titulo}>
+                                <p className="mb-1 font-ui text-[12px] uppercase tracking-[0.22em] text-white/50">
+                                    {columna.titulo}
+                                </p>
+                                <ul role="list" className="flex flex-col divide-y divide-white/[0.06]">
+                                    {columna.elementos.map((el) => (
+                                        <li key={el.label}>
+                                            <a
+                                                href={el.href}
+                                                onClick={cerrarMenu}
+                                                className="flex min-h-12 items-center text-[17px] text-white/85 transition-colors duration-200 hover:text-[#c39767] focus-visible:text-[#c39767] focus-visible:outline-none"
+                                            >
+                                                {el.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+
+                        {/* La cuenta local (lead de /registro o Google del sitio) no es
+                            sesión de la app; solo se muestra si existe. */}
+                        {account && <AccountRowMobile account={account} onSignOut={handleSignOut} />}
+                    </nav>
+                </div>
+            )}
         </>
     );
 }

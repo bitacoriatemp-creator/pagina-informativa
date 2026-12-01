@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LogOut } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
 import type { Account } from "@/lib/account";
+import { COLUMNAS_MENU } from "@/lib/menu";
 
 /* ══════════════════════════════════════════════════════════════
    LogoMenu — el logo ES la navegación
@@ -28,49 +29,9 @@ import type { Account } from "@/lib/account";
    desplegar son uno solo. */
 const CURVA_MENU = "220ms cubic-bezier(0.22,1,0.36,1)";
 
-type Elemento = {
-    label: string;
-    /* Destinos reales, todos existentes hoy. */
-    href: string;
-};
-
-/* Anclas con "/" delante: desde una página que no es la home, un href
-   "#soluciones" no lleva a ninguna parte porque esa sección no existe ahí.
-   Con "/#soluciones" el navegador vuelve a la home y salta; estando ya en
-   la home no recarga, solo desplaza. */
-const COLUMNAS: { titulo: string; elementos: Elemento[] }[] = [
-    {
-        titulo: "Producto",
-        elementos: [
-            { label: "Smart Concepts", href: "/smart-concepts" },
-            { label: "Smart Log", href: "/smart-log" },
-            { label: "Smart Calendar", href: "/smart-calendar" },
-            { label: "Smart BIM", href: "/smart-bim" },
-            { label: "Smart Island", href: "/smart-island" },
-        ],
-    },
-    {
-        titulo: "Descubre",
-        /* JC 2026-11-30: los tres primeros viven en una sola página, cada uno en su
-           parte (src/lib/comoFunciona/general.ts, ANCLAS). Antes "Cómo funciona"
-           abría una ventana emergente y los otros dos eran páginas sueltas. La parte
-           del mundo se llama "Dónde trabajamos": el nombre de antes está en las
-           promesas sin respaldo de la rama de Luis (hoy solo México). */
-        elementos: [
-            { label: "Cómo funciona", href: "/como-funciona#pasos" },
-            { label: "El problema", href: "/como-funciona#el-problema" },
-            { label: "Dónde trabajamos", href: "/como-funciona#donde-trabajamos" },
-            { label: "Planes y precios", href: "/#soluciones" },
-        ],
-    },
-    {
-        titulo: "Compañía",
-        elementos: [
-            { label: "Quiénes somos", href: "/nosotros" },
-            { label: "Contacto", href: "/#contacto" },
-        ],
-    },
-];
+/* Los enlaces viven en src/lib/menu.ts (JC 2026-12-01): el menú de celular
+   (GlobalNavbar) lleva exactamente los mismos. */
+const COLUMNAS = COLUMNAS_MENU;
 
 interface Props {
     account: Account | null;
