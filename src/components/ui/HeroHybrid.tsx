@@ -246,14 +246,16 @@ export default function HeroHybrid() {
                             </button>.
                         </p>
 
-                        {/* Segunda puerta: quien lleva varias obras o un equipo va a pedir
-                            demo (llega a ventas); quien prueba solo, al alta de arriba.
+                        {/* Segunda puerta: quien prefiere que se lo mostremos pide demo (llega
+                            a ventas); quien prueba solo, al alta de arriba. 2026-12-04 (Luis): la
+                            pregunta ya no dice "¿Llevas varias obras o un equipo?", porque quien
+                            lleva una sola obra creía que la demo no era para él.
                             2026-12-04 (Luis): la misma línea de texto, solo más grande
                             (pregunta 14 -> 16 px y "Solicita una demo" 14 -> 20 px), y los
                             botones de arriba más chicos (48 -> 42 px de alto, 400 -> 360 px). */}
                         <div className="mt-6 h-px w-full bg-white/10" aria-hidden />
                         <p className="mt-5 text-center text-[16px] leading-snug text-[#f5f0e8]/70">
-                            ¿Llevas varias obras o un equipo?{" "}
+                            ¿Quieres que te lo mostremos en vivo?{" "}
                             <Link
                                 href="/registro"
                                 className="mt-1 inline-flex items-center gap-1.5 text-[20px] font-semibold text-[#c39767] underline-offset-4 transition-colors hover:text-[#d9b088] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60"
