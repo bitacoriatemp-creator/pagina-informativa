@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, Mail, Users } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import HeroLiquidGlass from "./HeroLiquidGlass";
 import { irALegal } from "@/lib/eventos";
 import { googleUrl, registerUrl } from "@/lib/appUrl";
@@ -247,38 +247,18 @@ export default function HeroHybrid() {
                         </p>
 
                         {/* Segunda puerta: quien lleva varias obras o un equipo va a pedir
-                            demo (llega a ventas); quien prueba solo, al alta de arriba.
-                            2026-12-04 (Luis: "aumenta el tamaño y protagonismo de solicitar
-                            una demo"): de una línea de 14 px a una tarjeta-botón en el bronce
-                            de la marca, con ícono y texto de 17 px. Bronce y no crema para no
-                            competir con "Continuar con correo", que sigue siendo el único
-                            botón relleno. */}
+                            demo (llega a ventas); quien prueba solo, al alta de arriba. */}
                         <div className="mt-6 h-px w-full bg-white/10" aria-hidden />
-                        <Link
-                            href="/registro"
-                            className="group mt-6 flex w-full items-center gap-4 rounded-xl border border-[#c39767]/50 bg-gradient-to-r from-[#c39767]/[0.18] to-[#c39767]/[0.05] px-4 py-4 text-left shadow-[0_0_32px_-10px_rgba(195,151,103,0.55)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#c39767]/85 hover:from-[#c39767]/[0.26] hover:shadow-[0_0_40px_-8px_rgba(195,151,103,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060302]"
-                        >
-                            <span
-                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#c39767]/20 text-[#d9b088] ring-1 ring-inset ring-[#c39767]/40"
-                                aria-hidden
+                        <p className="mt-5 text-center text-[14px] leading-snug text-[#f5f0e8]/70">
+                            ¿Llevas varias obras o un equipo?{" "}
+                            <Link
+                                href="/registro"
+                                className="inline-flex items-center gap-1 font-semibold text-[#c39767] underline-offset-4 transition-colors hover:text-[#d9b088] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60"
                             >
-                                <Users size={20} strokeWidth={1.75} />
-                            </span>
-                            <span className="flex min-w-0 flex-1 flex-col">
-                                <span className="text-[13px] leading-snug text-[#f5f0e8]/65">
-                                    ¿Llevas varias obras o un equipo?
-                                </span>
-                                <span className="text-[17px] font-semibold leading-snug text-[#e2bd92] transition-colors group-hover:text-[#f0cfa6]">
-                                    Solicita una demo
-                                </span>
-                            </span>
-                            <ArrowRight
-                                size={20}
-                                strokeWidth={2}
-                                className="shrink-0 text-[#c39767] transition-transform duration-200 group-hover:translate-x-1"
-                                aria-hidden
-                            />
-                        </Link>
+                                Solicita una demo
+                                <ArrowRight size={14} strokeWidth={2} aria-hidden />
+                            </Link>
+                        </p>
                     </motion.div>
                 </div>
             </div>
