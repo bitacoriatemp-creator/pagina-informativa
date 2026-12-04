@@ -182,7 +182,7 @@ export default function HeroHybrid() {
                         variants={fadeUp}
                         initial="hidden"
                         animate="visible"
-                        className="hero-area-cta pointer-events-auto w-full max-w-[400px] font-sans"
+                        className="hero-area-cta pointer-events-auto w-full max-w-[360px] font-sans"
                     >
                         {/* Social: Google con contorno oscuro, como en producción. */}
                         <div className="flex flex-col gap-3">
@@ -191,7 +191,7 @@ export default function HeroHybrid() {
                             <button
                                 type="button"
                                 onClick={handleGoogle}
-                                className="auth-field relative flex w-full items-center justify-center px-12 text-[15px] font-medium"
+                                className="auth-field relative flex !h-[42px] w-full items-center justify-center px-12 text-[14px] font-medium"
                             >
                                 <span className="absolute left-4 flex items-center" aria-hidden>
                                     <GoogleG />
@@ -203,7 +203,7 @@ export default function HeroHybrid() {
                             {APPLE_ENABLED && (
                                 <button
                                     type="button"
-                                    className="auth-field relative flex w-full items-center justify-center px-12 text-[15px] font-medium"
+                                    className="auth-field relative flex !h-[42px] w-full items-center justify-center px-12 text-[14px] font-medium"
                                 >
                                     <span className="absolute left-4 flex items-center" aria-hidden>
                                         <AppleLogo />
@@ -224,7 +224,7 @@ export default function HeroHybrid() {
                         <button
                             type="button"
                             onClick={handleCorreo}
-                            className="relative flex h-12 w-full items-center justify-center rounded-xl bg-[#f5f0e8] px-12 text-[15px] font-semibold text-[#1a120c] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060302]"
+                            className="relative flex h-[42px] w-full items-center justify-center rounded-xl bg-[#f5f0e8] px-12 text-[14px] font-semibold text-[#1a120c] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060302]"
                         >
                             <span className="absolute left-4 flex items-center text-[#1a120c]/70" aria-hidden>
                                 <Mail size={18} strokeWidth={1.75} />
@@ -247,16 +247,19 @@ export default function HeroHybrid() {
                         </p>
 
                         {/* Segunda puerta: quien lleva varias obras o un equipo va a pedir
-                            demo (llega a ventas); quien prueba solo, al alta de arriba. */}
+                            demo (llega a ventas); quien prueba solo, al alta de arriba.
+                            2026-12-04 (Luis): la misma línea de texto, solo más grande
+                            (pregunta 14 -> 16 px y "Solicita una demo" 14 -> 20 px), y los
+                            botones de arriba más chicos (48 -> 42 px de alto, 400 -> 360 px). */}
                         <div className="mt-6 h-px w-full bg-white/10" aria-hidden />
-                        <p className="mt-5 text-center text-[14px] leading-snug text-[#f5f0e8]/70">
+                        <p className="mt-5 text-center text-[16px] leading-snug text-[#f5f0e8]/70">
                             ¿Llevas varias obras o un equipo?{" "}
                             <Link
                                 href="/registro"
-                                className="inline-flex items-center gap-1 font-semibold text-[#c39767] underline-offset-4 transition-colors hover:text-[#d9b088] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60"
+                                className="mt-1 inline-flex items-center gap-1.5 text-[20px] font-semibold text-[#c39767] underline-offset-4 transition-colors hover:text-[#d9b088] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60"
                             >
                                 Solicita una demo
-                                <ArrowRight size={14} strokeWidth={2} aria-hidden />
+                                <ArrowRight size={20} strokeWidth={2} aria-hidden />
                             </Link>
                         </p>
                     </motion.div>
