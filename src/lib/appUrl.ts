@@ -9,6 +9,8 @@
      /auth?mode=register&plan=<plan>         → crear cuenta con un plan
      /auth?mode=register&plan=<plan>&billing=<monthly|annual>
                                              → plan de pago con su ciclo
+     /auth/google?plan=<plan>                → directo a la lista de cuentas
+                                               de Google (2026-12-03)
 
    `plan`: draft | resident | manager | executive | project_license.
    `billing` solo viaja con los planes de suscripción; Draft es gratis y
@@ -53,6 +55,22 @@ export function registerUrl(plan?: PlanKey, billing?: BillingCycle): string {
     const conCiclo = plan !== undefined && PLANES_SUSCRIPCION.includes(plan);
     return appUrl("/auth", {
         mode: "register",
+        plan,
+        billing: conCiclo ? billing : undefined,
+    });
+}
+
+/**
+ * "Continuar con Google" (Luis, 2026-12-03): directo a la lista de cuentas de
+ * Google, sin pasar por el alta. El viaje a Google solo lo puede armar la app
+ * (su llave de un solo uso vive en app.bitacoria.com), así que www abre la
+ * entrada /auth/google de la app y ella reemplaza la página por Google. La
+ * cuenta que ya existe entra directo; la nueva contesta el cuestionario de
+ * alta al volver de Google, antes de crearse.
+ */
+export function googleUrl(plan?: PlanKey, billing?: BillingCycle): string {
+    const conCiclo = plan !== undefined && PLANES_SUSCRIPCION.includes(plan);
+    return appUrl("/auth/google", {
         plan,
         billing: conCiclo ? billing : undefined,
     });

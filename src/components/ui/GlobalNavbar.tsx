@@ -44,7 +44,7 @@ const FONDO_MENU = "#060302";
 
 /* ── Sin botones hacia la app en la barra ──
    La barra es solo el logo y su menú. El embudo hacia la app vive donde el
-   usuario ya está leyendo: "Continuar con Google" y el correo del hero abren
+   usuario ya está leyendo: "Continuar con Google" (directo a Google) y el correo del hero abren
    el alta, y cada plan tiene su botón. Hasta el 5 de septiembre de 2026 hubo
    aquí un "Acceder" (la encuesta de /registro); del 9 al 12, "Iniciar sesión"
    y "Empezar gratis" hacia app.bitacoria.com, puestos dentro del PR de enlaces

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import HeroLiquidGlass from "./HeroLiquidGlass";
 import { irALegal } from "@/lib/eventos";
-import { registerUrl } from "@/lib/appUrl";
+import { googleUrl, registerUrl } from "@/lib/appUrl";
 
 /* Apple Sign-In requiere cuenta Apple Developer ($99/año).
    El botón ya está construido abajo — cambia a `true` cuando el
@@ -85,12 +85,11 @@ export default function HeroHybrid() {
        porque no viaja en la URL. Ahora son dos botones que abren el alta en la app,
        y una línea aparte manda a las constructoras con varias obras a pedir demo
        (/registro), que llega a ventas. */
-    const irALaApp = () => window.location.assign(registerUrl("draft"));
-
-    /* www nunca autentica: los dos botones abren el alta en la app, que es donde
-       viven el botón real de Google y el formulario de correo. */
-    const handleGoogle = () => irALaApp();
-    const handleCorreo = () => irALaApp();
+    /* www nunca autentica: el correo abre el alta en la app y Google, desde el
+       2026-12-03 (Luis), va directo a la lista de cuentas de Google por la entrada
+       /auth/google de la app (antes también abría el alta, con un paso de más). */
+    const handleGoogle = () => window.location.assign(googleUrl("draft"));
+    const handleCorreo = () => window.location.assign(registerUrl("draft"));
 
     /* minh-100dvh en vez de min-h-screen: en iOS Safari la barra de
        direcciones hace que 100vh sea mayor que la pantalla visible. */
@@ -177,7 +176,7 @@ export default function HeroHybrid() {
                         relleno (Continuar) fija la jerarquía.
                         Todo en font-sans (Kumbh): Teko es condensada y a este
                         tamaño apretaba los botones y volvía ilegible el aviso.
-                        Google y correo abren el alta en la app. */}
+                        Google va directo a Google; el correo abre el alta en la app. */}
                     <motion.div
                         custom={3}
                         variants={fadeUp}
