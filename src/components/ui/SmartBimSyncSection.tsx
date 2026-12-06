@@ -41,7 +41,7 @@ const ACCENT = ACENTO.bim;
 //   la trae como prueba, y el asistente dice lo que ve en la foto
 //   (draft_foto_consulta.py:1 del servidor).
 // - "Todo el equipo, los mismos datos": texto nuevo del plan 8.4. Más de una
-//   persona por obra solo desde Max: 3 usuarios en Max y sin tope en Ultra
+//   persona por obra solo desde Max: 4 usuarios en Max (Luis 2026-12-06: el dueño y 3 más) y sin tope en Ultra
 //   (tier_guard.py:1036-1105 del servidor; PlanesSection.tsx:183 y :224).
 // - "De la obra a la oficina": el de Luis, tal cual y con su mismo icono, el
 //   cubo (Box), que también es el de BIM Sync en la isla y en la tabla de
@@ -57,7 +57,7 @@ const FEATURES: { Icon: LucideIcon; title: string; body: string; note?: string }
     {
         Icon: Users,
         title: "Todo el equipo, los mismos datos",
-        body: "Quien entra a la obra ve el mismo avance, el mismo cronograma y la misma bitácora. Hasta 3 usuarios en Max y sin tope en Ultra.",
+        body: "Quien entra a la obra ve el mismo avance, el mismo cronograma y la misma bitácora. Hasta 4 usuarios en Max y sin tope en Ultra.",
     },
     {
         Icon: Box,

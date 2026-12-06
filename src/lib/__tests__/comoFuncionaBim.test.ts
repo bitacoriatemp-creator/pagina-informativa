@@ -392,7 +392,7 @@ describe("la sección de Smart BIM", () => {
         expect(seccion).not.toContain("La lectura de fotos con IA");
         expect(seccion).toContain('title: "Todo el equipo, los mismos datos"');
         expect(seccion).toContain(
-            "Quien entra a la obra ve el mismo avance, el mismo cronograma y la misma bitácora. Hasta 3 usuarios en Max y sin tope en Ultra.",
+            "Quien entra a la obra ve el mismo avance, el mismo cronograma y la misma bitácora. Hasta 4 usuarios en Max y sin tope en Ultra.",
         );
         expect(seccion).toContain('title: "De la obra a la oficina"');
         // Con su icono de main, el cubo (plan 8.4: "se queda como está").
@@ -542,7 +542,7 @@ describe("las etiquetas moradas van enteras: al 85 % no llegan a 4.5 a 1 (WCAG 1
     });
 });
 
-describe('"Hasta 3 usuarios en Max y sin tope en Ultra" es lo de la tarjeta de planes', () => {
+describe('"Hasta 4 usuarios en Max y sin tope en Ultra" es lo de la tarjeta de planes', () => {
     const PLANES = readFileSync(resolve(RAIZ, "src/components/ui/PlanesSection.tsx"), "utf8");
 
     /** Texto de una tarjeta: desde su planKey hasta el de la siguiente (o el cierre de la lista). */
@@ -555,10 +555,10 @@ describe('"Hasta 3 usuarios en Max y sin tope en Ultra" es lo de la tarjeta de p
         return PLANES.slice(inicio, fin);
     }
 
-    it("Max (manager) dice 3 usuarios y Ultra (executive), usuarios ilimitados", () => {
+    it("Max (manager) dice 4 usuarios y Ultra (executive), usuarios ilimitados", () => {
         expect(PLAN_PRICING.find((p) => p.planKey === "manager")?.title).toBe("MAX");
         expect(PLAN_PRICING.find((p) => p.planKey === "executive")?.title).toBe("ULTRA");
-        expect(tarjeta("manager")).toContain('title: "USUARIOS", desc: "3 usuarios"');
+        expect(tarjeta("manager")).toContain('title: "USUARIOS", desc: "4 usuarios"');
         expect(tarjeta("executive")).toContain('title: "USUARIOS", desc: "Usuarios ilimitados"');
         // Pro y los planes de abajo son de una persona.
         expect(tarjeta("resident")).toContain('title: "USUARIOS", desc: "Licencia individual"');

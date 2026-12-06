@@ -180,7 +180,7 @@ const PLANS = [
         features: [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "10 obras simultáneas", included: true },
             { icon: Layers, title: "FRENTES", desc: "Múltiples frentes y zonas", included: true },
-            { icon: Users, title: "USUARIOS", desc: "3 usuarios", included: true },
+            { icon: Users, title: "USUARIOS", desc: "4 usuarios", included: true },
             { icon: Gauge, title: "SIN LÍMITE DIARIO", desc: "Usa la app sin tope por día", included: true },
 
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },

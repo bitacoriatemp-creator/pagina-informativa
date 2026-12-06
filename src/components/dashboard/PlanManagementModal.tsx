@@ -116,7 +116,7 @@ export default function PlanManagementModal({ isOpen, onClose }: PlanManagementM
                             }
                             features={[
                                 { title: "10 Bitácoras Activas", desc: "Capacidad robusta diseñada para constructoras y PyMES." },
-                                { title: "Team Work (3 Usuarios)", desc: "Colaboración en tiempo real entre residente, supervisor y director." },
+                                { title: "Team Work (4 Usuarios)", desc: "Colaboración en tiempo real entre residente, supervisor y director." },
                                 { title: "Smart BIM Sync", desc: "Conecta tu modelo 3D con la realidad física, tiempo y costos de la obra." },
                                 { title: "Módulo Predictivo Completo", desc: "Smart Calendar y Smart Concepts trabajando en conjunto." },
                                 { title: "Soporte Prioritario", desc: "Canal directo de atención para resolver dudas técnicas de tu equipo en obra." }
