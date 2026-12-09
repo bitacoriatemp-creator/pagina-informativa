@@ -251,7 +251,7 @@ const FEATURE_EXPLANATIONS: Record<string, string> = {
     "OBRAS ACTIVAS": "Proyectos en ejecución simultánea.",
     "TORRES": "Si tu catálogo viene por torres, el programa y el avance se llevan por torre.",
     "USUARIOS": "Miembros bajo la misma licencia.",
-    "USO DE LA IA": "La IA tiene un tope semanal y uno de seguridad por día, que crecen con el plan. El plan gratis trae 2 consultas para probar.",
+    "USO DE LA IA": "Topes por semana y por día que crecen con el plan.",
     "SMART LOG": "Interfaz central de bitácoras y registros.",
     "SMART CALENDAR": "Diagramas de Gantt impulsados por IA.",
     "SMART CONCEPTS": "Catálogo inteligente de construcción.",
