@@ -32,7 +32,7 @@ const PLUS = leerPlanDeInteres("?plan=plus&billing=annual");
 const DATOS: LeadDatos = {
     nombre: "SMOKE Prueba Uno",
     email: "prueba@example.com",
-    whatsapp: "+52 55 1234 5678",
+    whatsapp: "+52 55 2468 1357",
     perfil: "Constructora o contratista",
     obras_activas: "4",
     interes_compra: "Muy probable — estoy evaluando seriamente",
@@ -207,19 +207,19 @@ describe("qué pasa después", () => {
 
 describe("Solicitud recibida (solo cuando el servidor la guardó)", () => {
     it("demo: recibida, gracias y el número al que escribimos", () => {
-        expect(textosRecibida({ nombre: "Ana López", plan: null, whatsapp: "+52 55 1234 5678" })).toEqual({
+        expect(textosRecibida({ nombre: "Ana López", plan: null, whatsapp: "+52 55 2468 1357" })).toEqual({
             antetitulo: "Solicitud de demo",
             titulo: "Solicitud recibida",
-            entrada: "Gracias, Ana. Te escribimos por WhatsApp al +52 55 1234 5678 para agendar tu demo.",
+            entrada: "Gracias, Ana. Te escribimos por WhatsApp al +52 55 2468 1357 para agendar tu demo.",
             extra: "No hace falta, pero si prefieres escribirnos tú:",
             boton: "Escríbenos por WhatsApp",
         });
     });
 
     it("Plus: el remate es el alta", () => {
-        const t = textosRecibida({ nombre: "Ana", plan: PLUS, whatsapp: "+52 55 1234 5678" });
+        const t = textosRecibida({ nombre: "Ana", plan: PLUS, whatsapp: "+52 55 2468 1357" });
         expect(t.antetitulo).toBe("Plan Plus");
-        expect(t.entrada).toBe("Gracias, Ana. Te escribimos por WhatsApp al +52 55 1234 5678 para darte de alta en Plus.");
+        expect(t.entrada).toBe("Gracias, Ana. Te escribimos por WhatsApp al +52 55 2468 1357 para darte de alta en Plus.");
     });
 
     it("sin nombre ni número no deja huecos", () => {
@@ -259,7 +259,7 @@ describe("el mensaje sale del mismo cuerpo que va al servidor", () => {
         const armado = armarCuerpoDemo({
             nombre: "Juan Pérez",
             email: "obra@ejemplo.mx",
-            whatsapp: "55 1234 5678",
+            whatsapp: "55 2468 1357",
             pais: "MX",
             perfil: "supervision",
             obras_activas: "",
@@ -271,7 +271,7 @@ describe("el mensaje sale del mismo cuerpo que va al servidor", () => {
         expect(datosDelMensaje(armado.cuerpo, PLUS)).toEqual({
             nombre: "Juan Pérez",
             email: "obra@ejemplo.mx",
-            whatsapp: "+52 55 1234 5678",
+            whatsapp: "+52 55 2468 1357",
             perfil: "Supervisión o DRO (director responsable de obra)",
             obras_activas: null,
             interes_compra: "Solo investigando — no estoy en el mercado ahora",
@@ -284,14 +284,14 @@ describe("el mensaje sale del mismo cuerpo que va al servidor", () => {
         const armado = armarCuerpoDemo({
             nombre: "Ana Ruiz",
             email: "ana@ejemplo.co",
-            whatsapp: "+57 300 123 4567",
+            whatsapp: "+57 300 246 8135",
             pais: "CO",
             perfil: "otro",
             obras_activas: "2",
             interes_compra: "curioso",
         });
         expect(armado.ok && datosDelMensaje(armado.cuerpo, null)).toMatchObject({
-            whatsapp: "+573001234567",
+            whatsapp: "+573002468135",
             pais: "Colombia",
             obras_activas: 2,
             plan: null,

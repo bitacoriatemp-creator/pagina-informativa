@@ -704,7 +704,7 @@ export default function Formulario() {
                                 <Renglon
                                     n="03"
                                     htmlFor="reg-whatsapp"
-                                    nota={paisEsMexico ? "10 dígitos" : "con lada del país"}
+                                    nota={paisEsMexico ? "10 dígitos" : "con + y lada del país"}
                                 >
                                     WhatsApp
                                 </Renglon>

@@ -37,7 +37,7 @@ const CONTRATO = JSON.parse(
 const HOJA_DEL_EJEMPLO: HojaDemo = {
     nombre: "Juan Pérez",
     email: "obra@ejemplo.mx",
-    whatsapp: "55 1234 5678",
+    whatsapp: "55 2468 1357",
     pais: "MX",
     perfil: "constructora",
     obras_activas: "8",
@@ -111,7 +111,7 @@ describe("mensaje de WhatsApp", () => {
     const base = {
         nombre: "SMOKE Prueba",
         email: "prueba@example.com",
-        whatsapp: "+52 55 1234 5678",
+        whatsapp: "+52 55 2468 1357",
         perfil: "Residente o superintendente de obra",
         interes_compra: "Probable",
         pais: "México",
@@ -145,7 +145,7 @@ describe("las claves del mensaje de WhatsApp", () => {
         const msg = armarMensaje({
             nombre: "SMOKE Prueba",
             email: "prueba@example.com",
-            whatsapp: "+52 55 1234 5678",
+            whatsapp: "+52 55 2468 1357",
             perfil: "Residente o superintendente de obra",
             obras_activas: "3",
             interes_compra: "Probable",
@@ -153,14 +153,14 @@ describe("las claves del mensaje de WhatsApp", () => {
             plan: leerPlanDeInteres("?plan=plus&billing=annual"),
         });
         expect(etiquetas(msg)).toEqual(["Nombre", "Correo", "WhatsApp", "Perfil", "Plan", "Obras activas", "Interés", "País"]);
-        expect(msg).toContain("WhatsApp: +52 55 1234 5678");
+        expect(msg).toContain("WhatsApp: +52 55 2468 1357");
     });
 
     it("sin plan y sin obras: no deja renglones vacíos", () => {
         const msg = armarMensaje({
             nombre: "SMOKE Prueba",
             email: "prueba@example.com",
-            whatsapp: "+52 55 1234 5678",
+            whatsapp: "+52 55 2468 1357",
             perfil: "Residente o superintendente de obra",
             obras_activas: null,
             interes_compra: "Probable",
@@ -173,7 +173,7 @@ describe("las claves del mensaje de WhatsApp", () => {
         const datos = {
             nombre: "SMOKE Prueba",
             email: "prueba@example.com",
-            whatsapp: "+573001234567",
+            whatsapp: "+573002468135",
             perfil: "Arquitecto o ingeniero independiente",
             interes_compra: "Curioso",
             pais: "Colombia",
@@ -200,7 +200,7 @@ describe("las claves del mensaje de WhatsApp", () => {
         expect(armado.ok).toBe(true);
         if (!armado.ok) return;
         const msg = armarMensaje(datosDelMensaje(armado.cuerpo, null));
-        expect(msg).toContain("WhatsApp: +52 55 1234 5678");
+        expect(msg).toContain("WhatsApp: +52 55 2468 1357");
         expect(msg).toContain("Perfil: Constructora o contratista");
         expect(msg).toContain("Interés: Muy probable — estoy evaluando seriamente");
         expect(msg).toContain("Obras activas: 8");

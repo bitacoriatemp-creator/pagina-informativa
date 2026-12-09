@@ -8,6 +8,7 @@ import {
     INTERESES,
     MENSAJES,
     PAISES,
+    PATRON_LADA_MX,
     PERFILES,
     armarCuerpoDemo,
     cuerpoParaEnviar,
@@ -17,6 +18,8 @@ import {
     normalizarWhatsApp,
     normalizarWhatsAppMx,
     normalizarWhatsAppOtroPais,
+    numeroSospechoso,
+    revisarWhatsApp,
     type HojaDemo,
 } from "../demoContrato";
 
@@ -27,7 +30,7 @@ import {
  * al revés), estas pruebas se rompen.
  */
 
-type Caso = { entrada: string; salida: string | null };
+type Caso = { entrada: string; salida: string | null; motivo?: string | null };
 
 const CONTRATO = JSON.parse(
     readFileSync(resolve(process.cwd(), "src/lib/__tests__/fixtures/contrato_cuestionario.json"), "utf8"),
@@ -38,7 +41,7 @@ const CONTRATO = JSON.parse(
         interes_compra_demo: [string, string][];
     };
     mensajes: Record<string, string>;
-    whatsapp: { mx: Caso[]; otro_pais: Caso[] };
+    whatsapp: { mx: Caso[]; otro_pais: Caso[]; _patron_lada_mx: string };
     nombre: { casos: Caso[] };
     ejemplos: { demo_cuerpo: Record<string, unknown> };
     demo: { mensajes_extra: Record<string, string> };
@@ -55,10 +58,27 @@ describe("el contrato que se lee es el del plan", () => {
 });
 
 describe("WhatsApp de México: todos los casos del contrato", () => {
-    it.each(CONTRATO.whatsapp.mx.map((c) => [c.entrada, c.salida] as const))("%j → %j", (entrada, salida) => {
-        expect(normalizarWhatsAppMx(entrada)).toBe(salida);
-        // Con país México la hoja usa esta misma regla.
-        expect(normalizarWhatsApp(entrada, "MX")).toBe(salida);
+    it.each(CONTRATO.whatsapp.mx.map((c) => [c.entrada, c.salida, c.motivo ?? null] as const))(
+        "%j → %j (%j)",
+        (entrada, salida, motivo) => {
+            expect(normalizarWhatsAppMx(entrada)).toBe(salida);
+            // Con país México la hoja usa esta misma regla, y dice por qué no sirve.
+            expect(normalizarWhatsApp(entrada, "MX")).toBe(salida);
+            expect(revisarWhatsApp(entrada, "MX")).toEqual({ salida, motivo });
+        },
+    );
+
+    it("las ladas que existen son las del contrato, tal cual", () => {
+        expect(PATRON_LADA_MX).toBe(CONTRATO.whatsapp._patron_lada_mx);
+    });
+
+    it("números de relleno (Luis, 2026-12-09)", () => {
+        for (const relleno of ["5512345678", "5511223344", "5512121212", "5512341234", "5598765432", "5555555555"]) {
+            expect(numeroSospechoso(relleno)).toBe(true);
+        }
+        for (const real of ["5524681357", "3312947760", "8119472035"]) {
+            expect(numeroSospechoso(real)).toBe(false);
+        }
     });
 
     it("vacío o ausente no truena", () => {
@@ -68,12 +88,16 @@ describe("WhatsApp de México: todos los casos del contrato", () => {
 });
 
 describe("WhatsApp de otro país: todos los casos del contrato", () => {
-    it.each(CONTRATO.whatsapp.otro_pais.map((c) => [c.entrada, c.salida] as const))("%j → %j", (entrada, salida) => {
-        expect(normalizarWhatsAppOtroPais(entrada)).toBe(salida);
-        // Con cualquier país que no sea México (también "Otro") la hoja usa esta.
-        expect(normalizarWhatsApp(entrada, "CO")).toBe(salida);
-        expect(normalizarWhatsApp(entrada, "OT")).toBe(salida);
-    });
+    it.each(CONTRATO.whatsapp.otro_pais.map((c) => [c.entrada, c.salida, c.motivo ?? null] as const))(
+        "%j → %j (%j)",
+        (entrada, salida, motivo) => {
+            expect(normalizarWhatsAppOtroPais(entrada)).toBe(salida);
+            // Con cualquier país que no sea México (también "Otro") la hoja usa esta.
+            expect(normalizarWhatsApp(entrada, "CO")).toBe(salida);
+            expect(normalizarWhatsApp(entrada, "OT")).toBe(salida);
+            expect(revisarWhatsApp(entrada, "CO")).toEqual({ salida, motivo });
+        },
+    );
 
     it("con otro país, 10 dígitos sin lada no pasan: no se guardan como si fueran de México", () => {
         expect(normalizarWhatsApp("4155550123", "US")).toBeNull();
@@ -84,10 +108,30 @@ describe("WhatsApp de otro país: todos los casos del contrato", () => {
         expect(normalizarWhatsApp("+1 415 555 0123", "MX")).toBeNull();
     });
 
-    it("el aviso cambia con el país", () => {
+    it("el + se lee tras las marcas invisibles de un número copiado, espacios o un paréntesis", () => {
+        const [lre, pdf, lrm] = [0x202a, 0x202c, 0x200e].map((c) => String.fromCharCode(c));
+        expect(revisarWhatsApp(`${lre}+57 300 246 8135${pdf}`, "CO")).toEqual({ salida: "+573002468135", motivo: null });
+        expect(revisarWhatsApp(`${lrm}+1 415 555 0123`, "US")).toEqual({ salida: "+14155550123", motivo: null });
+        expect(revisarWhatsApp("(+57) 300 246 8135", "CO")).toEqual({ salida: "+573002468135", motivo: null });
+        // Sin "+" no hay lada: el aviso dice que se empieza con "+".
+        expect(revisarWhatsApp("57 300 246 8135", "CO")).toEqual({ salida: null, motivo: "formato" });
+        expect(mensajeWhatsApp("CO")).toContain("empezando con +");
+    });
+
+    it("+52 con 8 dígitos pide completar el número, no dice que la lada no existe", () => {
+        expect(revisarWhatsApp("+52 5524 6813", "MX")).toEqual({ salida: null, motivo: "formato" });
+        expect(revisarWhatsApp("+52 5524 6813", "CO")).toEqual({ salida: null, motivo: "formato" });
+        expect(mensajeWhatsApp("MX", "formato")).toBe(CONTRATO.mensajes.whatsapp);
+    });
+
+    it("el aviso cambia con el país y dice si la lada no existe o el número es de relleno", () => {
         expect(mensajeWhatsApp("MX")).toBe(CONTRATO.mensajes.whatsapp);
         expect(mensajeWhatsApp("mx")).toBe(CONTRATO.mensajes.whatsapp);
         expect(mensajeWhatsApp("US")).toBe(CONTRATO.mensajes.whatsapp_otro_pais);
+        expect(mensajeWhatsApp("MX", "formato")).toBe(CONTRATO.mensajes.whatsapp);
+        expect(mensajeWhatsApp("MX", "lada")).toBe(CONTRATO.mensajes.whatsapp_lada);
+        expect(mensajeWhatsApp("MX", "sospechoso")).toBe(CONTRATO.mensajes.whatsapp_sospechoso);
+        expect(mensajeWhatsApp("CO", "sospechoso")).toBe(CONTRATO.mensajes.whatsapp_sospechoso);
     });
 });
 
@@ -144,6 +188,8 @@ describe("avisos junto a cada campo: los del contrato", () => {
         expect(MENSAJES.perfil).toBe(CONTRATO.mensajes.perfil);
         expect(MENSAJES.whatsapp).toBe(CONTRATO.mensajes.whatsapp);
         expect(MENSAJES.whatsapp_otro_pais).toBe(CONTRATO.mensajes.whatsapp_otro_pais);
+        expect(MENSAJES.whatsapp_lada).toBe(CONTRATO.mensajes.whatsapp_lada);
+        expect(MENSAJES.whatsapp_sospechoso).toBe(CONTRATO.mensajes.whatsapp_sospechoso);
     });
 
     it("los propios de la demo", () => {
@@ -169,7 +215,7 @@ describe("avisos junto a cada campo: los del contrato", () => {
 const HOJA_DEL_EJEMPLO: HojaDemo = {
     nombre: "Juan Pérez",
     email: "obra@ejemplo.mx",
-    whatsapp: "+525512345678",
+    whatsapp: "+525524681357",
     pais: "MX",
     perfil: "constructora",
     obras_activas: "8",
@@ -192,7 +238,7 @@ describe("el cuerpo que viaja al servidor", () => {
             ...HOJA_DEL_EJEMPLO,
             nombre: "  Juan   Pérez ",
             email: " OBRA@Ejemplo.MX ",
-            whatsapp: "(55) 1234-5678",
+            whatsapp: "(55) 2468-1357",
             pais: "mx",
             obras_activas: " 8 ",
         });
@@ -217,8 +263,20 @@ describe("el cuerpo que viaja al servidor", () => {
     });
 
     it("otro país con lada: se guarda con + y sus dígitos", () => {
-        const armado = armarCuerpoDemo({ ...HOJA_DEL_EJEMPLO, pais: "CO", whatsapp: "+57 300 123 4567" });
-        expect(armado.ok && armado.cuerpo.whatsapp).toBe("+573001234567");
+        const armado = armarCuerpoDemo({ ...HOJA_DEL_EJEMPLO, pais: "CO", whatsapp: "+57 300 246 8135" });
+        expect(armado.ok && armado.cuerpo.whatsapp).toBe("+573002468135");
+    });
+
+    it.each([
+        ["un número de relleno", "MX", "55 1234 5678", "whatsapp_sospechoso"],
+        ["pares seguidos", "MX", "55 1122 3344", "whatsapp_sospechoso"],
+        ["una lada que no existe", "MX", "21 0482 9175", "whatsapp_lada"],
+        ["relleno de otro país", "CO", "+57 300 123 4567", "whatsapp_sospechoso"],
+    ])("%s no pasa y el aviso lo dice", (_caso, pais, whatsapp, mensaje) => {
+        const armado = armarCuerpoDemo({ ...HOJA_DEL_EJEMPLO, pais, whatsapp });
+        expect(armado.ok).toBe(false);
+        if (armado.ok) return;
+        expect(armado.errores).toEqual({ whatsapp: CONTRATO.mensajes[mensaje] });
     });
 
     it("marca TODOS los campos malos a la vez, con el aviso del contrato", () => {

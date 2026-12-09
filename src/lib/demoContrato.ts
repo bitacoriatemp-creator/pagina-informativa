@@ -68,63 +68,155 @@ export const CAMPOS_DEMO: readonly CampoDemo[] = [
 
 /** Avisos junto a cada campo: los del contrato (mensajes y demo.mensajes_extra).
     Nunca el nombre interno del campo. */
-export const MENSAJES: Record<CampoDemo | "whatsapp_otro_pais", string> = {
+export const MENSAJES: Record<CampoDemo | "whatsapp_otro_pais" | "whatsapp_lada" | "whatsapp_sospechoso", string> = {
     nombre: "Escribe tu nombre y apellido.",
     email: "Escribe un correo válido.",
-    whatsapp: "Escribe tu WhatsApp a 10 dígitos, por ejemplo 55 1234 5678.",
-    whatsapp_otro_pais: "Escribe tu número con lada del país, de 8 a 15 dígitos.",
+    whatsapp: "Escribe tu WhatsApp a 10 dígitos, con la lada.",
+    whatsapp_otro_pais: "Escribe tu número empezando con + y la lada de tu país, de 8 a 15 dígitos.",
+    whatsapp_lada: "Esa lada no existe en México. Revisa los primeros dígitos.",
+    whatsapp_sospechoso: "Ese número no parece real. Escribe uno en el que te podamos contactar.",
     pais: "Elige tu país.",
     perfil: "Elige a qué te dedicas.",
     obras_activas: "Escribe cuántas obras llevas, de 0 a 999.",
     interes_compra: "Elige qué tan listo estás.",
 };
 
-/** El aviso del WhatsApp depende del país elegido. */
-export function mensajeWhatsApp(pais: string): string {
+/** Por qué no sirve un WhatsApp (el `motivo` de cada caso del contrato). */
+export type MotivoWhatsApp = "formato" | "lada" | "sospechoso";
+
+/** El aviso del WhatsApp: si la lada no existe o es un número de relleno, lo dice; si no, la regla del país. */
+export function mensajeWhatsApp(pais: string, motivo: MotivoWhatsApp | null = null): string {
+    if (motivo === "lada") return MENSAJES.whatsapp_lada;
+    if (motivo === "sospechoso") return MENSAJES.whatsapp_sospechoso;
     return pais.trim().toUpperCase() === "MX" ? MENSAJES.whatsapp : MENSAJES.whatsapp_otro_pais;
 }
 
 /* ── WhatsApp ───────────────────────────────────────────────────── */
+/* Luis, 2026-12-09: además del largo, la lada de México tiene que existir y
+   no se aceptan números de relleno (12345678, 11223344…). Es la misma regla
+   del servidor (cuestionario_alta.revisar_whatsapp) y del registro de la app;
+   los casos del contrato la fijan en los tres lados. */
 
 /**
- * Número de México → `+52` y 10 dígitos, o null. Se quita todo lo que no sea
- * dígito y los prefijos 521 (13 dígitos), 52 (12) y 01 (12). Quedan 10
- * dígitos, el primero de 2 a 9 y no todos iguales.
+ * Ladas de México que existen: región MX de libphonenumber (la de fijos, que también cubre
+ * las de celular). Es el `_patron_lada_mx` del contrato TAL CUAL; una prueba lo compara.
  */
+export const PATRON_LADA_MX =
+    "(?:2(?:0[01]|2\\d|3[1-35-8]|4[13-9]|7[1-689]|8[1-578]|9[467])|3(?:1[1-79]|[2458][1-9]|3\\d|" +
+    "7[1-8]|9[1-5])|4(?:1[1-57-9]|[267][1-9]|3[1-8]|[45]\\d|8[1-35-9]|9[2-689])|5(?:[56]\\d|88|" +
+    "9[1-79])|6(?:1[2-68]|[2-4][1-9]|5[1-36-9]|6[0-57-9]|7[1-7]|8[67]|9[4-8])|7(?:[1346][1-9]|" +
+    "[27]\\d|5[13-9]|8[1-69]|9[17])|8(?:1\\d|2[13-689]|3[1-6]|4[124-6]|6[1246-9]|7[0-378]|9[12479])|" +
+    "9(?:1[346-9]|2[1-4]|3[2-46-8]|5[1348]|[69]\\d|7[12]|8[1-8]))";
+
+const LADA_MX = new RegExp(`^${PATRON_LADA_MX}\\d{7}$`);
+
+/**
+ * Marcas invisibles que traen los números copiados (los contactos del iPhone envuelven el número en
+ * U+202A…U+202C; hay teclados que meten U+200E o un espacio de ancho cero): se quitan antes de todo.
+ * La misma lista que el servidor (`_INVISIBLES`) y la app, carácter por carácter.
+ */
+const INVISIBLES = new RegExp("[\\u00ad\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]", "g");
+/**
+ * Lo que puede ir antes del "+": espacios y el "(" de "(+57)". Lista explícita, la del servidor
+ * (`_ANTES_DEL_MAS`): trim() y el strip() de Python no quitan los mismos caracteres.
+ */
+const ANTES_DEL_MAS = new RegExp("^[ \\t\\n\\v\\f\\r\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000(]*\\+");
+
+function sinInvisibles(texto: string): string {
+    return texto.replace(INVISIBLES, "");
+}
+
+/** ¿El número empieza con "+" (tras espacios o un "(")? Recibe el texto ya sin marcas invisibles. */
+function empiezaConMas(texto: string): boolean {
+    return ANTES_DEL_MAS.test(texto);
+}
+
+export interface RevisionWhatsApp {
+    /** `+52` y 10 dígitos, o `+` y los dígitos de otro país; null si no sirve. */
+    salida: string | null;
+    motivo: MotivoWhatsApp | null;
+}
+
+/** ¿Los dígitos van de uno en uno hacia arriba (1) o hacia abajo (-1)? Como en el teclado, el 9 sigue con el 0. */
+function escalera(texto: string, paso: 1 | -1): boolean {
+    const esperado = (paso + 10) % 10;
+    for (let i = 1; i < texto.length; i++) {
+        if ((Number(texto[i]) - Number(texto[i - 1]) + 10) % 10 !== esperado) return false;
+    }
+    return true;
+}
+
+/**
+ * Número de relleno (misma regla que el servidor, `numero_sospechoso`): se miran los dígitos del
+ * final. Lo es si los últimos 7 son el mismo dígito o van en escalera, o si los últimos 8 van en
+ * pares de escalera (11223344), repiten un bloque de 1, 2 o 4 dígitos (12121212, 12341234) o
+ * usan 2 dígitos distintos o menos.
+ */
+export function numeroSospechoso(digitos: string): boolean {
+    if (digitos.length < 8 || !/^[0-9]+$/.test(digitos)) return false;
+    const siete = digitos.slice(-7);
+    const ocho = digitos.slice(-8);
+    if (new Set(siete).size === 1 || escalera(siete, 1) || escalera(siete, -1)) return true;
+    const pares = ocho[0] + ocho[2] + ocho[4] + ocho[6];
+    const nones = ocho[1] + ocho[3] + ocho[5] + ocho[7];
+    if (pares === nones && (escalera(pares, 1) || escalera(pares, -1))) return true;
+    if ([1, 2, 4].some((largo) => ocho === ocho.slice(0, largo).repeat(8 / largo))) return true;
+    return new Set(ocho).size <= 2;
+}
+
+/**
+ * La regla del servidor (`revisar_whatsapp`). Primero se quitan las marcas invisibles. Con "+" (puede
+ * ir tras espacios o un "(") y una lada que no es la 52: otro país (8 a 15 dígitos, el primero no es 0,
+ * no de relleno). Si no, México: se quitan 521, 52 y 01; quedan 10 dígitos que empiezan de 2 a 9 y no
+ * con 52, no de relleno y con una lada que existe.
+ */
+function revisar(crudo: string): RevisionWhatsApp {
+    const texto = sinInvisibles(crudo);
+    let digitos = texto.replace(/\D/g, "");
+    if (!digitos) return { salida: null, motivo: "formato" };
+    if (empiezaConMas(texto) && !digitos.startsWith("52")) {
+        if (digitos.length < 8 || digitos.length > 15 || digitos[0] === "0") return { salida: null, motivo: "formato" };
+        if (numeroSospechoso(digitos)) return { salida: null, motivo: "sospechoso" };
+        return { salida: `+${digitos}`, motivo: null };
+    }
+    if (digitos.length === 13 && digitos.startsWith("521")) digitos = digitos.slice(3);
+    else if (digitos.length === 12 && (digitos.startsWith("52") || digitos.startsWith("01"))) digitos = digitos.slice(2);
+    // 10 dígitos que empiezan con 52: ninguna lada de México empieza así; es la del país con 2 dígitos de
+    // menos ("+52 5524 6813"). Falta completar el número, no cambiar la lada.
+    if (digitos.length !== 10 || digitos[0] === "0" || digitos[0] === "1" || digitos.startsWith("52")) {
+        return { salida: null, motivo: "formato" };
+    }
+    if (new Set(digitos).size === 1 || numeroSospechoso(digitos)) return { salida: null, motivo: "sospechoso" };
+    if (!LADA_MX.test(digitos)) return { salida: null, motivo: "lada" };
+    return { salida: `+52${digitos}`, motivo: null };
+}
+
+/**
+ * La regla según el país elegido. México: el número se lee como de México aunque traiga "+"
+ * (se quitan 521, 52 y 01) y quedan 10 dígitos con una lada que existe. Cualquier otro país
+ * (también "Otro / No listado"): con lada, es decir con "+"; si la lada es 52, es de México y se
+ * aplica esa regla. Con otro país NO se aceptan 10 dígitos sueltos: un número de Estados Unidos
+ * o de Colombia también tiene 10 y quedaría guardado como si fuera de México.
+ */
+export function revisarWhatsApp(entrada: string | null | undefined, pais: string): RevisionWhatsApp {
+    const texto = typeof entrada === "string" ? entrada : "";
+    if (pais.trim().toUpperCase() === "MX") return revisar(texto.replace(/\+/g, ""));
+    return empiezaConMas(sinInvisibles(texto)) ? revisar(texto) : { salida: null, motivo: "formato" };
+}
+
+/** Número de México → `+52` y 10 dígitos, o null. */
 export function normalizarWhatsAppMx(entrada: string | null | undefined): string | null {
-    let d = (entrada ?? "").replace(/\D/g, "");
-    if (d.length === 13 && d.startsWith("521")) d = d.slice(3);
-    else if (d.length === 12 && d.startsWith("52")) d = d.slice(2);
-    else if (d.length === 12 && d.startsWith("01")) d = d.slice(2);
-    if (d.length !== 10) return null;
-    if (!/^[2-9]/.test(d)) return null;
-    if (/^(\d)\1{9}$/.test(d)) return null;
-    return `+52${d}`;
+    return revisarWhatsApp(entrada, "MX").salida;
 }
 
-/**
- * Número de otro país → `+` y sus dígitos, o null. Tiene que empezar con `+`
- * (la lada); de 8 a 15 dígitos, el primero de 1 a 9. Si la lada es 52, es de
- * México y se aplica esa regla.
- */
+/** Número de otro país → `+` y sus dígitos, o null (con lada 52, la regla de México). */
 export function normalizarWhatsAppOtroPais(entrada: string | null | undefined): string | null {
-    const t = (entrada ?? "").trim();
-    if (!t.startsWith("+")) return null;
-    const d = t.replace(/\D/g, "");
-    if (d.startsWith("52")) return normalizarWhatsAppMx(t);
-    if (d.length < 8 || d.length > 15) return null;
-    if (d.startsWith("0")) return null;
-    return `+${d}`;
+    return revisarWhatsApp(entrada, "OTRO").salida;
 }
 
-/**
- * La regla según el país elegido: México, 10 dígitos; cualquier otro (también
- * "Otro / No listado"), con lada. Con otro país NO se aceptan 10 dígitos
- * sueltos: un número de Estados Unidos o de Colombia también tiene 10 y
- * quedaría guardado como si fuera de México.
- */
+/** La salida limpia según el país elegido, o null si no sirve. */
 export function normalizarWhatsApp(entrada: string | null | undefined, pais: string): string | null {
-    return pais.trim().toUpperCase() === "MX" ? normalizarWhatsAppMx(entrada) : normalizarWhatsAppOtroPais(entrada);
+    return revisarWhatsApp(entrada, pais).salida;
 }
 
 /* ── Nombre ─────────────────────────────────────────────────────── */
@@ -229,8 +321,9 @@ export function armarCuerpoDemo(hoja: HojaDemo): { ok: true; cuerpo: CuerpoDemo 
     if (!esClaveDe(PAISES, pais)) errores.pais = MENSAJES.pais;
 
     // Sin país no se sabe qué regla aplicar: se avisa en el país, no aquí.
-    const whatsapp = errores.pais ? null : normalizarWhatsApp(hoja.whatsapp, pais);
-    if (!errores.pais && !whatsapp) errores.whatsapp = mensajeWhatsApp(pais);
+    const revision = errores.pais ? null : revisarWhatsApp(hoja.whatsapp, pais);
+    const whatsapp = revision?.salida ?? null;
+    if (revision && !whatsapp) errores.whatsapp = mensajeWhatsApp(pais, revision.motivo);
 
     const perfil = (hoja.perfil ?? "").trim();
     if (!esClaveDe(PERFILES, perfil)) errores.perfil = MENSAJES.perfil;
