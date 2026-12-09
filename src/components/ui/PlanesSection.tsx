@@ -42,10 +42,18 @@ const cardVariants = {
    PLUS → "plus" es la excepción: la app todavía no lo conoce, así que su botón
    va al formulario de /registro y no al alta (ver planes.ts).
    `id` sigue siendo solo la key de React. `isNew` pone la etiqueta "Nuevo".
-   El renglón "SIN LÍMITE DIARIO" (Luis 2026-11-13) va en las cinco tarjetas:
-   en color en Pro, Max y Ultra, que no tienen tope por día (el uso de la IA se
-   cuida por semana), y en gris en Draft y Plus, que sí lo tienen (sin números
-   hasta que los límites existan en el sistema). */
+   2026-12-09 (Luis: arreglar lo que la página promete de más; guía de ventas v2):
+   - "USO DE LA IA" reemplaza a "SIN LÍMITE DIARIO" (Luis 2026-11-13): Pro, Max y
+     Ultra tienen tope semanal y uno de seguridad por día (TIER_QUOTAS del
+     servidor, TOPE_IA_SEMANAL); Draft trae 2 consultas de prueba en total, no por
+     día (DRAFT_CHAT_TOTAL_LIMIT). Plus todavía no existe: queda "Con tope por día".
+   - "TORRES" reemplaza a "FRENTES": los frentes eran solo etiquetas; lo real es
+     el programa y el avance por torre (TAREAS_POR_TORRE y MATCH_POR_TORRE, sin
+     candado por plan).
+   - "SOPORTE DIRECTO" reemplaza a "SOPORTE PRIORITARIO": no hay tiempos de
+     respuesta comprometidos; atiende el equipo fundador. Mismo reparto por plan.
+   - Ultra: "Obras ilimitadas" (max_projects -1) en vez de "Panel Multi-Empresa
+     Global" y "Gobernanza y Permisos", que no existen (hay dos roles). */
 const PLANS = [
     /* ─── 1. DRAFT ─────────────────────────────────────────── */
     {
@@ -66,15 +74,15 @@ const PLANS = [
         imageFilter: null,
         features: [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "1 proyecto de prueba", included: true },
-            { icon: Layers, title: "FRENTES", desc: "Frente único", included: true },
+            { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Licencia individual", included: true },
-            { icon: Gauge, title: "SIN LÍMITE DIARIO", desc: "Con límite de uso diario", included: false },
+            { icon: Gauge, title: "USO DE LA IA", desc: "2 consultas para probar", included: true },
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Incluido en la prueba", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Incluido en la prueba", included: true },
             { icon: Box, title: "SMART BIM SYNC", desc: "Incluido en la prueba", included: true },
             { icon: PenTool, title: "FIRMAS DIGITALES", desc: "Firma en reportes PDF", included: false },
-            { icon: Headset, title: "SOPORTE PRIORITARIO", desc: "Canal prioritario", included: false },
+            { icon: Headset, title: "SOPORTE DIRECTO", desc: "Con el equipo fundador", included: false },
             { icon: Palette, title: "WHITE LABEL", desc: "Sin marcas de agua", included: false },
             { icon: ShieldCheck, title: "AUDIT READY", desc: "Trazabilidad inmutable", included: false },
         ],
@@ -107,15 +115,15 @@ const PLANS = [
         imageFilter: "hue-rotate(105deg) saturate(0.8)",
         features: [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "1 obra", included: true },
-            { icon: Layers, title: "FRENTES", desc: "Frente único", included: true },
+            { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Licencia individual", included: true },
-            { icon: Gauge, title: "SIN LÍMITE DIARIO", desc: "Con límite de uso diario", included: false },
+            { icon: Gauge, title: "USO DE LA IA", desc: "Con tope por día", included: false },
             { icon: FileText, title: "SMART LOG", desc: "Bitácora con PDF", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Como en el plan gratis", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Como en el plan gratis", included: true },
             { icon: Box, title: "SMART BIM SYNC", desc: "Incluido, versión básica", included: true },
             { icon: PenTool, title: "FIRMAS DIGITALES", desc: "Firma en reportes PDF", included: true },
-            { icon: Headset, title: "SOPORTE PRIORITARIO", desc: "Canal prioritario", included: false },
+            { icon: Headset, title: "SOPORTE DIRECTO", desc: "Con el equipo fundador", included: false },
             { icon: Palette, title: "WHITE LABEL", desc: "Con marca de BitacorIA", included: false },
             { icon: ShieldCheck, title: "AUDIT READY", desc: "Trazabilidad inmutable", included: false },
         ],
@@ -143,15 +151,15 @@ const PLANS = [
         imageFilter: null,
         features: [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "5 obras simultáneas", included: true },
-            { icon: Layers, title: "FRENTES", desc: "Múltiples frentes y zonas", included: true },
+            { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Licencia individual", included: true },
-            { icon: Gauge, title: "SIN LÍMITE DIARIO", desc: "Usa la app sin tope por día", included: true },
+            { icon: Gauge, title: "USO DE LA IA", desc: "Tope semanal de IA", included: true },
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Cronograma con avance real", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Catálogo con IA", included: true },
             { icon: Box, title: "SMART BIM SYNC", desc: "Ecosistema conectado", included: true },
             { icon: PenTool, title: "FIRMAS DIGITALES", desc: "Firma en reportes PDF", included: true },
-            { icon: Headset, title: "SOPORTE PRIORITARIO", desc: "Canal prioritario", included: false },
+            { icon: Headset, title: "SOPORTE DIRECTO", desc: "Con el equipo fundador", included: false },
             { icon: Palette, title: "WHITE LABEL", desc: "Sin marcas de agua", included: false },
             { icon: ShieldCheck, title: "AUDIT READY", desc: "Trazabilidad inmutable", included: false },
         ],
@@ -179,16 +187,16 @@ const PLANS = [
         imageFilter: null,
         features: [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "10 obras simultáneas", included: true },
-            { icon: Layers, title: "FRENTES", desc: "Múltiples frentes y zonas", included: true },
+            { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "4 usuarios", included: true },
-            { icon: Gauge, title: "SIN LÍMITE DIARIO", desc: "Usa la app sin tope por día", included: true },
+            { icon: Gauge, title: "USO DE LA IA", desc: "Tope semanal más amplio", included: true },
 
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Cronograma con avance real", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Catálogo con IA", included: true },
             { icon: Box, title: "SMART BIM SYNC", desc: "Ecosistema conectado", included: true },
             { icon: PenTool, title: "FIRMAS DIGITALES", desc: "Firma en reportes PDF", included: true },
-            { icon: Headset, title: "SOPORTE PRIORITARIO", desc: "Canal prioritario", included: true },
+            { icon: Headset, title: "SOPORTE DIRECTO", desc: "Con el equipo fundador", included: true },
             { icon: Palette, title: "WHITE LABEL", desc: "Sin marcas de agua", included: true },
             { icon: ShieldCheck, title: "AUDIT READY", desc: "Trazabilidad inmutable", included: false },
         ],
@@ -219,17 +227,17 @@ const PLANS = [
         image: assetPath("/images/executive_plan.webp"),
         imageFilter: null,
         features: [
-            { icon: Building2, title: "OBRAS ACTIVAS", desc: "Panel Multi-Empresa Global", included: true },
-            { icon: Layers, title: "FRENTES", desc: "Gobernanza y Permisos", included: true },
+            { icon: Building2, title: "OBRAS ACTIVAS", desc: "Obras ilimitadas", included: true },
+            { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Usuarios ilimitados", included: true },
-            { icon: Gauge, title: "SIN LÍMITE DIARIO", desc: "Usa la app sin tope por día", included: true },
+            { icon: Gauge, title: "USO DE LA IA", desc: "El tope semanal más alto", included: true },
 
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Cronograma con avance real", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Catálogo con IA", included: true },
             { icon: Box, title: "SMART BIM SYNC", desc: "Ecosistema conectado", included: true },
             { icon: PenTool, title: "FIRMAS DIGITALES", desc: "Firma en reportes PDF", included: true },
-            { icon: Headset, title: "SOPORTE PRIORITARIO", desc: "Atención dedicada", included: true },
+            { icon: Headset, title: "SOPORTE DIRECTO", desc: "Con el equipo fundador", included: true },
             { icon: Palette, title: "WHITE LABEL", desc: "Tu logo y nombre en los PDF", included: true },
             { icon: ShieldCheck, title: "AUDIT READY", desc: "Trazabilidad inmutable", included: true },
         ],
@@ -241,15 +249,15 @@ const PLANS = [
 
 const FEATURE_EXPLANATIONS: Record<string, string> = {
     "OBRAS ACTIVAS": "Proyectos en ejecución simultánea.",
-    "FRENTES": "Subdivisiones por nivel o zona de obra.",
+    "TORRES": "Si tu catálogo viene por torres, el programa y el avance se llevan por torre.",
     "USUARIOS": "Miembros bajo la misma licencia.",
-    "SIN LÍMITE DIARIO": "Usar la app todos los días sin un tope por día.",
+    "USO DE LA IA": "La IA tiene un tope semanal y uno de seguridad por día, que crecen con el plan. El plan gratis trae 2 consultas para probar.",
     "SMART LOG": "Interfaz central de bitácoras y registros.",
     "SMART CALENDAR": "Diagramas de Gantt impulsados por IA.",
     "SMART CONCEPTS": "Catálogo inteligente de construcción.",
     "SMART BIM SYNC": "Catálogo y cronograma conectados: el avance que confirmas actualiza lo ejecutado.",
     "FIRMAS DIGITALES": "Firma tus reportes desde la app.",
-    "SOPORTE PRIORITARIO": "Atención técnica con prioridad.",
+    "SOPORTE DIRECTO": "Te atiende directo el equipo fundador de BitacorIA.",
     "WHITE LABEL": "Tu logo y el nombre de tu empresa en los documentos.",
     "AUDIT READY": "Registro inmutable de cambios: quién, qué y cuándo."
 };

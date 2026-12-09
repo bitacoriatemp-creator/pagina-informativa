@@ -61,7 +61,7 @@ const LEGAL_CONTENT = {
         body: (
             <div className="divide-y divide-white/[0.07] text-[15px] leading-relaxed text-white/60 [&>*]:py-6 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 <div>
-                    <p><strong className="text-white">Última actualización:</strong> Junio 2026</p>
+                    <p><strong className="text-white">Última actualización:</strong> Diciembre 2026</p>
                     <p className="mt-2">Bienvenido a BitacorIA (&quot;La Plataforma&quot;). Estos Términos y Condiciones (&quot;Términos&quot;) constituyen un contrato legalmente vinculante entre el usuario (y su empresa constructora) y BitacorIA. Al crear una cuenta, usted declara tener la autoridad legal para comprometer a la entidad que representa. Si no acepta estos Términos, absténgase de utilizar la Plataforma.</p>
                 </div>
                 <div>
@@ -73,8 +73,8 @@ const LEGAL_CONTENT = {
                     <p>Nuestra plataforma utiliza motores de Inteligencia Artificial para el procesamiento de planos, catálogos en PDF y análisis fotográfico. Toda la información capturada por el cliente sigue siendo de su propiedad. Al utilizar el servicio, el cliente otorga a BitacorIA una licencia técnica para procesar y, de forma anonimizada y agregada, utilizar estos datos con el fin de <strong className="text-white">refinar y mejorar nuestros algoritmos y funciones</strong> (como Smart Concepts y Smart Calendar). Para operar estas funciones podemos apoyarnos en proveedores de servicios de IA e infraestructura en la nube, bajo acuerdos que prohíben el uso de su información para entrenar modelos públicos. Su información confidencial <strong className="text-white">nunca</strong> será vendida a terceros.</p>
                 </div>
                 <div>
-                    <h5 className="mb-2 text-[15px] font-semibold text-[#f5f0e8]">3. Disposiciones de Firmas Electrónicas (NOM-151)</h5>
-                    <p>La Plataforma proporciona infraestructura técnica e integraciones para generar sellos de tiempo y recabar Firmas Electrónicas Avanzadas (FIEL/e.firma). El cliente asume total responsabilidad sobre el resguardo de sus claves privadas y la designación formal (ante notario si aplica) de los residentes de obra autorizados a asentar firmas. BitacorIA actúa como proveedor tecnológico, no como perito ni certificador directo.</p>
+                    <h5 className="mb-2 text-[15px] font-semibold text-[#f5f0e8]">3. Firmas en los Reportes</h5>
+                    <p>La Plataforma permite firmar los reportes en PDF con una firma dibujada en la aplicación. Esa firma no es una firma electrónica certificada y no lleva sello de tiempo. El cliente asume la responsabilidad sobre el resguardo de sus claves de acceso y la designación de las personas de su obra autorizadas para firmar. BitacorIA actúa como proveedor tecnológico, no como perito ni certificador.</p>
                 </div>
                 <div>
                     <h5 className="mb-2 text-[15px] font-semibold text-[#f5f0e8]">4. Disponibilidad del Sistema y Respaldos</h5>
@@ -88,7 +88,7 @@ const LEGAL_CONTENT = {
         body: (
             <div className="divide-y divide-white/[0.07] text-[15px] leading-relaxed text-white/60 [&>*]:py-6 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 <div>
-                    <p><strong className="text-white">Última actualización:</strong> Noviembre 2026</p>
+                    <p><strong className="text-white">Última actualización:</strong> Diciembre 2026</p>
                     <p className="mt-2">En cumplimiento a lo dispuesto por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (en adelante, &quot;La Ley&quot;) y su Reglamento, <strong className="text-white">BitacorIA</strong> (&quot;Nosotros&quot; o &quot;La Plataforma&quot;) hace de su conocimiento la presente normativa sobre cómo es tratada, protegida y almacenada su información como contratista, residente, supervisor o director de obra al operar en nuestra infraestructura.</p>
                 </div>
                 <div>
@@ -97,7 +97,7 @@ const LEGAL_CONTENT = {
                 </div>
                 <div>
                     <h5 className="mb-2 text-[15px] font-semibold text-[#f5f0e8]">II. Finalidades del Tratamiento</h5>
-                    <p>Los datos arriba mencionados son de tratamiento primario y necesarios para la prestación del servicio de BitacorIA. Se utilizan específicamente para: habilitar el acceso al ecosistema &quot;Smart BIM Sync&quot;, facturación y cobro de planes (Draft, Plus, Pro, Max, Ultra), envío de alertas automáticas sobre desviaciones o retrasos en el cronograma, y la generación de reportes en PDF listos para procesos de auditoría y firma.</p>
+                    <p>Los datos arriba mencionados son de tratamiento primario y necesarios para la prestación del servicio de BitacorIA. Se utilizan específicamente para: habilitar el acceso al ecosistema &quot;Smart BIM Sync&quot;, facturación y cobro de planes (Draft, Plus, Pro, Max, Ultra), avisos dentro de la aplicación sobre retrasos en el cronograma, y la generación de reportes en PDF listos para procesos de auditoría y firma.</p>
                     <p className="mt-3"><strong className="text-white">Finalidades adicionales.</strong> Con sus datos de contacto (correo, teléfono y WhatsApp) también podremos comunicarnos con usted para darle seguimiento personalizado (ayudarle a arrancar su obra en la plataforma y resolver sus dudas), contarle novedades de BitacorIA y ofrecerle los planes que le puedan servir. Estas finalidades no son necesarias para prestarle el servicio: puede negarse en cualquier momento escribiendo a <strong className="text-white">bitacoria.temp@gmail.com</strong> con el asunto &quot;No acepto finalidades adicionales&quot; o pidiéndolo en la misma llamada o mensaje, y su negativa no afectará su cuenta.</p>
                 </div>
                 <div>
@@ -106,7 +106,7 @@ const LEGAL_CONTENT = {
                 </div>
                 <div>
                     <h5 className="mb-2 text-[15px] font-semibold text-[#f5f0e8]">IV. Transferencias a Terceros</h5>
-                    <p>BitacorIA solo transferirá información bajo obligación procesal dictaminada y con orden ejecutoria a las autoridades competentes. Asimismo, para el cumplimiento técnico y fiscal, podremos trabajar con Proveedores Autorizados de Certificación (PACs) y servicios de sellado de tiempo (NOM-151) bajo estrictos convenios de confidencialidad y no diseminación.</p>
+                    <p>BitacorIA solo transferirá información bajo obligación procesal dictaminada y con orden ejecutoria a las autoridades competentes. Asimismo, para el cumplimiento técnico y fiscal, podremos trabajar con Proveedores Autorizados de Certificación (PACs) bajo estrictos convenios de confidencialidad y no diseminación.</p>
                 </div>
                 <div>
                     <h5 className="mb-2 text-[15px] font-semibold text-[#f5f0e8]">V. Ejercicio de los Derechos ARCO</h5>

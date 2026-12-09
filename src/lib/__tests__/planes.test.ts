@@ -165,33 +165,39 @@ describe("la tarjeta de Plus (2026-11-13, Luis)", () => {
         expect(SECTION).toMatch(/>\s*Nuevo\s*</);
     });
 
-    it("el uso diario es un renglón en las cinco tarjetas: en gris en Draft y Plus, en color en las demás (Luis 2026-11-13)", () => {
-        const renglones = SECTION.split(String.fromCharCode(10)).filter((l) => l.includes('title: "SIN LÍMITE DIARIO"'));
+    it("el uso de la IA es un renglón en las cinco tarjetas y dice los topes de verdad (Luis 2026-12-09)", () => {
+        const renglones = SECTION.split(String.fromCharCode(10)).filter((l) => l.includes('title: "USO DE LA IA"'));
         expect(renglones).toHaveLength(5);
-        for (const clave of ["draft", "plus"]) {
-            const fila = bloqueDeTarjeta(clave).split(String.fromCharCode(10)).find((l) => l.includes('title: "SIN LÍMITE DIARIO"')) ?? "";
-            expect(fila).toContain('desc: "Con límite de uso diario"');
-            expect(fila).toContain("included: false");
-            expect(fila).not.toMatch(/\d/);
-        }
+        const filaDe = (clave: string) =>
+            bloqueDeTarjeta(clave).split(String.fromCharCode(10)).find((l) => l.includes('title: "USO DE LA IA"')) ?? "";
+        // Draft: 2 consultas de prueba en total (DRAFT_CHAT_TOTAL_LIMIT del servidor), no por día.
+        expect(filaDe("draft")).toContain('desc: "2 consultas para probar"');
+        expect(filaDe("draft")).toContain("included: true");
+        // Plus todavía no existe en el servidor: tope por día, sin números.
+        expect(filaDe("plus")).toContain('desc: "Con tope por día"');
+        expect(filaDe("plus")).toContain("included: false");
+        expect(filaDe("plus")).not.toMatch(/\d/);
+        // Pro, Max y Ultra tienen tope semanal (TOPE_IA_SEMANAL): nada de "sin tope".
         for (const clave of ["resident", "manager", "executive"]) {
-            const fila = bloqueDeTarjeta(clave).split(String.fromCharCode(10)).find((l) => l.includes('title: "SIN LÍMITE DIARIO"')) ?? "";
-            expect(fila).toContain("included: true");
+            expect(filaDe(clave)).toContain("included: true");
+            expect(filaDe(clave).toLowerCase()).toContain("tope semanal");
+            expect(filaDe(clave).toLowerCase()).not.toContain("sin tope");
         }
+        expect(SECTION).not.toContain('title: "SIN LÍMITE DIARIO"');
         // Ya no hay pastilla en la cabecera.
         expect(SECTION).not.toContain("dailyLimit");
     });
 
     it.each([
         ["OBRAS ACTIVAS", "1 obra", true],
-        ["FRENTES", "Frente único", true],
+        ["TORRES", "Programa y avance por torre", true],
         ["USUARIOS", "Licencia individual", true],
         ["SMART LOG", "Bitácora con PDF", true],
         ["SMART CALENDAR", "Como en el plan gratis", true],
         ["SMART CONCEPTS", "Como en el plan gratis", true],
         ["SMART BIM SYNC", "Incluido, versión básica", true],
         ["FIRMAS DIGITALES", "Firma en reportes PDF", true],
-        ["SOPORTE PRIORITARIO", "Canal prioritario", false],
+        ["SOPORTE DIRECTO", "Con el equipo fundador", false],
         ["WHITE LABEL", "Con marca de BitacorIA", false],
         ["AUDIT READY", "Trazabilidad inmutable", false],
     ] as const)("%s: %s", (titulo, desc, incluido) => {

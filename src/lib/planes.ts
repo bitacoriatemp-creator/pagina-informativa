@@ -105,8 +105,10 @@ export const PROMESAS_SIN_RESPALDO: readonly string[] = [
     // Los planos no se convierten solos en catálogo.
     "planos automáticamente",
     // 2026-10-05 (Luis): no hay firma electrónica avanzada ni sello NOM-151.
-    // "NOM-151", "Electrónica Avanzada" y "e.firma" siguen en los Términos de
-    // junio; vuelven a esta lista cuando la Fase 6 publique los Términos nuevos.
+    // 2026-12-09: los Términos y el Aviso ya no los nombran, así que vuelven aquí.
+    "NOM-151",
+    "Electrónica Avanzada",
+    "e.firma",
     // 2026-10-05 (Luis): no se venden usuarios extra a $299.
     "+$299",
     // 2026-10-05 (Luis): BIM Sync es "catálogo y cronograma conectados": el
@@ -136,6 +138,19 @@ export const PROMESAS_SIN_RESPALDO: readonly string[] = [
     // 2026-10-08 (Luis): no hay nada predictivo en el cronograma. Lo real es el
     // cronograma doble (programado contra real) con el avance que se confirma.
     "predictiv",
+    // 2026-12-09 (Luis: arreglar lo que la página promete de más; guía de ventas v2).
+    // Ultra no tiene panel de varias empresas ni permisos por obra (hay dos roles).
+    "Multi-Empresa",
+    "Gobernanza",
+    // No hay tiempos de respuesta comprometidos.
+    "Soporte prioritario",
+    "Atención dedicada",
+    // La IA tiene tope semanal y uno de seguridad por día; el gratis, 2 consultas en total.
+    "sin tope por día",
+    "sin límite diario",
+    "límite de uso diario",
+    // Los frentes eran solo etiquetas; lo real es el programa y el avance por torre.
+    "Múltiples frentes",
     // El Aviso de junio todavía dice que solo se transfiere por orden judicial y
     // a PACs; "solo transferirá" y "Proveedores Autorizados de Certificación"
     // vuelven a esta lista con el Aviso nuevo de la Fase 6.
