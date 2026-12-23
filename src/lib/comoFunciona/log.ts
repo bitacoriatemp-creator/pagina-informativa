@@ -148,7 +148,7 @@ export const NOTA_LECTURA_IA = "Que lo que vio la IA entre a tu nota es de los p
 
 /**
  * La nota del bloque B. En el plan gratis la IA sí ve la foto: la describe en el chat, dentro de las
- * 10 consultas de prueba, y la nota del día trae una prueba de "Analizar con IA" (bitacora_notas.py:6-17
+ * 10 consultas de prueba o en la foto del día, y la nota del día trae una prueba de "Analizar con IA" (bitacora_notas.py:6-17
  * del servidor; planGate.ts:317 de la app). Lo que es de pago es que esa lectura entre a la nota.
  */
 export const NOTA_LECTURA_EN_TU_NOTA =
