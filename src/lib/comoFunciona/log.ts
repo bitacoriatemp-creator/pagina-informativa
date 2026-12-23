@@ -148,7 +148,7 @@ export const NOTA_LECTURA_IA = "La lectura de fotos con IA viene en los planes d
 
 /**
  * La nota del bloque B. En el plan gratis la IA sí ve la foto: la describe en el chat, dentro de las
- * 2 consultas de prueba, y la nota del día trae una prueba de "Analizar con IA" (bitacora_notas.py:6-17
+ * 10 consultas de prueba o en la foto del día, y la nota del día trae una prueba de "Analizar con IA" (bitacora_notas.py:6-17
  * del servidor; planGate.ts:317 de la app). Lo que es de pago es que esa lectura entre a la nota.
  */
 export const NOTA_LECTURA_EN_TU_NOTA =
@@ -157,14 +157,15 @@ export const NOTA_LECTURA_EN_TU_NOTA =
 /**
  * La nota de abajo de las tarjetas del bloque C: el ejemplo es el de un plan de pago. En el plan
  * gratis la foto con tu nota se va por el carril de la prueba antes de la captura del avance
- * (chat.py:3095-3098 y :3290-3300 del servidor): gasta una de las 2 consultas, que no se renuevan
- * (piloto.flags.env:401-405), y la tarjeta sale sin lo que lee la IA (draft_foto_consulta.py:228-233).
+ * (chat.py:3095-3098 y :3290-3300 del servidor): la primera del día no gasta consulta (Luis 2026-12-22,
+ * DRAFT_FOTO_DIA_LIMITE) y las demás usan una de las 10, que no se renuevan (DRAFT_CHAT_TOTAL_LIMIT). La
+ * tarjeta sale sin lo que lee la IA (draft_foto_consulta.py:228-233).
  * El avance va aparte y no gasta consulta: el botón Avance de la guía del día manda la captura
  * (chat/page.tsx:4257-4258 de la app; piloto.flags.env:475-480; hechos/05, "Plan gratis, por si se
  * dibuja").
  */
 export const NOTA_CHAT_PLAN_GRATIS =
-    "Así se ve en los planes de pago. En el plan gratis, cada foto con tu nota usa una de tus 2 consultas, la tarjeta sale sin lo que lee la IA y el avance lo registras aparte, con el botón Avance de la guía del día.";
+    "Así se ve en los planes de pago. En el plan gratis, una foto al día con tu nota no gasta consulta y las demás usan una de tus 10; la tarjeta sale sin lo que lee la IA y el avance lo registras aparte, con el botón Avance de la guía del día.";
 
 /** Descargar el PDF es de los planes de pago (hechos/05, la firma y el PDF; tier_guard.py:1033 del servidor). */
 export const NOTA_PDF = "El PDF viene en los planes de pago.";

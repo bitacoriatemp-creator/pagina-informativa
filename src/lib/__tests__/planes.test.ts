@@ -170,8 +170,9 @@ describe("la tarjeta de Plus (2026-11-13, Luis)", () => {
         expect(renglones).toHaveLength(5);
         const filaDe = (clave: string) =>
             bloqueDeTarjeta(clave).split(String.fromCharCode(10)).find((l) => l.includes('title: "USO DE LA IA"')) ?? "";
-        // Draft: 2 consultas de prueba en total (DRAFT_CHAT_TOTAL_LIMIT del servidor), no por día.
-        expect(filaDe("draft")).toContain('desc: "2 consultas para probar"');
+        // Draft: 10 consultas de prueba en total (DRAFT_CHAT_TOTAL_LIMIT del servidor), no por día, y una foto al
+        // día con su nota que no las gasta (DRAFT_FOTO_DIA_LIMITE). Decisión de Luis, 2026-12-22.
+        expect(filaDe("draft")).toContain('desc: "10 consultas y una foto al día"');
         expect(filaDe("draft")).toContain("included: true");
         // Plus todavía no existe en el servidor: tope por día, sin números.
         expect(filaDe("plus")).toContain('desc: "Con tope por día"');

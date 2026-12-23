@@ -39,14 +39,16 @@ const cardVariants = {
    DRAFT → draft, PRO → resident, MAX → manager, ULTRA → executive. Las claves
    no cambian aunque cambie el nombre que ve el cliente (2026-11-13, Luis:
    The Resident → Pro, The Site Manager → Max, Executive Plan → Ultra).
-   PLUS → "plus" es la excepción: la app todavía no lo conoce, así que su botón
-   va al formulario de /registro y no al alta (ver planes.ts).
+   PLUS → "plus" es la excepción: la app lo enseña desde el 2026-12-22, pero se
+   activa a mano, así que su botón sigue yendo al formulario de /registro y no al
+   alta (ver planes.ts).
    `id` sigue siendo solo la key de React. `isNew` pone la etiqueta "Nuevo".
    2026-12-09 (Luis: arreglar lo que la página promete de más; guía de ventas v2):
    - "USO DE LA IA" reemplaza a "SIN LÍMITE DIARIO" (Luis 2026-11-13): Pro, Max y
      Ultra tienen tope semanal y uno de seguridad por día (TIER_QUOTAS del
-     servidor, TOPE_IA_SEMANAL); Draft trae 2 consultas de prueba en total, no por
-     día (DRAFT_CHAT_TOTAL_LIMIT). Plus todavía no existe: queda "Con tope por día".
+     servidor, TOPE_IA_SEMANAL); Draft trae 10 consultas de prueba en total, no por
+     día (DRAFT_CHAT_TOTAL_LIMIT), y una foto al día con su nota que no las gasta
+     (DRAFT_FOTO_DIA_LIMITE; Luis 2026-12-22, antes 2). Plus: "Con tope por día".
    - "TORRES" reemplaza a "FRENTES": los frentes eran solo etiquetas; lo real es
      el programa y el avance por torre (TAREAS_POR_TORRE y MATCH_POR_TORRE, sin
      candado por plan).
@@ -76,7 +78,7 @@ const PLANS = [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "1 proyecto de prueba", included: true },
             { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Licencia individual", included: true },
-            { icon: Gauge, title: "USO DE LA IA", desc: "2 consultas para probar", included: true },
+            { icon: Gauge, title: "USO DE LA IA", desc: "10 consultas y una foto al día", included: true },
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Incluido en la prueba", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Incluido en la prueba", included: true },
@@ -94,8 +96,8 @@ const PLANS = [
     /* ─── 2. PLUS (NUEVO) ──────────────────────────────────────
        2026-11-13 (Luis): una obra y una persona, con la bitácora en PDF (con la
        marca de BitacorIA) y catálogo y cronograma como en el plan gratis.
-       Todavía no existe en la app ni en el servidor: se anuncia aquí y se
-       contrata por el formulario de /registro. Imagen provisional: la del plan
+       En la app se ve y se pide desde el 2026-12-22; sus límites no existen en el
+       servidor hasta que alguien pague. Aquí se contrata por /registro. Imagen provisional: la del plan
        gratis con otro color, mientras JC hace la definitiva. */
     {
         id: "plus",

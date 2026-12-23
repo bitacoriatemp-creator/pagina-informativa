@@ -206,10 +206,10 @@ describe("bloque C: te pregunta; tú escoges", () => {
 
     it("debajo de las tarjetas dice que el ejemplo es de un plan de pago y qué cambia en el plan gratis", () => {
         // En el plan gratis la foto con tu nota se va por el carril de la prueba antes de la captura
-        // del avance (chat.py:3095-3098 y :3290-3300 del servidor): gasta una de las 2 consultas
-        // (piloto.flags.env:401-405) y la tarjeta sale sin la lectura de la IA.
+        // del avance (chat.py:3095-3098 y :3290-3300 del servidor): la primera del día no gasta consulta,
+        // las demás usan una de las 10 (Luis 2026-12-22) y la tarjeta sale sin la lectura de la IA.
         expect(NOTA_CHAT_PLAN_GRATIS).toBe(
-            "Así se ve en los planes de pago. En el plan gratis, cada foto con tu nota usa una de tus 2 consultas, la tarjeta sale sin lo que lee la IA y el avance lo registras aparte, con el botón Avance de la guía del día.",
+            "Así se ve en los planes de pago. En el plan gratis, una foto al día con tu nota no gasta consulta y las demás usan una de tus 10; la tarjeta sale sin lo que lee la IA y el avance lo registras aparte, con el botón Avance de la guía del día.",
         );
         // Lo que la nota dice que cambia sí está en el ejemplo: el registro del avance y los
         // renglones que escribe la IA en la tarjeta de la bitácora.

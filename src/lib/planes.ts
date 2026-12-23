@@ -22,8 +22,9 @@ import type { PlanKey } from "./appUrl";
 /**
  * Clave de cada tarjeta del sitio. Son las de la app (`PlanKey`) más "plus".
  *
- * 2026-11-13 (Luis): Plus se anuncia en el sitio, pero todavía no existe en la
- * app ni en el servidor ("hasta que alguien pague"). Por eso "plus" NO es un
+ * 2026-11-13 (Luis): Plus se anuncia en el sitio, pero no tiene límites propios
+ * en el servidor ("hasta que alguien pague"); desde el 2026-12-22 la app lo
+ * enseña y lo pide, y se activa a mano. Por eso aquí "plus" sigue sin ser un
  * `PlanKey`: su botón no va al alta de la app (`registerUrl`), va al
  * formulario de /registro con el plan ya marcado (ver `solicitudPlanUrl` en
  * registro.ts). Las claves internas de la app no cambian nunca aunque cambie
@@ -145,7 +146,7 @@ export const PROMESAS_SIN_RESPALDO: readonly string[] = [
     // No hay tiempos de respuesta comprometidos.
     "Soporte prioritario",
     "Atención dedicada",
-    // La IA tiene tope semanal y uno de seguridad por día; el gratis, 2 consultas en total.
+    // La IA tiene tope semanal y uno de seguridad por día; el gratis, 10 consultas en total y una foto al día.
     "sin tope por día",
     "sin límite diario",
     "límite de uso diario",

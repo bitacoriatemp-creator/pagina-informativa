@@ -933,9 +933,9 @@ describe("bloque D: cómo lo cambias", () => {
                 texto: "Los cambios de fechas se piden al chat y nada se mueve sin tu sí. El avance que confirmas en la bitácora queda anotado en su actividad.",
             },
         ]);
-        // El plan gratis trae 2 consultas de prueba en total; un avance con fotos sí cuenta (piloto.flags.env:401-405 del servidor).
+        // El plan gratis trae 10 consultas de prueba en total (DRAFT_CHAT_TOTAL_LIMIT del servidor; Luis 2026-12-22).
         expect(NOTA_CAMBIOS).toBe(
-            "Pedirle cambios al chat usa las consultas de tu plan; el plan gratis trae 2 de prueba. Registrar avance con botones o con tus palabras y reportar un retraso no gastan consultas.",
+            "Pedirle cambios al chat usa las consultas de tu plan; el plan gratis trae 10 de prueba. Registrar avance con botones o con tus palabras y reportar un retraso no gastan consultas.",
         );
         expect(FRANJA_AVANCE).toBe("Una sola cuenta de avance: la misma en el cronograma, en el chat y en el reporte con IA.");
         expect(NOTA_REPORTE_IA).toBe("El reporte con IA viene en los planes de pago.");
