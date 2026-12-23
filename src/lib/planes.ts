@@ -151,7 +151,13 @@ export const PROMESAS_SIN_RESPALDO: readonly string[] = [
     "límite de uso diario",
     // Los frentes eran solo etiquetas; lo real es el programa y el avance por torre.
     "Múltiples frentes",
-    // El Aviso de junio todavía dice que solo se transfiere por orden judicial y
-    // a PACs; "solo transferirá" y "Proveedores Autorizados de Certificación"
-    // vuelven a esta lista con el Aviso nuevo de la Fase 6.
+    // 2026-12-23: con los Términos y el Aviso nuevos vuelven a la lista las frases
+    // del Aviso de junio. Los datos sí llegan a terceros (Mercado Pago, WhatsApp),
+    // no solo por orden judicial, y no hay convenio con un PAC.
+    "Electrónicas Avanzadas",
+    "solo transferirá",
+    "Proveedores Autorizados de Certificación",
+    // Nadie anonimiza la información para entrenar modelos propios.
+    "anonimizada",
+    "refinar y mejorar nuestros algoritmos",
 ];

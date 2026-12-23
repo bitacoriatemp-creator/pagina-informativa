@@ -835,7 +835,23 @@ export default function Formulario() {
                             {/* target="_blank": los campos no son controlados, así que
                                 salir a leer el aviso borraba los datos escritos. */}
                             <p className="text-center text-[12px] leading-relaxed text-white/50">
-                                Tus datos se usan solo para contactarte. Sin spam.{" "}
+                                Al enviar, aceptas{" "}
+                                {/* Quien pide un plan contrata: acepta también los Términos (cláusula 1.3). */}
+                                {planInteres && (
+                                    <>
+                                        los{" "}
+                                        <a
+                                            href="/?legal=terms"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                                        >
+                                            Términos y Condiciones
+                                        </a>
+                                        ,{" "}
+                                    </>
+                                )}
+                                el{" "}
                                 <a
                                     href="/?legal=privacy"
                                     target="_blank"
@@ -843,7 +859,8 @@ export default function Formulario() {
                                     className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
                                 >
                                     Aviso de Privacidad
-                                </a>.
+                                </a>{" "}
+                                y que BitacorIA te escriba por correo y WhatsApp para darte seguimiento, contarte novedades y ofrecerte sus planes. Puedes pedir que dejemos de hacerlo cuando quieras.
                             </p>
                         </form>
                     )}

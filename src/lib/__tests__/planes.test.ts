@@ -127,6 +127,7 @@ describe("nombres nuevos de los planes (2026-11-13, Luis)", () => {
     const ARCHIVOS = [
         "src/components/ui/PlanesSection.tsx",
         "src/components/ui/FooterSection.tsx",
+        "src/lib/textosLegales.ts",
         "src/app/planes/page.tsx",
         "src/app/registro/Formulario.tsx",
         "src/components/dashboard/PlanManagementModal.tsx",
@@ -250,6 +251,9 @@ describe("el copy no promete lo que no existe", () => {
     const SECCIONES = [
         "src/components/ui/PlanesSection.tsx",
         "src/components/ui/FooterSection.tsx",
+        // 2026-12-23: los Términos y el Aviso viven aquí y se revisan completos.
+        "src/lib/textosLegales.ts",
+        "src/components/ui/TextosLegales.tsx",
         "src/components/ui/BitacoraSection.tsx",
         "src/components/ui/SmartConceptsSection.tsx",
         "src/components/ui/SmartBimSyncSection.tsx",
@@ -269,16 +273,7 @@ describe("el copy no promete lo que no existe", () => {
     it.each(SECCIONES)("%s no trae ninguna promesa sin respaldo", (ruta) => {
         // Sin comentarios: ahí se explica a propósito qué decía antes cada
         // promesa y por qué se quitó.
-        let visible = textoVisible(readFileSync(resolve(process.cwd(), ruta), "utf8"));
-        // El Aviso de Privacidad de junio sigue publicado hasta la Fase 6, que lo
-        // reemplaza completo; mientras tanto se revisa todo el pie menos el Aviso.
-        if (ruta.endsWith("FooterSection.tsx")) {
-            const inicioAviso = visible.indexOf('title: "Aviso de Privacidad"');
-            const finAviso = visible.indexOf("export default function FooterSection");
-            if (inicioAviso > -1 && finAviso > inicioAviso) {
-                visible = visible.slice(0, inicioAviso) + visible.slice(finAviso);
-            }
-        }
+        const visible = textoVisible(readFileSync(resolve(process.cwd(), ruta), "utf8"));
 
         // Sin distinguir mayúsculas: "Alertas automáticas" o "firma electrónica
         // avanzada" en minúsculas tampoco deben pasar.
@@ -345,24 +340,16 @@ describe("el pie dice lo que de verdad pasa", () => {
         expect(PIE).toContain("solo lectura");
     });
 
-    it("los términos conservan la obligación del cliente de cuidar sus claves", () => {
-        expect(PIE).toContain("resguardo de sus claves");
+    it("los Términos y el Aviso son los de src/lib/textosLegales.ts", () => {
+        // Su contenido se prueba en textosLegales.test.ts.
+        expect(PIE).toContain("body: <TerminosCuerpo />");
+        expect(PIE).toContain("body: <AvisoCuerpo />");
     });
 
-    // "El aviso nombra a quién le llegan los datos" y "dónde va la ubicación"
-    // vuelven con el Aviso nuevo de la Fase 6: esta publicación (2026-10-08)
-    // solo corrige los textos de venta y las preguntas frecuentes.
-
-    it("el aviso le habla de usted de principio a fin", () => {
-        // El Aviso de hoy va de usted ("hace de su conocimiento", "Usted, o quien
-        // funja..."). Las frases nuevas no deben mezclar el tú; la Fase 6 lo
-        // reemplaza completo por el borrador.
-        const inicio = PIE.indexOf('title: "Aviso de Privacidad"');
-        const fin = PIE.indexOf("export default function FooterSection");
-        expect(inicio).toBeGreaterThan(-1);
-        expect(fin).toBeGreaterThan(inicio);
-        const aviso = PIE.slice(inicio, fin);
-        const tuteo = aviso.match(/\b(tu|tus|te|ti|activas|subes|pagas|pides|escribes|mandas)\b/gi) ?? [];
-        expect(tuteo).toEqual([]);
+    it("la pregunta de seguridad no promete copia diaria de las fotos", () => {
+        // Lo mismo que la cláusula 13 de los Términos: a diario se respalda la base.
+        expect(PIE).toContain("se respalda todos los días");
+        expect(PIE).toContain("conserva tus originales");
+        expect(PIE).not.toContain("respaldos automáticos");
     });
 });

@@ -233,10 +233,19 @@ export default function HeroHybrid() {
                         </button>
 
                         <p className="mt-5 text-center text-[13px] leading-snug text-white/45">
-                            Al continuar, aceptas nuestro{" "}
-                            {/* Baja al aviso real, en el pie junto a Términos y FAQ, y lo
-                                resalta al llegar. Antes era un ancla a #contacto: dejaba
-                                al usuario en el pie sin señalar cuál de los tres era. */}
+                            Al continuar, aceptas los{" "}
+                            {/* Cada enlace baja a su texto real, en el pie, y lo resalta al
+                                llegar. Antes era un ancla a #contacto: dejaba al usuario
+                                en el pie sin señalar cuál de los tres era.
+                                2026-12-23 (JC): también los Términos. */}
+                            <button
+                                type="button"
+                                onClick={() => irALegal("terms")}
+                                className="underline underline-offset-4 decoration-white/30 transition-colors hover:text-white/70"
+                            >
+                                Términos y Condiciones
+                            </button>{" "}
+                            y el{" "}
                             <button
                                 type="button"
                                 onClick={() => irALegal("privacy")}
