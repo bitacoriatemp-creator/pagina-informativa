@@ -13,7 +13,10 @@
 export const VERSION_LEGAL = "2026-12-23";
 export const FECHA_LEGAL = "23 de diciembre de 2026";
 
-/** 30 días después de `FECHA_LEGAL`: cuándo le aplica esta versión a quien ya tenía cuenta. */
+/** Desde cuándo, al registrarte, aceptas los textos completos y el permiso para escribirte. No cambia
+    con los ajustes de después: solo se mueve si otro cambio obliga a avisar a las cuentas de antes. */
+export const FECHA_TEXTOS_COMPLETOS = "23 de diciembre de 2026";
+/** 30 días después de `FECHA_TEXTOS_COMPLETOS`: cuándo le aplican a quien ya tenía cuenta. */
 export const FECHA_CUENTAS_ANTERIORES = "22 de enero de 2027";
 
 export const CORREO_LEGAL = "bitacoria.temp@gmail.com";

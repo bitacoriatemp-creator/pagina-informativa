@@ -2,6 +2,7 @@ import {
     CORREO_LEGAL,
     FECHA_CUENTAS_ANTERIORES,
     FECHA_LEGAL,
+    FECHA_TEXTOS_COMPLETOS,
     PRECIO_LICENCIA,
     QUIEN_OPERA,
     WHATSAPP_LEGAL,
@@ -108,7 +109,7 @@ export const TERMINOS: TextoLegal = {
                 "1.2 Estos Términos son el contrato entre BitacorIA y quien crea una cuenta, la usa o contrata un Plan (“tú”). Si lo haces para una empresa, declaras que puedes contratar a su nombre: el contrato y los pagos son de la empresa. Si entras por una invitación, te tocan las reglas de uso y de cuidado de la información, no los pagos. En los dos casos, cada persona responde por cómo usa su acceso.",
                 "1.3 Los aceptas, junto con el Aviso de Privacidad, al crear tu cuenta con tu correo, con Google o por una invitación; al marcar la casilla de aceptación, cuando te la mostramos; y, si contratas Plus en www.bitacoria.com, al enviar tu solicitud y al pagarlo. Si nuestro equipo te abre la cuenta, antes te mandamos estos textos para que nos confirmes que los aceptas. Aceptar por medios electrónicos te obliga igual que firmar en papel. Si creaste tu cuenta desde noviembre de 2026, guardamos cuándo y por dónde aceptaste. Conservamos cada versión de estos textos con su fecha: si quieres una copia de la que aceptaste, pídela y te la mandamos por correo.",
                 "1.4 Para usar BitacorIA debes tener al menos 18 años. Si no estás de acuerdo con estos Términos, no crees una cuenta.",
-                `1.5 Si ya tenías cuenta antes del ${FECHA_LEGAL}, te avisamos por correo o en la app. Esta versión te aplica 30 días después de ese aviso y nunca antes del ${FECHA_CUENTAS_ANTERIORES}, salvo que la aceptes antes. Lo que te perjudique no aplica al Periodo que ya pagaste (cláusula 22.2), y lo que limita nuestra responsabilidad solo te aplica si lo aceptas (cláusula 22.3). Si no estás de acuerdo, puedes cancelar como dice la cláusula 22.2. Mientras tanto sigue vigente la versión anterior.`,
+                `1.5 Si ya tenías cuenta antes del ${FECHA_TEXTOS_COMPLETOS}, te avisamos por correo o en la app. Esta versión te aplica 30 días después de ese aviso y nunca antes del ${FECHA_CUENTAS_ANTERIORES}, salvo que la aceptes antes. Lo que te perjudique no aplica al Periodo que ya pagaste (cláusula 22.2), y lo que limita nuestra responsabilidad solo te aplica si lo aceptas (cláusula 22.3). Si no estás de acuerdo, puedes cancelar como dice la cláusula 22.2. Mientras tanto sigue vigente la versión anterior.`,
             ],
         },
         {
@@ -154,15 +155,16 @@ export const TERMINOS: TextoLegal = {
             cuerpo: [
                 "5.1 Draft es gratis y es para probar BitacorIA. Incluye 1 obra, 1 usuario y una prueba con inteligencia artificial que **no se renueva**:",
                 [
-                    "2 consultas al asistente en total (un mensaje con hasta 2 fotos cuenta como una consulta);",
+                    "10 consultas al asistente en total para tu empresa (un mensaje con hasta 2 fotos cuenta como una consulta);",
                     "1 catálogo de prueba: uno generado con IA, de hasta 30 conceptos, o uno completo, importado de tu archivo;",
                     "1 cronograma de prueba;",
-                    "1 nota del día con fotos analizadas por la IA;",
+                    "el análisis con IA de las fotos de una hoja del día, una sola vez;",
                     "hasta 2 fotos por hoja del día en la bitácora.",
                 ],
+                "Además, una vez al día tu empresa puede mandar al asistente una foto con su nota sin gastar consulta, aunque ya no le queden: es la foto diaria. Se renueva a las 00:00 (hora del centro de México).",
                 "No incluye descarga de PDF, dictado por voz ni envío de documentos al asistente.",
                 "5.2 Confirmar o cancelar lo que propone el asistente y registrar el avance del día no gastan consultas.",
-                "5.3 La prueba con IA tiene su propio tope diario y puede pausarse por el resto del día cuando el uso de IA del conjunto de las cuentas gratis llega a cierto nivel. Lo demás sigue funcionando y tus consultas no se pierden.",
+                "5.3 La prueba con IA tiene su propio tope diario y puede pausarse por el resto del día cuando el uso de IA del conjunto de las cuentas gratis llega a cierto nivel. Mientras está en pausa tampoco puedes usar la foto diaria. Lo demás sigue funcionando y tus consultas no se pierden.",
                 "5.4 Si nuestro equipo te abrió una cuenta de prueba con fecha de fin, al terminar puedes seguir viendo y descargando tu información, pero ya no capturar, hasta que contrates un Plan.",
                 "5.5 Podemos cambiar los límites de Draft; si lo hacemos, actualizamos la cláusula 5.1. Si pagas Plus, esos cambios no te quitan nada durante el Periodo que ya pagaste (cláusula 3.4). También podemos suspender cuentas gratis que se usen para abusar del servicio (cláusula 17). Draft se ofrece “tal como está”, sin compromiso de disponibilidad. Nada de esto afecta tus derechos sobre tus datos ni los que te da la ley.",
             ],
@@ -175,9 +177,9 @@ export const TERMINOS: TextoLegal = {
                 [
                     "**Pro y Max mensual:** en la app, en Suscripción, y se pagan ahí mismo con el enlace de Mercado Pago.",
                     "**Pro y Max anual, Ultra y la licencia de proyecto:** se piden en la app y te mandamos a tu correo (y a tu WhatsApp, si nos lo das) el enlace de pago o los datos para una transferencia.",
-                    "**Plus:** se pide en www.bitacoria.com/registro. El mensual se puede pagar ahí mismo con Mercado Pago; el anual se acuerda con nuestro equipo. En los dos casos te escribimos para dejar lista tu cuenta.",
+                    "**Plus:** se pide en la app, en Suscripción, o en www.bitacoria.com/registro. El mensual se puede pagar ahí mismo con Mercado Pago; el anual se acuerda con nuestro equipo. Si lo pides en la página, te escribimos para dejar lista tu cuenta.",
                 ],
-                "6.3 Activamos Pro, Max, Ultra y la licencia el mismo día en que confirmamos tu pago. Plus lo prepara nuestro equipo: te escribimos para dejarlo listo, y los días que tardemos no cuentan en tu Periodo. Si no podemos darte algo de lo que incluye, te lo decimos y puedes cancelar con la devolución completa.",
+                "6.3 Activamos tu Plan el mismo día en que confirmamos tu pago. Si en Plus tardamos más en dejarlo listo, esos días no cuentan en tu Periodo; y si no podemos darte algo de lo que incluye, te lo decimos y puedes cancelar con la devolución completa.",
                 "6.4 Los precios están en pesos mexicanos. En el Anexo A ves cada precio sin IVA y el total con IVA, y antes de pagar siempre ves el total. No cobramos comisiones aparte de ese total. Si tu banco te cobra algo por su cuenta, eso lo define tu banco.",
                 "6.5 Siempre te damos un comprobante de tu pago. Si necesitas factura (CFDI), pídela al pagar y mándanos tus datos fiscales.",
                 "6.6 No te pedimos ni guardamos los datos de tu tarjeta: el pago lo procesa Mercado Pago o tu banco, con sus propias condiciones.",
@@ -252,7 +254,7 @@ export const TERMINOS: TextoLegal = {
                 "11.1 Varias funciones usan inteligencia artificial de Google (Vertex AI).",
                 "11.2 **El asistente propone y tú decides.** No anota nada en tu obra (bitácora, incidencias, materiales, catálogo o cronograma) sin que lo confirmes. Lo que capturas tú directamente en las pantallas se guarda al guardarlo, y los PDF que pides se generan al pedirlos.",
                 "11.3 **La IA puede equivocarse.** Los conceptos, cantidades, precios, duraciones, cronogramas, lecturas de fotos y documentos, transcripciones, citas de normativa y respuestas del asistente son propuestas y referencias. Revísalas con tu criterio técnico antes de presupuestar, contratar, firmar, cobrar o construir.",
-                "11.4 **Límites de uso.** En Pro, Max, Ultra y la licencia, la IA incluida tiene un tope por semana para toda tu empresa, que se renueva el lunes a las 00:00, y topes de seguridad por día (de consumo y de número de usos), que se renuevan a las 00:00 (hora del centro de México). Plus tiene tope por día. Draft tiene la prueba de la cláusula 5, que no se renueva. En los planes que se manejan en la app, Suscripción te muestra en porcentaje cuánto llevas y, si un tope te detiene, la app te lo dice. Un trabajo largo, como armar un catálogo o leer un PDF, no empieza si no alcanza lo que queda.",
+                "11.4 **Límites de uso.** En Pro, Max, Ultra y la licencia, la IA incluida tiene un tope por semana para toda tu empresa, que se renueva el lunes a las 00:00, y topes de seguridad por día (de consumo y de número de usos), que se renuevan a las 00:00 (hora del centro de México). Plus tiene tope por día. Draft tiene la prueba de la cláusula 5. En los planes que se manejan en la app, Suscripción te muestra en porcentaje cuánto llevas y, si un tope te detiene, la app te lo dice. Un trabajo largo, como armar un catálogo o leer un PDF, no empieza si no alcanza lo que queda.",
                 "11.5 Al llegar al tope, las funciones de IA se pausan hasta que se renueve. Ver, capturar en las pantallas y descargar tus PDF sigue funcionando.",
                 "11.6 Para proteger el servicio, la plataforma tiene además un tope general por día. Si se alcanza, o si falla el sistema que lo mide, la IA se pausa para todos hasta el día siguiente o hasta que se restablezca. Si eso te impide usar lo que incluye tu Plan de pago, aplica la cláusula 7.7.",
             ],
@@ -384,8 +386,8 @@ export const TERMINOS: TextoLegal = {
             titulo: `Anexo A. Planes y precios (tabla vigente al ${FECHA_LEGAL})`,
             cuerpo: [
                 [
-                    "**Draft:** $0. 1 obra y 1 usuario. Prueba con IA que no se renueva (cláusula 5). Sin PDF ni dictado por voz.",
-                    `**Plus:** ${precios("plus")}. 1 obra y 1 usuario. Bitácora con descarga en PDF con la marca de BitacorIA. Catálogo y cronograma con los límites del plan gratis: 1 catálogo y 1 cronograma en total, que no se renuevan cada mes (cláusula 5.1). Asistente con tope de uso por día. Se pide en www.bitacoria.com/registro.`,
+                    "**Draft:** $0. 1 obra y 1 usuario. Prueba con IA (cláusula 5). Sin PDF ni dictado por voz.",
+                    `**Plus:** ${precios("plus")}. 1 obra y 1 usuario. Bitácora con descarga en PDF con la marca de BitacorIA. Catálogo y cronograma con los límites del plan gratis: 1 catálogo y 1 cronograma en total, que no se renuevan cada mes (cláusula 5.1). Asistente con tope de uso por día. Se pide en la app o en www.bitacoria.com/registro.`,
                     `**Pro:** ${precios("resident")}. 5 obras y 1 usuario. Catálogos de hasta 1,500 conceptos. PDF con la marca de BitacorIA, dictado por voz y tope semanal de IA.`,
                     `**Max:** ${precios("manager")}. 10 obras y 4 usuarios, contándote a ti. Catálogos de hasta 3,500 conceptos. PDF con el logo de tu empresa, dictado por voz, un tope semanal de IA más amplio y soporte directo con el equipo fundador.`,
                     `**Ultra:** ${precios("executive")}. Obras y usuarios sin límite. Catálogos de hasta 10,000 conceptos. PDF con el logo de tu empresa, dictado por voz, consulta del registro completo de cambios, el tope semanal de IA más alto y soporte directo con el equipo fundador.`,
@@ -514,7 +516,7 @@ export const AVISO: TextoLegal = {
                 "**5.5 Lo que sí seguirás recibiendo.** Los mensajes necesarios de tu cuenta: acceso, contraseña, seguridad, invitaciones, pagos, vencimientos, cambios a estos textos y respuestas a lo que nos pidas.",
                 "**5.6 Cuidado con los mensajes falsos.** Nunca te pedimos por correo, WhatsApp o teléfono tu contraseña, un código de verificación ni los datos de tu tarjeta. Si alguien lo hace en nuestro nombre, no contestes y avísanos.",
                 "**5.7 Registro de la Profeco.** También puedes inscribirte en el Registro Público para Evitar Publicidad (REPEP) de la Procuraduría Federal del Consumidor. El permiso que nos diste directamente a nosotros sigue vigente hasta que lo retires como dice el punto 5.4.",
-                `**5.8 Si te registraste o pediste una demo antes del ${FECHA_LEGAL}.** Antes de mandarte cualquier mensaje comercial te enviamos este aviso, sin publicidad, para que decidas. Si en los 5 días hábiles siguientes nos dices que no, no te mandamos ninguno. Después puedes cambiar de opinión cuando quieras (sección 5.4).`,
+                `**5.8 Si te registraste o pediste una demo antes del ${FECHA_TEXTOS_COMPLETOS}.** Antes de mandarte cualquier mensaje comercial te enviamos este aviso, sin publicidad, para que decidas. Si en los 5 días hábiles siguientes nos dices que no, no te mandamos ninguno. Después puedes cambiar de opinión cuando quieras (sección 5.4).`,
             ],
         },
         {
@@ -658,7 +660,7 @@ export const AVISO: TextoLegal = {
             cuerpo: [
                 "Publicamos cualquier cambio en www.bitacoria.com con su fecha y su versión. Si el cambio es importante, también te avisamos por correo o dentro de la app antes de que aplique.",
                 "Te presentamos un aviso nuevo, y te pedimos tu permiso cuando la Ley lo exija, si cambia quién es responsable de tus datos, si queremos usarlos para algo nuevo que necesite tu permiso o si vamos a compartirlos de una forma que lo necesite.",
-                `Si ya tenías cuenta antes del ${FECHA_LEGAL}, esta versión te aplica desde la misma fecha que los Términos (cláusula 1.5), salvo lo que dice la sección 5.8.`,
+                `Si ya tenías cuenta antes del ${FECHA_TEXTOS_COMPLETOS}, esta versión te aplica desde la misma fecha que los Términos (cláusula 1.5), salvo lo que dice la sección 5.8.`,
             ],
         },
         {

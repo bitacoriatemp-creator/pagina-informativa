@@ -104,6 +104,8 @@ describe("bloque A: de la foto a la hoja del día", () => {
     it("lo que es de pago lleva su nota en su paso: el dictado, la lectura con IA y el PDF", () => {
         expect(PASOS_FLUJO.map((p) => p.nota)).toEqual([NOTA_DICTADO, undefined, undefined, NOTA_LECTURA_IA, NOTA_PDF]);
         for (const nota of [NOTA_DICTADO, NOTA_LECTURA_IA, NOTA_PDF]) expect(nota).toContain("planes de pago");
+        // El plan gratis sí trae la lectura en el chat: lo de pago es que entre a la nota.
+        expect(NOTA_LECTURA_IA).toBe("Que lo que vio la IA entre a tu nota es de los planes de pago.");
         // La nota del paso 4 califica lo que la IA vio en la foto y entra a la tarjeta: eso sí es solo
         // de pago (en el plan gratis la tarjeta sale sin esa lectura, draft_foto_consulta.py:228-233).
         expect(PASOS_FLUJO[3].texto).toContain("lo que la IA vio en la foto");
@@ -206,10 +208,10 @@ describe("bloque C: te pregunta; tú escoges", () => {
 
     it("debajo de las tarjetas dice que el ejemplo es de un plan de pago y qué cambia en el plan gratis", () => {
         // En el plan gratis la foto con tu nota se va por el carril de la prueba antes de la captura
-        // del avance (chat.py:3095-3098 y :3290-3300 del servidor): gasta una de las 2 consultas
-        // (piloto.flags.env:401-405) y la tarjeta sale sin la lectura de la IA.
+        // del avance (chat.py:3095-3098 y :3290-3300 del servidor): la primera del día no gasta consulta
+        // (DRAFT_FOTO_DIA_LIMITE), las demás sí, y la tarjeta sale sin la lectura de la IA.
         expect(NOTA_CHAT_PLAN_GRATIS).toBe(
-            "Así se ve en los planes de pago. En el plan gratis, cada foto con tu nota usa una de tus 2 consultas, la tarjeta sale sin lo que lee la IA y el avance lo registras aparte, con el botón Avance de la guía del día.",
+            "Así se ve en los planes de pago. En el plan gratis, la primera nota con foto de cada día no gasta consulta y las demás usan una de tus 10; la tarjeta sale sin lo que lee la IA y el avance lo registras aparte, con el botón Avance de la guía del día.",
         );
         // Lo que la nota dice que cambia sí está en el ejemplo: el registro del avance y los
         // renglones que escribe la IA en la tarjeta de la bitácora.

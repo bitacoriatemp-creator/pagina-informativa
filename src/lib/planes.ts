@@ -145,7 +145,7 @@ export const PROMESAS_SIN_RESPALDO: readonly string[] = [
     // No hay tiempos de respuesta comprometidos.
     "Soporte prioritario",
     "Atención dedicada",
-    // La IA tiene tope semanal y uno de seguridad por día; el gratis, 2 consultas en total.
+    // La IA tiene tope semanal y uno de seguridad por día; el gratis, 10 consultas en total.
     "sin tope por día",
     "sin límite diario",
     "límite de uso diario",

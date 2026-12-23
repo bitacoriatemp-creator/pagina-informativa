@@ -45,7 +45,7 @@ const cardVariants = {
    2026-12-09 (Luis: arreglar lo que la página promete de más; guía de ventas v2):
    - "USO DE LA IA" reemplaza a "SIN LÍMITE DIARIO" (Luis 2026-11-13): Pro, Max y
      Ultra tienen tope semanal y uno de seguridad por día (TIER_QUOTAS del
-     servidor, TOPE_IA_SEMANAL); Draft trae 2 consultas de prueba en total, no por
+     servidor, TOPE_IA_SEMANAL); Draft trae 10 consultas de prueba en total, no por
      día (DRAFT_CHAT_TOTAL_LIMIT). Plus todavía no existe: queda "Con tope por día".
    - "TORRES" reemplaza a "FRENTES": los frentes eran solo etiquetas; lo real es
      el programa y el avance por torre (TAREAS_POR_TORRE y MATCH_POR_TORRE, sin
@@ -76,7 +76,7 @@ const PLANS = [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "1 proyecto de prueba", included: true },
             { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Licencia individual", included: true },
-            { icon: Gauge, title: "USO DE LA IA", desc: "2 consultas para probar", included: true },
+            { icon: Gauge, title: "USO DE LA IA", desc: "10 consultas para probar", included: true },
             { icon: FileText, title: "SMART LOG", desc: "Bitácora inteligente", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Incluido en la prueba", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Incluido en la prueba", included: true },

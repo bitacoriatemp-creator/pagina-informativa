@@ -8,6 +8,7 @@ import {
     ENLACE_WHATSAPP_LEGAL,
     FECHA_CUENTAS_ANTERIORES,
     FECHA_LEGAL,
+    FECHA_TEXTOS_COMPLETOS,
     PRECIO_LICENCIA,
     QUIEN_OPERA,
     VERSION_LEGAL,
@@ -50,12 +51,20 @@ describe("versión y fechas", () => {
         expect(VERSION_LEGAL).toBe("2026-12-23");
     });
 
-    it("la fecha en letra es la de la versión, y a las cuentas de antes les aplica 30 días después", () => {
-        const version = new Date(`${VERSION_LEGAL}T00:00:00Z`);
-        expect(FECHA_LEGAL).toBe(enLetra(version));
-        version.setUTCDate(version.getUTCDate() + 30);
-        expect(FECHA_CUENTAS_ANTERIORES).toBe(enLetra(version));
+    it("la fecha en letra es la de la versión", () => {
+        expect(FECHA_LEGAL).toBe(enLetra(new Date(`${VERSION_LEGAL}T00:00:00Z`)));
+    });
+
+    it("a las cuentas de antes del 23 de diciembre les aplica 30 días después, aunque la versión cambie", () => {
+        const completos = new Date("2026-12-23T00:00:00Z");
+        expect(FECHA_TEXTOS_COMPLETOS).toBe(enLetra(completos));
+        completos.setUTCDate(completos.getUTCDate() + 30);
+        expect(FECHA_CUENTAS_ANTERIORES).toBe(enLetra(completos));
+        // 1.5 de los Términos y 5.8 y 14 del Aviso: quien se registró después ya aceptó estos textos.
+        expect(terminos).toContain(`1.5 Si ya tenías cuenta antes del ${FECHA_TEXTOS_COMPLETOS}`);
         expect(terminos).toContain(FECHA_CUENTAS_ANTERIORES);
+        expect(aviso).toContain(`5.8 Si te registraste o pediste una demo antes del ${FECHA_TEXTOS_COMPLETOS}`);
+        expect(aviso).toContain(`Si ya tenías cuenta antes del ${FECHA_TEXTOS_COMPLETOS}, esta versión`);
     });
 });
 
@@ -166,6 +175,24 @@ describe("Términos: planes, precios y cobro", () => {
             expect(renglon(NOMBRES[clave as keyof typeof OBRAS_POR_PLAN])).toMatch(new RegExp(`(^|\\s)${cuantas} obras?\\b`));
         }
         expect(renglon("Ultra")).toContain("Obras y usuarios sin límite");
+    });
+
+    it("el plan gratis: 10 consultas, la foto diaria y la pausa", () => {
+        // pilot-v104: DRAFT_CHAT_TOTAL_LIMIT=10, DRAFT_FOTO_DIA_LIMITE=1; en la pausa (DRAFT_IA_CORTE_USD) tampoco entra la foto.
+        expect(terminos).toContain("10 consultas al asistente en total para tu empresa");
+        expect(terminos).toContain("una vez al día tu empresa puede mandar al asistente una foto con su nota sin gastar consulta");
+        expect(terminos).toContain("Mientras está en pausa tampoco puedes usar la foto diaria");
+        expect(terminos).not.toContain("2 consultas al asistente");
+        expect(renglon("Draft")).not.toContain("no se renueva");
+        expect(renglon("Plus")).toContain("Se pide en la app o en www.bitacoria.com/registro");
+    });
+
+    it("todos los planes se activan el mismo día, también Plus", () => {
+        // Es lo que dicen la app y el correo de la solicitud (pilot-v104: el equipo activa Plus a mano, como los demás).
+        expect(terminos).toContain("6.3 Activamos tu Plan el mismo día en que confirmamos tu pago.");
+        expect(terminos).toContain("Si en Plus tardamos más en dejarlo listo, esos días no cuentan en tu Periodo");
+        // En la app la cuenta ya existe; quien lo pide en la página todavía no tiene.
+        expect(terminos).toContain("Si lo pides en la página, te escribimos para dejar lista tu cuenta.");
     });
 
     it("la licencia es la de la tabla", () => {

@@ -904,12 +904,12 @@ export const COLUMNAS_CAMBIOS: { titulo: string; texto: string }[] = [
 ];
 
 /**
- * El plan gratis trae 2 consultas de prueba en total, que no se renuevan (piloto.flags.env:401-405 del
+ * El plan gratis trae 10 consultas de prueba en total, que no se renuevan (DRAFT_CHAT_TOTAL_LIMIT del
  * servidor). Un avance con fotos sí cuenta como consulta (turno_gratis.py:571): por eso dice "con
  * botones o con tus palabras".
  */
 export const NOTA_CAMBIOS =
-    "Pedirle cambios al chat usa las consultas de tu plan; el plan gratis trae 2 de prueba. Registrar avance con botones o con tus palabras y reportar un retraso no gastan consultas.";
+    "Pedirle cambios al chat usa las consultas de tu plan; el plan gratis trae 10 de prueba. Registrar avance con botones o con tus palabras y reportar un retraso no gastan consultas.";
 
 /** La misma franja que cierra Smart BIM (bim.ts), con su nota: el reporte con IA es de pago. */
 export const FRANJA_AVANCE = "Una sola cuenta de avance: la misma en el cronograma, en el chat y en el reporte con IA.";
