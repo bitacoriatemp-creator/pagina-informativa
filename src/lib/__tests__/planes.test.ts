@@ -174,9 +174,10 @@ describe("la tarjeta de Plus (2026-11-13, Luis)", () => {
         // día con su nota que no las gasta (DRAFT_FOTO_DIA_LIMITE). Decisión de Luis, 2026-12-22.
         expect(filaDe("draft")).toContain('desc: "10 consultas y una foto al día"');
         expect(filaDe("draft")).toContain("included: true");
-        // Plus todavía no existe en el servidor: tope por día, sin números.
+        // Plus todavía no existe en el servidor: tope por día, sin números. Sí incluye la IA (Luis 2026-11-13): el
+        // "No incluido" venía de cuando el renglón se llamaba "SIN LÍMITE DIARIO" y decía lo contrario del texto.
         expect(filaDe("plus")).toContain('desc: "Con tope por día"');
-        expect(filaDe("plus")).toContain("included: false");
+        expect(filaDe("plus")).toContain("included: true");
         expect(filaDe("plus")).not.toMatch(/\d/);
         // Pro, Max y Ultra tienen tope semanal (TOPE_IA_SEMANAL): nada de "sin tope".
         for (const clave of ["resident", "manager", "executive"]) {

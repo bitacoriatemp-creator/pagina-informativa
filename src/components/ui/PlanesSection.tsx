@@ -119,7 +119,7 @@ const PLANS = [
             { icon: Building2, title: "OBRAS ACTIVAS", desc: "1 obra", included: true },
             { icon: Layers, title: "TORRES", desc: "Programa y avance por torre", included: true },
             { icon: Users, title: "USUARIOS", desc: "Licencia individual", included: true },
-            { icon: Gauge, title: "USO DE LA IA", desc: "Con tope por día", included: false },
+            { icon: Gauge, title: "USO DE LA IA", desc: "Con tope por día", included: true },
             { icon: FileText, title: "SMART LOG", desc: "Bitácora con PDF", included: true },
             { icon: CalendarDays, title: "SMART CALENDAR", desc: "Como en el plan gratis", included: true },
             { icon: Table, title: "SMART CONCEPTS", desc: "Como en el plan gratis", included: true },
