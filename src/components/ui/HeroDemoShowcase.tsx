@@ -89,8 +89,8 @@ export default function HeroDemoShowcase() {
     const videoRef1 = useRef<HTMLVideoElement>(null);
     const videoRef2 = useRef<HTMLVideoElement>(null);
     const videoRef3 = useRef<HTMLVideoElement>(null);
-    /* Un ref por demo de DEMOS: si falta uno, el carrusel no arranca (el efecto de
-       abajo sale en cuanto un <video> no tiene ref). */
+    /* Un ref por demo de DEMOS, en el mismo orden. Si falta uno, ese demo nunca entra
+       solo y tocar su punto traba el carrusel; si sobra uno, no arranca ninguno. */
     const videoRefs = [videoRef0, videoRef1, videoRef2, videoRef3];
 
     /* Nivel de volumen (0–1) del control vertical. */
@@ -334,11 +334,15 @@ export default function HeroDemoShowcase() {
         // Con el reproductor abierto dentro de la tarjeta, cambiar de demo lo
         // cierra: el siguiente entra en el loop mudo de siempre.
         soltarReproductor();
+        /* JC 2026-12-23: si el demo anterior ya terminó y el que sigue aún carga
+           (internet lento), elegir otro anula ese encadenado. Sin esto, al acabar de
+           cargar le quitaba el lugar al elegido y quedaban dos corriendo. */
+        encadenadoRef.current++;
+        videoRefs.forEach((r, k) => {
+            if (k !== i) r.current?.pause();
+        });
         const prev = videoRefs[active].current;
-        if (prev) {
-            prev.pause();
-            prev.muted = true;
-        }
+        if (prev) prev.muted = true;
         activeRef.current = i;
         setActive(i);
         const v = videoRefs[i].current;
@@ -350,9 +354,9 @@ export default function HeroDemoShowcase() {
         }
     };
 
-    /* La isla flotante pide un demo concreto ("Smart Log" → índice 1). goTo
-       cambia en cada render, así que el listener lee la versión vigente por ref
-       y se suscribe una sola vez. */
+    /* Con este evento se pide un demo concreto ("Smart Log" → índice 1); lo hacía
+       la isla flotante y hoy nadie lo manda. goTo cambia en cada render, así que el
+       listener lee la versión vigente por ref y se suscribe una sola vez. */
     const goToRef = useRef(goTo);
     goToRef.current = goTo;
     useEffect(() => {

@@ -23,8 +23,12 @@ los primeros 12 segundos de una visita en computadora, 7.3 MB contra los 8.2 MB 
 cantidades y los precios son de una obra de ejemplo; las pantallas están redibujadas a partir de
 capturas de la app.
 
-**Regla.** Cada demo de la lista `DEMOS` necesita su ref en `videoRefs`; si falta uno, el carrusel no
-arranca. El orden, el morado y que los archivos existan los vigila
+**De paso.** Con internet lento, si un demo terminaba y alguien elegía otro antes de que cargara el
+siguiente, el carrusel le quitaba el elegido y quedaban dos corriendo. Venía de antes; ya no pasa.
+
+**Regla.** Cada demo de la lista `DEMOS` necesita su ref en `videoRefs`, en el mismo orden: si falta
+uno, ese demo no entra solo y tocar su punto traba el carrusel. El orden, el morado, qué se descarga
+al entrar y que los archivos existan los vigila
 `src/components/ui/__tests__/heroDemoShowcase.test.ts`.
 
 Vuelta atrás: "Promote to Production" del deploy de d4a9505 en Vercel, o `git revert` del commit, sin

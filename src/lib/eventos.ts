@@ -13,7 +13,8 @@ export function irALegal(doc: DocumentoLegal) {
     window.dispatchEvent(new CustomEvent<DocumentoLegal>(EVENTO_IR_LEGAL, { detail: doc }));
 }
 
-/** Cambia el demo activo del hero: 0 Smart BIM Sync · 1 Bitácora (Smart Log) · 2 Smart Concepts · 3 Smart Calendar. */
+/** Cambia el demo activo del hero: 0 Smart BIM Sync · 1 Bitácora (Smart Log) · 2 Smart Concepts · 3 Smart Calendar.
+ *  Hoy nadie la llama. */
 export function mostrarDemo(indice: number) {
     window.dispatchEvent(new CustomEvent<number>(EVENTO_DEMO, { detail: indice }));
 }

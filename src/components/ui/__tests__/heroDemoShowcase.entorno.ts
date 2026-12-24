@@ -318,8 +318,16 @@ export class VideoFalso extends ElementoFalso {
     controls = false;
     ended = false;
     paused = true;
-    preload = "";
     onended: Manejador | null = null;
+
+    /** Como en el navegador: la propiedad y el atributo son el mismo dato. */
+    get preload() {
+        return this.getAttribute("preload") ?? "";
+    }
+
+    set preload(valor: string) {
+        this.setAttribute("preload", valor);
+    }
 
     play = vi.fn(() => {
         this.paused = false;

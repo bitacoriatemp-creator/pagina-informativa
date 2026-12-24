@@ -45,7 +45,13 @@ describe("HeroDemoShowcase: qué demos hay y en qué orden", () => {
             "Ver demo de Smart Concepts",
             "Ver demo de Smart Calendar",
         ]);
-        expect(h.videos()).toHaveLength(4);
+        // Cada nombre con su video y su portada, no solo el orden de los nombres.
+        expect(h.videos().map((v) => [v.getAttribute("src"), v.getAttribute("poster")])).toEqual([
+            ["/videos/demo-bim-v1.mp4", "/videos/demo-bim-poster.jpg"],
+            ["/videos/demo-bitacora-v3.mp4", "/videos/demo-bitacora-poster.jpg"],
+            ["/videos/demo-concepts-v3.mp4", "/videos/demo-concepts-poster.jpg"],
+            ["/videos/demo-calendar-v3.mp4", "/videos/demo-calendar-poster.jpg"],
+        ]);
         expect(h.activo()).toBe(0);
         expect(h.videos().map((v) => v.style.opacity)).toEqual(["1", "0", "0", "0"]);
         expect(h.videos()[0].play).toHaveBeenCalled();
@@ -66,18 +72,52 @@ describe("HeroDemoShowcase: qué demos hay y en qué orden", () => {
         expect(punto(h, 1)).toEqual({ width: 30, backgroundColor: "#C39767" });
     });
 
-    it("corren los cuatro en orden y el último vuelve a Smart BIM Sync", async () => {
+    it("corren los cuatro en orden, el último vuelve a Smart BIM Sync y solo se adelanta la descarga del que sigue", async () => {
         const h = await montar(false);
         const videos = h.videos();
+        // El que entra y lo que cada video tiene permitido descargar en ese momento.
+        const vueltas: [number, string[]][] = [
+            [1, ["auto", "none", "auto", "none"]],
+            [2, ["auto", "none", "auto", "auto"]],
+            [3, ["auto", "none", "auto", "auto"]],
+            [0, ["auto", "auto", "auto", "auto"]],
+        ];
 
-        for (const siguiente of [1, 2, 3, 0]) {
+        for (const [siguiente, descarga] of vueltas) {
             const actual = videos[h.activo()];
             actual.ended = true;
             await h.disparar(actual, new EventoFalso("ended", { bubbles: false }));
             actual.ended = false;
             expect(h.activo()).toBe(siguiente);
             expect(videos.map((v) => v.style.opacity)).toEqual(videos.map((_, i) => (i === siguiente ? "1" : "0")));
+            expect(videos.map((v) => v.preload)).toEqual(descarga);
         }
+    });
+
+    it("elegir otro demo mientras el siguiente carga: se queda el elegido y no corren dos", async () => {
+        const h = await montar(false);
+        const [v0, v1, , v3] = h.videos();
+        let arrancarV1: () => void = () => {};
+        v1.play.mockImplementationOnce(() => {
+            v1.paused = false;
+            return new Promise<void>((resolver) => {
+                arrancarV1 = resolver;
+            });
+        });
+
+        // Smart BIM Sync termina, Smart Log todavía no arranca y la persona elige Smart Calendar.
+        v0.ended = true;
+        await h.disparar(v0, new EventoFalso("ended", { bubbles: false }));
+        await h.tocar(h.puntos()[3]);
+        expect(h.activo()).toBe(3);
+        expect(v1.paused).toBe(true);
+
+        await h.act(async () => arrancarV1());
+
+        expect(h.activo()).toBe(3);
+        expect(v3.paused).toBe(false);
+        expect(h.videos().filter((v) => !v.paused)).toHaveLength(1);
+        expect(h.videos().map((v) => v.style.opacity)).toEqual(["0", "0", "0", "1"]);
     });
 
     it("de entrada solo se descarga el primero, y en el celular solo su cabecera", async () => {
