@@ -3,6 +3,33 @@
 Registro corto de decisiones de producto sobre la landing. Cada entrada dice qué se decidió,
 qué pasó antes y qué regla queda. Se lee antes de tocar cualquier elemento visible del sitio.
 
+## 2026-12-23 — El carrusel de la portada abre con Smart BIM Sync (JC, sin revisión de Luis)
+
+**Decisión (JC).** "Súbelo a la landing page con los otros 3 que están, déjalo de inicio con el
+botoncito color morado que están abajo de los videos. Ya publícalo directo, tienes permiso". Se
+publica sin esperar a Luis, como el 25-09, el 27-10, el 30-11, el 01-12 y los textos legales de hoy.
+
+**Qué cambia.**
+- El carrusel pasa de tres a cuatro demos. El primero es Smart BIM Sync, un minuto que enseña los
+  tres módulos juntos. Le siguen Smart Log, Smart Concepts y Smart Calendar, sin cambios.
+- Su punto es morado, `#A855F7`: el mismo de la isla y de `/smart-bim`.
+- Los demos que pide la isla se recorren un lugar (`mostrarDemo` en `src/lib/eventos.ts`): 0 es Smart
+  BIM Sync, 1 Smart Log, 2 Smart Concepts y 3 Smart Calendar. Hoy nadie llama a esa función.
+- Las páginas de módulos y sus videos no cambian.
+
+**El video.** `demo-bim-v1.mp4`: 63.5 segundos, 1080p a 60 cuadros, 16.5 MB (SSIM 0.994 contra el
+original). Dura el doble que el de Smart Log y pesa el doble, pero el navegador lo baja por partes: en
+los primeros 12 segundos de una visita en computadora, 7.3 MB contra los 8.2 MB de antes. La obra, las
+cantidades y los precios son de una obra de ejemplo; las pantallas están redibujadas a partir de
+capturas de la app.
+
+**Regla.** Cada demo de la lista `DEMOS` necesita su ref en `videoRefs`; si falta uno, el carrusel no
+arranca. El orden, el morado y que los archivos existan los vigila
+`src/components/ui/__tests__/heroDemoShowcase.test.ts`.
+
+Vuelta atrás: "Promote to Production" del deploy de d4a9505 en Vercel, o `git revert` del commit, sin
+forzar.
+
 ## 2026-12-01 — El menú del celular lleva todo lo del menú de computadora (JC, urgente, sin revisión de Luis)
 
 **Decisión (JC).** "En el celular el menú desplegable no salen todas las opciones… que active los

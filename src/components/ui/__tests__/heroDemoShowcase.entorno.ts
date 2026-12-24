@@ -441,10 +441,10 @@ function cargarHeroDemoShowcase(React: ReactModulo) {
         },
     });
 
+    // Sin animación, pero deja escrito a dónde va: el ancho y el color del punto.
     const SpanSinAnimacion = ({ animate, transition, ...resto }: Record<string, unknown>) => {
-        void animate;
         void transition;
-        return React.createElement("span", resto);
+        return React.createElement("span", { ...resto, "data-animate": JSON.stringify(animate) });
     };
     const Volume2 = () => React.createElement("svg", { "data-icono": "Volume2" });
     const VolumeX = () => React.createElement("svg", { "data-icono": "VolumeX" });

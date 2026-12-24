@@ -30,7 +30,7 @@ const AppleLogo = () => (
     </svg>
 );
 
-/* ── Showcase de producto: los 3 demos reales (antes secciones aparte) ── */
+/* ── Showcase de producto: Smart BIM Sync y los demos de cada módulo ── */
 const HeroDemoShowcase = dynamic(() => import("./HeroDemoShowcase"), { ssr: false });
 
 
@@ -42,7 +42,7 @@ const HeroDemoShowcase = dynamic(() => import("./HeroDemoShowcase"), { ssr: fals
    Foreground (layout estilo Claude — copy a la izquierda, producto
    contenido a la derecha):
      Content (tagline, headline, CTAs)
-     HeroDemoShowcase (Smart Concepts / Bitácora / Smart Calendar)
+     HeroDemoShowcase (Smart BIM Sync / Smart Log / Smart Concepts / Smart Calendar)
      Scroll indicator
    NOTA: la navbar fue movida a GlobalNavbar.tsx (fixed, persiste
    en todo el scroll de la landing). El "Cómo Funciona" modal
@@ -158,7 +158,7 @@ export default function HeroHybrid() {
                         </motion.p>
                     </motion.div>
 
-                    {/* Showcase de producto — Smart Concepts / Bitácora / Smart Calendar.
+                    {/* Showcase de producto — Smart BIM Sync / Smart Log / Smart Concepts / Smart Calendar.
                         En una columna va justo tras el subtítulo (enseñar antes de pedir);
                         en lg+ pasa a la derecha con su descuelgue propio. */}
                     <motion.div

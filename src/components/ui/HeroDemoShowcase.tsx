@@ -7,8 +7,9 @@ import { motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
 
-/* ── Los 3 demos reales que antes vivían en secciones aparte
-   (Smart Concepts, Bitácora, Smart Calendar) — ahora viven en el Hero.
+/* ── Los demos de cada módulo, que antes vivían en secciones aparte
+   (Smart Concepts, Bitácora, Smart Calendar), y el de Smart BIM Sync, que los
+   enseña juntos.
    JC 2026-09-24: fuera el campo `focus` (object-position del recorte vertical
    en móvil): la tarjeta ya es 16:9 como las grabaciones y no recorta nada. ── */
 type Demo = {
@@ -18,11 +19,18 @@ type Demo = {
     accent: string;
 };
 
-/* JC 2026-10-27: el carrusel abre con Smart Log (antes Smart Concepts).
+/* JC 2026-12-23: el carrusel abre con Smart BIM Sync, con el morado que ya lo identifica
+   en la isla y en su página. Después van Smart Log, Smart Concepts y Smart Calendar.
    JC 2026-10-29: los videos llevan versión en el nombre (-v3). Vercel los sirve con
    max-age de 4 h: con el mismo nombre, quien ya había entrado seguía viendo el video
    anterior. Cada vez que cambie un video, se le sube la versión. */
 const DEMOS: Demo[] = [
+    {
+        src: assetPath("/videos/demo-bim-v1.mp4"),
+        poster: assetPath("/videos/demo-bim-poster.jpg"),
+        label: "Smart BIM Sync",
+        accent: "#A855F7",
+    },
     {
         src: assetPath("/videos/demo-bitacora-v3.mp4"),
         poster: assetPath("/videos/demo-bitacora-poster.jpg"),
@@ -63,7 +71,7 @@ type VideoConPantallaCompletaIOS = HTMLVideoElement & { webkitEnterFullscreen?: 
 /**
  * HeroDemoShowcase — tarjeta de producto del Hero (estilo Claude: imagen
  * contenida a la derecha del copy, no fondo cinematográfico a sangre).
- * Reproduce los 3 demos reales en loop secuencial con crossfade.
+ * Reproduce los demos en loop secuencial con crossfade.
  */
 export default function HeroDemoShowcase() {
     const [active, setActive] = useState(0);
@@ -80,7 +88,10 @@ export default function HeroDemoShowcase() {
     const videoRef0 = useRef<HTMLVideoElement>(null);
     const videoRef1 = useRef<HTMLVideoElement>(null);
     const videoRef2 = useRef<HTMLVideoElement>(null);
-    const videoRefs = [videoRef0, videoRef1, videoRef2];
+    const videoRef3 = useRef<HTMLVideoElement>(null);
+    /* Un ref por demo de DEMOS: si falta uno, el carrusel no arranca (el efecto de
+       abajo sale en cuanto un <video> no tiene ref). */
+    const videoRefs = [videoRef0, videoRef1, videoRef2, videoRef3];
 
     /* Nivel de volumen (0–1) del control vertical. */
     const [volume, setVolume] = useState(1);
@@ -174,7 +185,7 @@ export default function HeroDemoShowcase() {
                 videos[currentIdx]!.muted = true;
                 activeRef.current = nextIdx;
                 setActive(nextIdx);
-                // Pre-calienta SOLO el que sigue: evita bajar los 3 clips de golpe.
+                // Pre-calienta SOLO el que sigue: evita bajar todos los clips de golpe.
                 videos[(nextIdx + 1) % videos.length]!.preload = "auto";
             };
 
@@ -294,7 +305,7 @@ export default function HeroDemoShowcase() {
 
     const toggleSound = () => setSoundEnabled(mutedRef.current);
 
-    /** Aplica un nivel de volumen (0–1) a los tres clips. */
+    /** Aplica un nivel de volumen (0–1) a todos los clips. */
     const applyVolume = (raw: number) => {
         const v = Math.min(1, Math.max(0, raw));
         volumeRef.current = v;
@@ -339,7 +350,7 @@ export default function HeroDemoShowcase() {
         }
     };
 
-    /* La isla flotante pide un demo concreto ("Smart Log" → índice 0). goTo
+    /* La isla flotante pide un demo concreto ("Smart Log" → índice 1). goTo
        cambia en cada render, así que el listener lee la versión vigente por ref
        y se suscribe una sola vez. */
     const goToRef = useRef(goTo);
@@ -419,7 +430,7 @@ export default function HeroDemoShowcase() {
     };
 
     /* ── Touch: deslizar entre demos ──
-       Mantiene la arquitectura de 3 videos con crossfade; solo traduce el gesto
+       Mantiene los videos apilados con crossfade; solo traduce el gesto
        a goTo(). Solo cuenta si el movimiento es más horizontal que vertical,
        para no robarle el scroll a la página. */
     const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -533,7 +544,7 @@ export default function HeroDemoShowcase() {
                             className="absolute inset-0 h-full w-full object-cover [&:fullscreen]:object-contain"
                             style={{
                                 opacity: active === i ? 1 : 0,
-                                /* JC 2026-09-24: los 3 videos están apilados y el último
+                                /* JC 2026-09-24: los videos están apilados y el último
                                    se pinta encima aunque tenga opacity 0; sin esto, si la
                                    pantalla completa falla, los controles nativos del activo
                                    quedan tapados por un video invisible. */

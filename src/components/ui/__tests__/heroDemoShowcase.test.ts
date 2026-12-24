@@ -1,6 +1,9 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { EventoFalso, montarHeroDemoShowcase, type Montado } from "./heroDemoShowcase.entorno";
+import { ACENTO, COLOR_ISLA } from "../como-funciona/piezas/tokens";
+import { type ElementoFalso, EventoFalso, montarHeroDemoShowcase, type Montado } from "./heroDemoShowcase.entorno";
 
 /**
  * Tarjeta de demos del hero en el móvil (JC 2026-09-24).
@@ -26,6 +29,76 @@ afterEach(async () => {
     hero = null;
 });
 
+/* JC 2026-12-23: Smart BIM Sync se suma a los tres demos, abre el carrusel y su
+   punto es morado. */
+describe("HeroDemoShowcase: qué demos hay y en qué orden", () => {
+    /** A dónde va la animación del punto: su ancho y su color. */
+    const punto = (h: Montado, i: number): { width: number; backgroundColor: string } =>
+        JSON.parse((h.puntos()[i].childNodes[0] as ElementoFalso).getAttribute("data-animate")!);
+
+    it("abre con Smart BIM Sync y siguen Smart Log, Smart Concepts y Smart Calendar", async () => {
+        const h = await montar(false);
+
+        expect(h.puntos().map((p) => p.getAttribute("aria-label"))).toEqual([
+            "Ver demo de Smart BIM Sync",
+            "Ver demo de Smart Log",
+            "Ver demo de Smart Concepts",
+            "Ver demo de Smart Calendar",
+        ]);
+        expect(h.videos()).toHaveLength(4);
+        expect(h.activo()).toBe(0);
+        expect(h.videos().map((v) => v.style.opacity)).toEqual(["1", "0", "0", "0"]);
+        expect(h.videos()[0].play).toHaveBeenCalled();
+    });
+
+    it("el punto de Smart BIM Sync es el morado de la isla y de su página", async () => {
+        const h = await montar(false);
+        const morado = "#A855F7";
+
+        expect([COLOR_ISLA.bim, ACENTO.bim]).toEqual([morado, morado]);
+        expect(punto(h, 0)).toEqual({ width: 30, backgroundColor: morado });
+        for (const i of [1, 2, 3]) expect(punto(h, i).width).toBe(8);
+
+        // Al pasar a otro demo, el morado se apaga y el que entra toma el suyo.
+        await h.tocar(h.puntos()[1]);
+        expect(h.activo()).toBe(1);
+        expect(punto(h, 0).backgroundColor).not.toBe(morado);
+        expect(punto(h, 1)).toEqual({ width: 30, backgroundColor: "#C39767" });
+    });
+
+    it("corren los cuatro en orden y el último vuelve a Smart BIM Sync", async () => {
+        const h = await montar(false);
+        const videos = h.videos();
+
+        for (const siguiente of [1, 2, 3, 0]) {
+            const actual = videos[h.activo()];
+            actual.ended = true;
+            await h.disparar(actual, new EventoFalso("ended", { bubbles: false }));
+            actual.ended = false;
+            expect(h.activo()).toBe(siguiente);
+            expect(videos.map((v) => v.style.opacity)).toEqual(videos.map((_, i) => (i === siguiente ? "1" : "0")));
+        }
+    });
+
+    it("de entrada solo se descarga el primero, y en el celular solo su cabecera", async () => {
+        const escritorio = await montar(false);
+        expect(escritorio.videos().map((v) => v.getAttribute("preload"))).toEqual(["auto", "none", "none", "none"]);
+        await escritorio.desmontar();
+
+        const celular = await montar(true);
+        expect(celular.videos().map((v) => v.getAttribute("preload"))).toEqual(["metadata", "none", "none", "none"]);
+    });
+
+    it("cada video y su portada están en public/", async () => {
+        const h = await montar(false);
+        for (const v of h.videos()) {
+            for (const ruta of [v.getAttribute("src")!, v.getAttribute("poster")!]) {
+                expect(existsSync(join(process.cwd(), "public", ruta)), ruta).toBe(true);
+            }
+        }
+    });
+});
+
 describe("HeroDemoShowcase en touch", () => {
     it("no pone nada encima del video: ni botón de sonido ni pastilla de ampliar", async () => {
         const h = await montar(true);
@@ -46,7 +119,7 @@ describe("HeroDemoShowcase en touch", () => {
         expect(tarjeta.getAttribute("role")).toBe("button");
         expect(tarjeta.getAttribute("tabindex")).toBe("0");
         expect(tarjeta.getAttribute("aria-label")).toBe(
-            "Ver el demo de Smart Log en pantalla completa, con sonido"
+            "Ver el demo de Smart BIM Sync en pantalla completa, con sonido"
         );
     });
 
@@ -194,27 +267,28 @@ describe("HeroDemoShowcase en touch", () => {
         expect(v0.pause).not.toHaveBeenCalled();
     });
 
-    it("webkitendfullscreen en el tercer video (Smart Calendar) también restaura el hero", async () => {
+    it("webkitendfullscreen en el último video (Smart Calendar) también restaura el hero", async () => {
         const h = await montar(true);
-        const v2 = h.videos()[2];
-        await h.tocar(h.puntos()[2]);
-        expect(h.activo()).toBe(2);
-        v2.requestFullscreen = undefined;
+        const v3 = h.videos()[3];
+        await h.tocar(h.puntos()[3]);
+        expect(h.activo()).toBe(3);
+        expect(h.tarjeta().getAttribute("aria-label")).toContain("Smart Calendar");
+        v3.requestFullscreen = undefined;
 
         await h.tocar(h.tarjeta());
-        expect(v2.webkitEnterFullscreen).toHaveBeenCalledTimes(1);
-        expect(v2.muted).toBe(false);
+        expect(v3.webkitEnterFullscreen).toHaveBeenCalledTimes(1);
+        expect(v3.muted).toBe(false);
 
-        await h.disparar(v2, new EventoFalso("webkitendfullscreen", { bubbles: false }));
+        await h.disparar(v3, new EventoFalso("webkitendfullscreen", { bubbles: false }));
 
-        expect(v2.controls).toBe(false);
-        expect(v2.muted).toBe(true);
-        expect(v2.playbackRate).toBe(RATE_MUTED);
+        expect(v3.controls).toBe(false);
+        expect(v3.muted).toBe(true);
+        expect(v3.playbackRate).toBe(RATE_MUTED);
     });
 
     it("tocar mientras el siguiente clip aún carga: el encadenado pendiente no mutea ni oculta el video abierto", async () => {
         const h = await montar(true);
-        const [v0, v1, v2] = h.videos();
+        const [v0, v1, v2, v3] = h.videos();
         let arrancarV1: () => void = () => {};
         v1.play.mockImplementationOnce(() => {
             v1.paused = false;
@@ -223,7 +297,7 @@ describe("HeroDemoShowcase en touch", () => {
             });
         });
 
-        // Smart Log termina y Smart Concepts todavía no arranca (4G lento).
+        // Smart BIM Sync termina y Smart Log todavía no arranca (4G lento).
         v0.ended = true;
         await h.disparar(v0, new EventoFalso("ended", { bubbles: false }));
         expect(v1.play).toHaveBeenCalledTimes(1);
@@ -246,20 +320,23 @@ describe("HeroDemoShowcase en touch", () => {
         expect(v0.paused).toBe(false);
         expect(v1.paused).toBe(true);
         expect(v2.paused).toBe(true);
+        expect(v3.paused).toBe(true);
     });
 
     it("solo el video activo recibe toques: los invisibles no tapan los controles nativos", async () => {
         const h = await montar(true);
-        const [v0, v1, v2] = h.videos();
+        const [v0, v1, v2, v3] = h.videos();
         expect(v0.style.pointerEvents).toBe("auto");
         expect(v1.style.pointerEvents).toBe("none");
         expect(v2.style.pointerEvents).toBe("none");
+        expect(v3.style.pointerEvents).toBe("none");
 
         await h.tocar(h.puntos()[2]);
 
         expect(v2.style.pointerEvents).toBe("auto");
         expect(v0.style.pointerEvents).toBe("none");
         expect(v1.style.pointerEvents).toBe("none");
+        expect(v3.style.pointerEvents).toBe("none");
     });
 
     it("al desmontar quita los oyentes de pantalla completa y desconecta el observer", async () => {
@@ -269,7 +346,7 @@ describe("HeroDemoShowcase en touch", () => {
         const obs = h.observador();
         await h.tocar(h.tarjeta());
         expect(h.documento.oyentesDe("fullscreenchange")).toBeGreaterThan(0);
-        expect(vids[2].oyentesDe("webkitendfullscreen")).toBeGreaterThan(0);
+        for (const v of vids) expect(v.oyentesDe("webkitendfullscreen")).toBeGreaterThan(0);
 
         await h.desmontar();
         hero = null;  // afterEach no debe desmontar dos veces
@@ -290,7 +367,7 @@ describe("HeroDemoShowcase en touch", () => {
         await h.deslizar(h.tarjeta(), -120);
 
         expect(h.activo()).toBe(1);
-        expect(h.tarjeta().getAttribute("aria-label")).toContain("Smart Concepts");
+        expect(h.tarjeta().getAttribute("aria-label")).toContain("Smart Log");
         for (const v of videos) {
             expect(v.requestFullscreen).not.toHaveBeenCalled();
             expect(v.controls).toBe(false);
