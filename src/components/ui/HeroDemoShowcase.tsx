@@ -26,7 +26,7 @@ type Demo = {
    anterior. Cada vez que cambie un video, se le sube la versión. */
 const DEMOS: Demo[] = [
     {
-        src: assetPath("/videos/demo-bim-v1.mp4"),
+        src: assetPath("/videos/demo-bim-v2.mp4"),
         poster: assetPath("/videos/demo-bim-poster.jpg"),
         label: "Smart BIM Sync",
         accent: "#A855F7",

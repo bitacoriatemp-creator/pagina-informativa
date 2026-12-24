@@ -17,11 +17,13 @@ publica sin esperar a Luis, como el 25-09, el 27-10, el 30-11, el 01-12 y los te
   BIM Sync, 1 Smart Log, 2 Smart Concepts y 3 Smart Calendar. Hoy nadie llama a esa función.
 - Las páginas de módulos y sus videos no cambian.
 
-**El video.** `demo-bim-v1.mp4`: 63.5 segundos, 1080p a 60 cuadros, 16.5 MB (SSIM 0.994 contra el
+**El video.** `demo-bim-v2.mp4`: 63.5 segundos, 1080p a 60 cuadros, 16.5 MB (SSIM 0.994 contra el
 original). Dura el doble que el de Smart Log y pesa el doble, pero el navegador lo baja por partes: en
 los primeros 12 segundos de una visita en computadora, 7.3 MB contra los 8.2 MB de antes. La obra, las
 cantidades y los precios son de una obra de ejemplo; las pantallas están redibujadas a partir de
-capturas de la app.
+capturas de la app. La v1 estuvo en vivo unos minutos: la ventana de exportar traía «Señalar lo que
+escribió la IA», un ajuste que la app ya no ofrece desde el 10-12; la v2 trae «Quitar marca de agua»,
+como la app.
 
 **De paso.** Con internet lento, si un demo terminaba y alguien elegía otro antes de que cargara el
 siguiente, el carrusel le quitaba el elegido y quedaban dos corriendo. Venía de antes; ya no pasa.

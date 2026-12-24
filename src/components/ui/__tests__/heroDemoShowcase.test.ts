@@ -47,7 +47,7 @@ describe("HeroDemoShowcase: qué demos hay y en qué orden", () => {
         ]);
         // Cada nombre con su video y su portada, no solo el orden de los nombres.
         expect(h.videos().map((v) => [v.getAttribute("src"), v.getAttribute("poster")])).toEqual([
-            ["/videos/demo-bim-v1.mp4", "/videos/demo-bim-poster.jpg"],
+            ["/videos/demo-bim-v2.mp4", "/videos/demo-bim-poster.jpg"],
             ["/videos/demo-bitacora-v3.mp4", "/videos/demo-bitacora-poster.jpg"],
             ["/videos/demo-concepts-v3.mp4", "/videos/demo-concepts-poster.jpg"],
             ["/videos/demo-calendar-v3.mp4", "/videos/demo-calendar-poster.jpg"],
