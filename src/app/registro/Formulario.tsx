@@ -860,7 +860,7 @@ export default function Formulario() {
                                 >
                                     Aviso de Privacidad
                                 </a>{" "}
-                                y que BitacorIA te escriba por correo y WhatsApp para darte seguimiento, contarte novedades y ofrecerte sus planes. Puedes pedir que dejemos de hacerlo cuando quieras.
+                                y que BitacorIA te contacte por WhatsApp, llamada o correo para darte seguimiento, hacer un diagnóstico de tu obra y mostrarte cómo te puede servir. Puedes pedir que dejemos de hacerlo cuando quieras.
                             </p>
                         </form>
                     )}

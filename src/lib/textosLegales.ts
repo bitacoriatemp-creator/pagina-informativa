@@ -12,12 +12,17 @@ import {
 import { PLAN_PRICING, type PlanDelSitio } from "./planes";
 
 /* ══════════════════════════════════════════════════════════════
-   Términos y Condiciones y Aviso de Privacidad (versión 2026-12-23)
+   Términos y Condiciones y Aviso de Privacidad (versión 2026-12-26)
    ──────────────────────────────────────────────────────────────
    Pedido de JC del 2026-12-23: textos más completos, con el permiso para
    contactar a quien se registra por correo y WhatsApp. Parten del borrador de
    Luis de octubre (wip/legales-2026-10-12), corregido contra lo que hacen hoy
    el servidor (pilot-v103), la app (d730696) y esta página.
+
+   2026-12-26 (JC): el contacto es por correo, WhatsApp o llamada, y dice que
+   es para darte seguimiento y hacer un diagnóstico de tu obra. La casilla
+   “Prefiero no recibir mensajes comerciales” se quitó del registro de la app;
+   a quien la marcó se le respeta (sección 5.4 del Aviso).
 
    Reglas para editarlos:
    - Solo lo que BitacorIA hace hoy. Si cambia el producto, cambia el texto.
@@ -99,7 +104,7 @@ export const TERMINOS: TextoLegal = {
         "Si pagas Plus, Pro o Max mensual en línea, **el cargo se repite cada mes hasta que canceles**. Puedes cancelar cuando quieras y sin penalización (cláusula 7).",
         "Si tu plan vence, tienes 30 días de solo lectura para descargar tus PDF, y nada se borra solo (cláusula 8).",
         "Los reportes y la firma de BitacorIA no sustituyen la bitácora oficial ni a los profesionales responsables de tu obra (cláusula 12).",
-        "Te escribimos por correo y WhatsApp. Puedes pedirnos que dejemos de mandarte mensajes comerciales sin perder tu cuenta (cláusula 15).",
+        "Te contactamos por correo, WhatsApp o llamada para darte seguimiento. Puedes pedirnos que dejemos de hacerlo sin perder tu cuenta (cláusula 15).",
     ],
     secciones: [
         {
@@ -291,7 +296,7 @@ export const TERMINOS: TextoLegal = {
             titulo: "15. Cómo nos comunicamos contigo",
             cuerpo: [
                 "15.1 **Mensajes de tu cuenta.** Te escribimos al correo de tu cuenta y, si nos lo diste, a tu WhatsApp, para lo necesario del servicio: acceso, seguridad, invitaciones, pagos, vencimientos, soporte y cambios a estos Términos. Mantén tus datos al día para que te lleguen.",
-                "15.2 **Mensajes comerciales.** Al registrarte aceptas también que BitacorIA te escriba por correo y WhatsApp para darte seguimiento, contarte novedades y ofrecerte sus planes. No es condición para usar el servicio: puedes decir que no cuando quieras, gratis y sin perder tu cuenta. Contesta BAJA al mensaje o sigue lo que dice la sección 5 del Aviso de Privacidad. BAJA solo detiene los mensajes comerciales: no cancela tu Plan ni tus cargos (cláusula 7.5) ni cierra tu cuenta (cláusula 17.4).",
+                "15.2 **Seguimiento y mensajes comerciales.** Al registrarte aceptas también que BitacorIA te contacte por correo, WhatsApp o llamada para darte seguimiento, hacer un diagnóstico de tu obra, contarte novedades y ofrecerte sus planes. No es condición para usar el servicio: puedes decir que no cuando quieras, gratis y sin perder tu cuenta. Contesta BAJA al mensaje, dilo en la llamada o sigue lo que dice la sección 5 del Aviso de Privacidad. BAJA solo detiene el seguimiento y los mensajes comerciales: no cancela tu Plan ni tus cargos (cláusula 7.5) ni cierra tu cuenta (cláusula 17.4).",
                 `15.3 Tú nos escribes a ${CORREO_LEGAL}, por WhatsApp al ${WHATSAPP_LEGAL} o desde Ayuda en la app.`,
             ],
         },
@@ -484,7 +489,7 @@ export const AVISO: TextoLegal = {
                 ],
                 "**4.2 Usos adicionales (mercadotecnia, publicidad y prospección comercial).** No son necesarios para darte el servicio y puedes rechazarlos:",
                 [
-                    "Escribirte por correo y WhatsApp para darte seguimiento comercial, contarte novedades y promociones y ofrecerte nuestros planes (sección 5).",
+                    "Contactarte por correo, WhatsApp o llamada para darte seguimiento comercial, hacer un diagnóstico de tu obra, contarte novedades y promociones y ofrecerte nuestros planes (sección 5).",
                     "Usar tus respuestas del registro o de la demo para saber qué necesitas y ofrecerte lo que te sirva.",
                     "Invitarte a contestar encuestas o a dejar una reseña.",
                     "Ver cómo usas la plataforma, incluidos tus mensajes al asistente, para mejorarla.",
@@ -495,24 +500,25 @@ export const AVISO: TextoLegal = {
             ],
         },
         {
-            titulo: "5. Cómo te contactamos: correo y WhatsApp",
+            titulo: "5. Cómo te contactamos: correo, WhatsApp y llamadas",
             cuerpo: [
-                "**5.1 Lo que aceptas.** Al registrarte y aceptar este aviso, aceptas que BitacorIA te escriba **por correo y por WhatsApp**, a los datos que nos diste, para:",
+                "**5.1 Lo que aceptas.** Al registrarte y aceptar este aviso, aceptas que BitacorIA te contacte **por correo, por WhatsApp o por llamada**, a los datos que nos diste, para:",
                 [
-                    "darte seguimiento: darte la bienvenida, ayudarte a arrancar tu obra y resolver tus dudas;",
+                    "darte seguimiento: darte la bienvenida, hacer contigo un diagnóstico de tu obra para ver cómo te sirve BitacorIA, ayudarte a arrancar y resolver tus dudas;",
                     "contarte novedades y promociones de BitacorIA;",
                     "y ofrecerte los planes que te puedan servir.",
                 ],
-                "Si pides una demo, al enviar el formulario aceptas lo mismo, y te escribimos por esos medios para prepararla.",
-                "**5.2 Quién te escribe.** El equipo de BitacorIA. No damos, vendemos ni prestamos tu correo ni tu número para que otras empresas te ofrezcan sus productos. Los mensajes viajan por servicios de correo (Resend y Google) y por WhatsApp (Meta), con sus propias condiciones.",
-                "**5.3 Llamadas.** Si hace falta, podemos llamarte a ese número para atender lo que nos pediste o dar seguimiento a tu cuenta. Si prefieres que no te llamemos, dínoslo en la misma llamada o por escrito.",
+                "Si pides una demo, al enviar el formulario aceptas lo mismo, y te contactamos por esos medios para prepararla.",
+                "**5.2 Quién te contacta.** El equipo de BitacorIA. No damos, vendemos ni prestamos tu correo ni tu número para que otras empresas te ofrezcan sus productos. Los mensajes viajan por servicios de correo (Resend y Google) y por WhatsApp (Meta), con sus propias condiciones.",
+                "**5.3 Llamadas.** Podemos llamarte al número que nos diste para el diagnóstico, para dar seguimiento a tu cuenta o para atender lo que nos pediste. Si prefieres que no te llamemos, dínoslo en la misma llamada o por escrito.",
                 "**5.4 Cómo decir que no.** Puedes negarte desde el principio o cambiar de opinión cuando quieras, gratis y sin perder tu cuenta:",
                 [
                     "contesta **BAJA** al correo o al WhatsApp que te mandamos;",
                     `escríbenos a ${CORREO_LEGAL} con el asunto “No acepto finalidades adicionales”;`,
-                    "o marca la opción “Prefiero no recibir mensajes comerciales”, si el registro te la muestra.",
+                    "o dínoslo en la llamada.",
                 ],
-                "Puedes decir que no a todo o solo a un medio. Te anotamos sin costo en nuestra lista de no contacto, te lo confirmamos y dejamos de escribirte con fines comerciales en un máximo de 5 días hábiles. Si también nos pides que no usemos tus mensajes al asistente para mejorar la plataforma, dejamos de hacerlo en el mismo plazo. Contestar BAJA no cancela tu plan ni tus cargos: para eso, sigue la cláusula 7.5 de los Términos.",
+                "Si al registrarte marcaste “Prefiero no recibir mensajes comerciales”, lo respetamos: no tienes que pedirlo otra vez.",
+                "Puedes decir que no a todo o solo a un medio. Te anotamos sin costo en nuestra lista de no contacto, te lo confirmamos y dejamos de contactarte con fines comerciales en un máximo de 5 días hábiles. Si también nos pides que no usemos tus mensajes al asistente para mejorar la plataforma, dejamos de hacerlo en el mismo plazo. Contestar BAJA no cancela tu plan ni tus cargos: para eso, sigue la cláusula 7.5 de los Términos.",
                 "**5.5 Lo que sí seguirás recibiendo.** Los mensajes necesarios de tu cuenta: acceso, contraseña, seguridad, invitaciones, pagos, vencimientos, cambios a estos textos y respuestas a lo que nos pidas.",
                 "**5.6 Cuidado con los mensajes falsos.** Nunca te pedimos por correo, WhatsApp o teléfono tu contraseña, un código de verificación ni los datos de tu tarjeta. Si alguien lo hace en nuestro nombre, no contestes y avísanos.",
                 "**5.7 Registro de la Profeco.** También puedes inscribirte en el Registro Público para Evitar Publicidad (REPEP) de la Procuraduría Federal del Consumidor. El permiso que nos diste directamente a nosotros sigue vigente hasta que lo retires como dice el punto 5.4.",

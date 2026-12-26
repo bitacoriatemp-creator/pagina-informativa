@@ -1,4 +1,4 @@
-/* Datos fijos de los Términos y del Aviso de Privacidad (versión 2026-12-23).
+/* Datos fijos de los Términos y del Aviso de Privacidad (versión 2026-12-26).
    El texto está en src/lib/textosLegales.ts y se pinta con
    src/components/ui/TextosLegales.tsx.
 
@@ -10,8 +10,8 @@
      se inventan. Mientras sea null, los textos dicen cómo pedirlos. Al
      llenarlo, los dos cambian solos. */
 
-export const VERSION_LEGAL = "2026-12-23";
-export const FECHA_LEGAL = "23 de diciembre de 2026";
+export const VERSION_LEGAL = "2026-12-26";
+export const FECHA_LEGAL = "26 de diciembre de 2026";
 
 /** Desde cuándo, al registrarte, aceptas los textos completos y el permiso para escribirte. No cambia
     con los ajustes de después: solo se mueve si otro cambio obliga a avisar a las cuentas de antes. */

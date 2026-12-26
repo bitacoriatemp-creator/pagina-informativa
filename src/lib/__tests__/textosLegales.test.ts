@@ -48,7 +48,7 @@ const enLetra = (d: Date) => `${d.getUTCDate()} de ${MESES[d.getUTCMonth()]} de 
 describe("versión y fechas", () => {
     it("la versión es la que anota el servidor al aceptar", () => {
         // TERMINOS_VERSION y AVISO_VERSION de app/core/config.py: se cambian los dos lados.
-        expect(VERSION_LEGAL).toBe("2026-12-23");
+        expect(VERSION_LEGAL).toBe("2026-12-26");
     });
 
     it("la fecha en letra es la de la versión", () => {
@@ -116,9 +116,10 @@ describe.each(TEXTOS)("%s: forma del texto", (_nombre, texto, plano) => {
         expect(faltan).toEqual([]);
     });
 
-    it("dice que escribimos por correo y WhatsApp y cómo negarse sin perder la cuenta", () => {
-        // Pedido de JC del 2026-12-23.
-        expect(plano).toMatch(/por correo y (por )?WhatsApp/);
+    it("dice que contactamos por correo, WhatsApp o llamada y cómo negarse sin perder la cuenta", () => {
+        // Pedidos de JC del 2026-12-23 y del 2026-12-26 (llamadas y diagnóstico).
+        expect(plano).toMatch(/por correo, (por )?WhatsApp o (por )?llamada/);
+        expect(plano).toContain("diagnóstico de tu obra");
         expect(plano).toContain("BAJA");
         expect(plano).toContain("sin perder tu cuenta");
         expect(plano).toContain(CORREO_LEGAL);
@@ -247,6 +248,12 @@ describe("Aviso: lo que pide la ley y lo que hace el sistema", () => {
         }
     });
 
+    it("a quien marcó que no quería mensajes comerciales se le respeta (2026-12-26)", () => {
+        // La casilla ya no está en el registro: el Aviso no puede ofrecerla como forma de decir que no.
+        expect(aviso).toContain("Si al registrarte marcaste “Prefiero no recibir mensajes comerciales”, lo respetamos");
+        expect(aviso).not.toContain("o marca la opción “Prefiero no recibir");
+    });
+
     it("separa los usos necesarios de los adicionales", () => {
         expect(aviso).toContain("4.1 Para darte el servicio");
         expect(aviso).toContain("4.2 Usos adicionales (mercadotecnia, publicidad y prospección comercial)");
@@ -275,9 +282,9 @@ describe("Aviso: lo que pide la ley y lo que hace el sistema", () => {
 });
 
 describe("la página avisa lo mismo antes de enviar y de pagar", () => {
-    it("el formulario dice que escribimos por correo y WhatsApp y enlaza los textos", () => {
+    it("el formulario dice por dónde contactamos y para qué, y enlaza los textos", () => {
         const formulario = leer("src/app/registro/Formulario.tsx");
-        expect(formulario).toContain("te escriba por correo y WhatsApp para darte seguimiento");
+        expect(formulario).toContain("te contacte por WhatsApp, llamada o correo para darte seguimiento, hacer un diagnóstico de tu obra");
         expect(formulario).toContain('href="/?legal=privacy"');
         expect(formulario).toContain('href="/?legal=terms"');
         expect(formulario).not.toContain("Tus datos se usan solo para contactarte");
