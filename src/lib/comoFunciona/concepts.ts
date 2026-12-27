@@ -393,8 +393,17 @@ export const DIBUJO_TOTAL = {
 
 export const NOTAS_MURO: string[] = [
     `${LEYENDA_EJEMPLO}, sin ajuste por inflación. Así sale cuando el concepto coincide con un solo análisis propio; si se parece a varias referencias, el precio es un promedio.`,
-    "El desglose completo se ve en los conceptos que coinciden con un análisis propio de BitacorIA, hoy los básicos de vivienda. En los demás ves de dónde salió el precio y, donde no hay referencia, la app lo marca para que lo revises. Son estimaciones: tú ajustas cualquier cantidad y el importe se recalcula.",
+    // 2026-12-27: antes decía que el desglose completo solo salía en "los básicos de vivienda". Desde el 23 de
+    // diciembre cada concepto abre su análisis; armarlo con IA es de pago (staging_analisis_pu.py:241 del servidor).
+    "En los planes de pago, cada concepto abre su análisis completo: la IA propone materiales, mano de obra, herramienta y equipo, y tú cambias cualquier cantidad o costo. Donde no hay referencia de precio, la app lo marca para que lo revises. Son estimaciones: al cambiarlas, el precio y el importe se recalculan.",
 ];
+
+/**
+ * Debajo del demo de Smart Concepts y del de Smart BIM Sync (2026-12-27): los dos videos enseñan el análisis de
+ * precio que arma la IA y los PDF, y cierran con "Pruébala gratis". Las dos cosas son de pago (tier_guard.py:209 y
+ * staging_analisis_pu.py:241 del servidor).
+ */
+export const NOTA_DEMO = "El análisis de precio con IA y el PDF vienen en los planes de pago.";
 
 /* ═══ Bloque C: cada precio te dice de dónde viene (réplica y oscuro) ═══ */
 

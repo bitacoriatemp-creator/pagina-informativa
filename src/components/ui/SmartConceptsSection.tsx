@@ -3,8 +3,10 @@
 import { motion, type Variants } from "framer-motion";
 import { Check, MapPin, Pencil } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
+import { NOTA_DEMO } from "@/lib/comoFunciona/concepts";
 import BasePreciosRobustez from "./BasePreciosRobustez";
 import ConceptsComoFunciona from "./como-funciona/ConceptsComoFunciona";
+import Nota from "./como-funciona/piezas/Nota";
 import DemoPlayer from "./DemoPlayer";
 
 const ACCENT = "#00D26A";
@@ -79,10 +81,13 @@ export default function SmartConceptsSection() {
                     className="mt-10 md:mt-12"
                 >
                     <DemoPlayer
-                        src={assetPath("/videos/demo-concepts-v3.mp4")}
-                        poster={assetPath("/videos/demo-concepts-poster.jpg")}
+                        src={assetPath("/videos/demo-concepts-v4.mp4")}
+                        poster={assetPath("/videos/demo-concepts-poster-v4.jpg")}
                         label="Smart Concepts"
                     />
+                    <Nota acento={ACCENT} centrada className="mt-4">
+                        {NOTA_DEMO}
+                    </Nota>
                 </motion.div>
 
                 {/* Features */}

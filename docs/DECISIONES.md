@@ -11,8 +11,6 @@ esperar a Luis, como el 23-12.
 **Qué cambia.**
 - El tercer demo del carrusel, Smart Concepts, estrena video y portada. El orden, los nombres, los
   colores y los controles siguen igual.
-- La página `/smart-concepts` no cambia: sigue con `demo-concepts-v3.mp4` y `demo-concepts-poster.jpg`.
-  Esos dos archivos no se borran.
 
 **El video.** `demo-concepts-v4.mp4`: 66.1 segundos, 1080p a 60 cuadros, 17.4 MB (SSIM 0.995 contra el
 original). El anterior duraba 41.6 segundos y pesaba 16 MB. No se descarga al entrar a la página, sino
@@ -21,13 +19,31 @@ catálogo con precios, cómo se edita un concepto, su análisis de precio unitar
 cantidades y los precios son de un ejemplo; las pantallas están redibujadas a partir de capturas de la
 app.
 
-**Dos cosas del video que la app todavía no tiene así (JC lo sabe):**
-- Subir planos sigue apagado en la app. El video dice «Lectura de planos disponible en planes de pago»:
-  hay que encenderlo o cambiar esa frase.
-- El botón «APU» de cada concepto en la app todavía es una «i».
+**Ese mismo día, en las páginas de los módulos (JC).** "Ahora añade el video de smart bim en su
+apartado de la landing y el de smart concepts también".
+- `/smart-bim` estrena demo: el de la portada, debajo del encabezado y antes del mapa. Era la única de
+  las cuatro páginas de módulo con demo en la portada que no lo tenía.
+- `/smart-concepts` cambia al video nuevo. Se quitan `demo-concepts-v3.mp4` y
+  `demo-concepts-poster.jpg`, que ya nadie usa.
+- Corren solos, en mudo y sin controles, como los otros dos. El video se descarga cuando la persona
+  llega a él.
+- Debajo de esos dos va una línea chica: "El análisis de precio con IA y el PDF vienen en los planes de
+  pago." Los videos enseñan las dos cosas y cierran con "Pruébala gratis".
+- En `/smart-concepts`, la nota del ejemplo del muro ya no dice que el desglose completo solo sale en
+  "los básicos de vivienda": desde el 23 de diciembre cada concepto abre su análisis, en los planes de
+  pago.
 
-Vuelta atrás: "Promote to Production" del deploy de 1d307d2 en Vercel, o `git revert` del commit, sin
-forzar.
+Con esto, los cuatro módulos enseñan el mismo video en la portada y en su página. Lo vigila
+`src/components/ui/__tests__/demosDeModulo.test.ts`, para que al cambiar uno no se quede el otro atrás.
+Si algún día se quieren videos distintos, se cambia esa prueba.
+
+**Dos cosas del video de Smart Concepts que la app no tenía así. JC las pidió ese mismo día:**
+- Subir planos seguía apagado al publicar esto. Se enciende del plan Pro en adelante; el video dice
+  «planes de pago» y esa frase se cambia en su siguiente versión.
+- El botón «APU» de cada concepto: en la app era una «i» y se cambia por «APU».
+
+Vuelta atrás: "Promote to Production" en Vercel del deploy de 3c362e4 (solo las páginas de los módulos) o
+del de 1d307d2 (también la portada), o `git revert` del commit, sin forzar.
 
 ## 2026-12-23 — El carrusel de la portada abre con Smart BIM Sync (JC, sin revisión de Luis)
 

@@ -2,10 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Box, Network, Users, type LucideIcon } from "lucide-react";
+import { assetPath } from "@/lib/assetPath";
+import { NOTA_DEMO } from "@/lib/comoFunciona/concepts";
 import { BloqueAvance, BloqueLimites, BloqueMapa } from "./como-funciona/BimComoFunciona";
 import Nota from "./como-funciona/piezas/Nota";
 import { cascada, fade, VISTA } from "./como-funciona/piezas/movimiento";
 import { ACENTO, TARJETA_SITIO, conAlfa } from "./como-funciona/piezas/tokens";
+import DemoPlayer from "./DemoPlayer";
 
 /* ══════════════════════════════════════════════════════════════
    SmartBimSyncSection: /smart-bim (plan de las páginas de módulos, 8.4,
@@ -14,7 +17,8 @@ import { ACENTO, TARJETA_SITIO, conAlfa } from "./como-funciona/piezas/tokens";
    cabecera centrada y bloques separados con mt-20 md:mt-28.
 
    Orden del plan:
-     1. Cabecera (aquí, con sus textos).
+     1. Cabecera (aquí, con sus textos). Debajo, desde el 2026-12-27 (JC), el
+        demo del módulo: el mismo video de la portada, como en las otras páginas.
      2. Mapa de conexiones: tres módulos, cinco flechas y la isla en morado
         (como-funciona/BimComoFunciona.tsx, BloqueMapa).
      3. "Un avance. Tres lugares.": el muro 3.02 de punta a punta (BloqueAvance).
@@ -125,6 +129,24 @@ export default function SmartBimSyncSection() {
                         No es un modelo 3D: es la conexión entre tu catálogo, tu cronograma y tu bitácora. La &apos;I&apos; de BIM
                         es la información, y esa es la que conectamos.
                     </p>
+                </motion.div>
+
+                {/* Demo del módulo (JC 2026-12-27) */}
+                <motion.div
+                    variants={fade}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="mt-10 md:mt-12"
+                >
+                    <DemoPlayer
+                        src={assetPath("/videos/demo-bim-v2.mp4")}
+                        poster={assetPath("/videos/demo-bim-poster.jpg")}
+                        label="Smart BIM Sync"
+                    />
+                    <Nota acento={ACCENT} centrada className="mt-4">
+                        {NOTA_DEMO}
+                    </Nota>
                 </motion.div>
 
                 {/* 2. Mapa de conexiones */}

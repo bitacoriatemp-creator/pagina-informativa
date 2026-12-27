@@ -381,6 +381,12 @@ describe("la sección de Smart BIM", () => {
         expect(seccion).toContain("es la información, y esa es la que conectamos.");
     });
 
+    it("el demo del módulo va debajo de la cabecera y antes del mapa (JC 2026-12-27)", () => {
+        const demo = seccion.indexOf("<DemoPlayer");
+        expect(demo).toBeGreaterThan(seccion.indexOf("es la información, y esa es la que conectamos."));
+        expect(seccion.indexOf("<BloqueMapa />")).toBeGreaterThan(demo);
+    });
+
     it("las tres tarjetas: las dos de Luis tal cual y la del equipo con los usuarios por plan", () => {
         expect(seccion).toContain('title: "Avance y presupuesto conectados"');
         expect(seccion).toContain(

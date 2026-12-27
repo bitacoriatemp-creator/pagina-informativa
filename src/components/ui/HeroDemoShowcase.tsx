@@ -25,7 +25,8 @@ type Demo = {
    max-age de 4 h: con el mismo nombre, quien ya había entrado seguía viendo el video
    anterior. Cada vez que cambie un video, se le sube la versión.
    JC 2026-12-27: Smart Concepts estrena video, el del análisis de precio unitario (-v4), y
-   su portada. La página de Smart Concepts sigue con el -v3: ese archivo no se borra. */
+   su portada. Cada demo es el mismo que va en la página de su módulo (DemoPlayer): al
+   cambiar uno, se cambian los dos. Lo vigila demosDeModulo.test.ts. */
 const DEMOS: Demo[] = [
     {
         src: assetPath("/videos/demo-bim-v2.mp4"),
