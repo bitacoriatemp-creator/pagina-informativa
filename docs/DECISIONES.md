@@ -3,6 +3,32 @@
 Registro corto de decisiones de producto sobre la landing. Cada entrada dice qué se decidió,
 qué pasó antes y qué regla queda. Se lee antes de tocar cualquier elemento visible del sitio.
 
+## 2026-12-27 — El demo de Smart Concepts de la portada es el del análisis de precio unitario (JC, sin revisión de Luis)
+
+**Decisión (JC).** "Sustitúyelo ya por el que está en la landing page en el hero". Se publica sin
+esperar a Luis, como el 23-12.
+
+**Qué cambia.**
+- El tercer demo del carrusel, Smart Concepts, estrena video y portada. El orden, los nombres, los
+  colores y los controles siguen igual.
+- La página `/smart-concepts` no cambia: sigue con `demo-concepts-v3.mp4` y `demo-concepts-poster.jpg`.
+  Esos dos archivos no se borran.
+
+**El video.** `demo-concepts-v4.mp4`: 66.1 segundos, 1080p a 60 cuadros, 17.4 MB (SSIM 0.995 contra el
+original). El anterior duraba 41.6 segundos y pesaba 16 MB. No se descarga al entrar a la página, sino
+cuando Smart Log entra solo o cuando alguien toca su punto. Enseña los planos que se arrastran, el
+catálogo con precios, cómo se edita un concepto, su análisis de precio unitario y los PDF. La obra, las
+cantidades y los precios son de un ejemplo; las pantallas están redibujadas a partir de capturas de la
+app.
+
+**Dos cosas del video que la app todavía no tiene así (JC lo sabe):**
+- Subir planos sigue apagado en la app. El video dice «Lectura de planos disponible en planes de pago»:
+  hay que encenderlo o cambiar esa frase.
+- El botón «APU» de cada concepto en la app todavía es una «i».
+
+Vuelta atrás: "Promote to Production" del deploy de 1d307d2 en Vercel, o `git revert` del commit, sin
+forzar.
+
 ## 2026-12-23 — El carrusel de la portada abre con Smart BIM Sync (JC, sin revisión de Luis)
 
 **Decisión (JC).** "Súbelo a la landing page con los otros 3 que están, déjalo de inicio con el

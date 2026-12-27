@@ -23,7 +23,9 @@ type Demo = {
    en la isla y en su página. Después van Smart Log, Smart Concepts y Smart Calendar.
    JC 2026-10-29: los videos llevan versión en el nombre (-v3). Vercel los sirve con
    max-age de 4 h: con el mismo nombre, quien ya había entrado seguía viendo el video
-   anterior. Cada vez que cambie un video, se le sube la versión. */
+   anterior. Cada vez que cambie un video, se le sube la versión.
+   JC 2026-12-27: Smart Concepts estrena video, el del análisis de precio unitario (-v4), y
+   su portada. La página de Smart Concepts sigue con el -v3: ese archivo no se borra. */
 const DEMOS: Demo[] = [
     {
         src: assetPath("/videos/demo-bim-v2.mp4"),
@@ -38,8 +40,8 @@ const DEMOS: Demo[] = [
         accent: "#C39767",
     },
     {
-        src: assetPath("/videos/demo-concepts-v3.mp4"),
-        poster: assetPath("/videos/demo-concepts-poster.jpg"),
+        src: assetPath("/videos/demo-concepts-v4.mp4"),
+        poster: assetPath("/videos/demo-concepts-poster-v4.jpg"),
         label: "Smart Concepts",
         accent: "#00D26A",
     },
