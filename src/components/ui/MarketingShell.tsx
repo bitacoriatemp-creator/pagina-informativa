@@ -11,7 +11,7 @@ import FooterSection from "@/components/ui/FooterSection";
    La home monta estas piezas ella misma (junto con la isla y su
    máquina de estados de scroll, que solo tienen sentido allí).
    Sin este envoltorio, una página nueva nacería sin navegación y
-   sin pie. El alta no vive aquí: es su propia página, /registro.
+   sin pie. El alta no vive aquí: empieza en su propia página, /empezar.
    No se sube a layout.tsx porque ese layout también cubre
    /dashboard y /admin, que no llevan navegación de marketing.
    ══════════════════════════════════════════════════════════════ */

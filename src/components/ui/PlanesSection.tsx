@@ -12,6 +12,7 @@ import {
 import { assetPath } from "@/lib/assetPath";
 import { registerUrl, type BillingCycle } from "@/lib/appUrl";
 import { solicitudPlanUrl } from "@/lib/registro";
+import EnlaceEmpezar from "./EnlaceEmpezar";
 
 /* ══════════════════════════════════════════════════════════════
    PlanesSection — Compact Premium Dark Pricing Grid
@@ -395,11 +396,14 @@ const PlanCard = React.memo(function PlanCard({ plan, index, isAnnual }: { plan:
                             </p>
                         </div>
 
-                        {/* CTA — "Empezar Gratis" y los "Comenzar" abren el alta en la
-                            app con el plan y el ciclo ya elegidos; "Contactar" y el
-                            "Comenzar" de Plus van a la encuesta de /registro, que es
-                            ventas. Los de la app son <a> y no <Link> porque cruzan de
-                            origen: misma pestaña, sin prefetch.
+                        {/* CTA — los "Comenzar" abren el alta en la app con el plan y el
+                            ciclo ya elegidos; "Contactar" y el "Comenzar" de Plus van a la
+                            hoja de /registro, que es ventas. "Empezar Gratis" y "o empieza
+                            gratis" van a /empezar, como el hero (JC, 2026-12-30): primero
+                            el video y de ahí el registro; quien ya tiene su cuenta abierta entra
+                            directo a la app (EnlaceEmpezar).
+                            Los de la app son <a> y no <Link> porque cruzan de origen: misma
+                            pestaña, sin prefetch.
                             Un solo botón relleno en toda la fila: el del recomendado. */}
                         <div className="mt-5">
                             {plan.planKey === "plus" ? (
@@ -419,15 +423,18 @@ const PlanCard = React.memo(function PlanCard({ plan, index, isAnnual }: { plan:
                                         {plan.cta}
                                     </Link>
                                     <div className="mt-1 flex h-5 items-center justify-center">
-                                        <a
-                                            href={registerUrl("draft")}
-                                            rel="noopener"
-                                            className="px-2 py-1 text-[12px] leading-none text-white/55 underline-offset-4 transition-colors duration-200 hover:text-white/90 hover:underline"
-                                        >
+                                        <EnlaceEmpezar className="px-2 py-1 text-[12px] leading-none text-white/55 underline-offset-4 transition-colors duration-200 hover:text-white/90 hover:underline">
                                             o empieza gratis
-                                        </a>
+                                        </EnlaceEmpezar>
                                     </div>
                                 </>
+                            ) : plan.planKey === "draft" ? (
+                                <EnlaceEmpezar
+                                    className="auth-field flex w-full items-center justify-center text-center text-[14px] font-medium"
+                                    style={{ height: 44 }}
+                                >
+                                    {plan.cta}
+                                </EnlaceEmpezar>
                             ) : plan.dualCta ? (
                                 <div className="flex gap-2">
                                     <a

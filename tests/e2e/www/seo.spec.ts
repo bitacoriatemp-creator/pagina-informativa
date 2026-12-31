@@ -19,6 +19,8 @@ import { abrirPaginaDelProyecto, registrarEvidencia } from "./_lib/evidencia";
 
 const RUTAS_SITEMAP = [
     "/",
+    // JC 2026-12-30: a donde lleva "Empezar ahora".
+    "/empezar",
     "/registro",
     "/planes",
     "/nosotros",
@@ -41,7 +43,7 @@ const SIN_H1: Partial<Record<Ruta, string>> = {};
 
 /** Paginas sin og:image hoy: `openGraph` declarado sin `images` pisa el default del layout. */
 const SIN_OG_IMAGE: Partial<Record<Ruta, string>> = {
-    "/registro": "src/app/registro/page.tsx:14 (openGraph sin images; mismo hallazgo que src/app/planes/page.tsx:21, ya arreglado ahi)",
+    "/registro": "src/app/registro/page.tsx:18 (openGraph sin images; mismo hallazgo que src/app/planes/page.tsx:21, ya arreglado ahi)",
 };
 
 /** Lee un atributo sin auto-espera: si el nodo no existe devuelve null al instante. */

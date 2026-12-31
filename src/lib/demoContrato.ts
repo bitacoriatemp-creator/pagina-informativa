@@ -27,11 +27,12 @@ export const PERFILES: readonly (readonly [string, string])[] = [
 ];
 
 /** ¿Qué tan listo estás? La clave es la del contrato; el texto largo es el de
-    siempre en la página (el corto del contrato es el que lee el panel). */
+    siempre en la página (el corto del contrato es el que lee el panel). Desde el
+    2026-12-30 (JC) "Probable" ya no nombra la demo. */
 export const INTERESES: readonly (readonly [string, string])[] = [
     ["listo", "Listo para comprar — solo espero el lanzamiento"],
     ["muy_probable", "Muy probable — estoy evaluando seriamente"],
-    ["probable", "Probable — depende de lo que vea en la demo"],
+    ["probable", "Probable — depende de lo que vea"],
     ["curioso", "Curioso — vine a explorar"],
     ["investigando", "Solo investigando — no estoy en el mercado ahora"],
 ];

@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   solicitudDemo — lo que pasa al pulsar "Solicitar demo" en /registro
+   solicitudDemo — lo que pasa al pulsar "Enviar mis datos" en /registro
    ──────────────────────────────────────────────────────────────
    2026-11-13 (Luis, tanda 0 del plan registro_filtro): el formulario ya
    no manda nada a una base. Arma el mensaje con los datos de la persona
@@ -11,6 +11,10 @@
    allá (src/lib/demoServidor.ts) y, si llegó, la pantalla dice "Solicitud
    recibida". Sin servidor sigue lo de arriba; si el servidor falla, "No
    pudimos guardar tu solicitud" con el mismo mensaje listo para mandar.
+
+   2026-12-30 (JC): la página ya no ofrece una demo. Sin plan, la hoja es
+   "Cuéntanos de tu empresa" y ningún texto la nombra. El nombre de este
+   archivo y lo que se manda al servidor se quedan como estaban.
 
    Aquí viven las piezas sin pantalla, para poder probarlas sin montar
    el formulario: los textos de cada caso, el enlace de correo y la
@@ -39,7 +43,7 @@ type PlanVisible = { nombre: string } | null | undefined;
 export function buildCorreoUrl(datos: LeadDatos): string {
     const asunto = datos.plan
         ? `Me interesa el plan ${datos.plan.nombre} de BitacorIA`
-        : "Quiero una demo de BitacorIA";
+        : "Quiero información de BitacorIA";
     // Los clientes de correo esperan el salto de renglón como CRLF (RFC 6068).
     const cuerpo = armarMensaje(datos).replace(/\n/g, "\r\n");
     return `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
@@ -93,9 +97,9 @@ export function cabeceraFormulario(plan: PlanVisible, canal: Canal, modo: Modo =
         };
     }
     return {
-        antetitulo: "Acceso anticipado",
-        titulo: "Solicita tu demo",
-        entrada: "Siete datos. Con ellos preparamos una demo sobre tu obra, no una presentación genérica.",
+        antetitulo: "Contacto",
+        titulo: "Cuéntanos de tu empresa",
+        entrada: "Siete datos. Con ellos te contactamos para ver qué plan le queda a tu empresa.",
     };
 }
 
@@ -105,10 +109,10 @@ export function cabeceraFormulario(plan: PlanVisible, canal: Canal, modo: Modo =
  */
 export function textosRecibida({ nombre, plan, whatsapp }: { nombre: string; plan: PlanVisible; whatsapp: string }) {
     const quien = primerNombre(nombre);
-    const para = plan ? `para darte de alta en ${plan.nombre}.` : "para agendar tu demo.";
+    const para = plan ? `para darte de alta en ${plan.nombre}.` : "para ver qué plan le queda a tu empresa.";
     const numero = whatsapp.trim() ? ` al ${whatsapp.trim()}` : "";
     return {
-        antetitulo: plan ? `Plan ${plan.nombre}` : "Solicitud de demo",
+        antetitulo: plan ? `Plan ${plan.nombre}` : "Contacto",
         titulo: "Solicitud recibida",
         entrada: `${quien ? `Gracias, ${quien}. ` : ""}Te escribimos por WhatsApp${numero} ${para}`,
         extra: "No hace falta, pero si prefieres escribirnos tú:",
@@ -123,7 +127,7 @@ export function textosRecibida({ nombre, plan, whatsapp }: { nombre: string; pla
  */
 export function textosNoGuardada({ plan, canal }: { plan: PlanVisible; canal: Canal }) {
     return {
-        antetitulo: plan ? `Plan ${plan.nombre}` : "Solicitud de demo",
+        antetitulo: plan ? `Plan ${plan.nombre}` : "Contacto",
         titulo: "No pudimos guardar tu solicitud",
         entrada:
             canal === "whatsapp"
@@ -157,9 +161,9 @@ export function datosDelMensaje(cuerpo: CuerpoDemo, plan: LeadDatos["plan"]): Le
  */
 export function textosFaltaUnPaso({ nombre, plan, canal }: { nombre: string; plan: PlanVisible; canal: Canal }) {
     const quien = primerNombre(nombre);
-    const remate = plan ? `y te damos de alta en ${plan.nombre}.` : "y agendamos tu demo.";
+    const remate = plan ? `y te damos de alta en ${plan.nombre}.` : "y vemos qué plan le queda a tu empresa.";
     return {
-        antetitulo: plan ? `Plan ${plan.nombre}` : "Solicitud de demo",
+        antetitulo: plan ? `Plan ${plan.nombre}` : "Contacto",
         titulo: quien ? `Falta un paso, ${quien}` : "Falta un paso",
         entrada: canal === "whatsapp"
             ? `Tu solicitud todavía no nos llega: envía el mensaje que ya está escrito ${remate}`
@@ -183,7 +187,7 @@ export function pasosDespues(canal: Canal, modo: Modo = "directo"): [string, str
     return [
         ["Revisamos tu caso", "Cuántas obras llevas y qué módulo te sirve primero."],
         segundo,
-        ["Demo en vivo sobre tu obra", "Veinte minutos, con tus propios datos si quieres."],
+        ["Resolvemos tus dudas", "Del plan, del pago y de cómo empezar con tu obra."],
     ];
 }
 

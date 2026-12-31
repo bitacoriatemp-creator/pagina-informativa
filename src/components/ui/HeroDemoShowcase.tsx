@@ -646,7 +646,7 @@ export default function HeroDemoShowcase() {
                 video y no respecto al bloque completo. JC 2026-09-24: la columna
                 solo existe desde lg (hidden lg:flex), y la compensación también;
                 en el móvil los puntos quedaban 16px corridos a la izquierda. */}
-            <div className="mt-5 flex items-center justify-center lg:pr-8">
+            <div className="mt-2 flex items-center justify-center lg:mt-5 lg:pr-10">
                 <div className="flex items-center gap-1">
                     {DEMOS.map((demo, i) => {
                         const isActive = active === i;

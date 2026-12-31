@@ -1,10 +1,14 @@
 "use client";
 
 /* ══════════════════════════════════════════════════════════════════════
-   Formulario — la solicitud de demo, a página entera
+   Formulario — la hoja de contacto, a página entera
    ──────────────────────────────────────────────────────────────────────
    Sustituye al antiguo RegistroModal. Pide siete datos: nombre, correo,
    WhatsApp, a qué se dedica, obras activas, qué tan listo está y país.
+
+   2026-12-30 (JC): la página ya no ofrece una demo. Aquí llegan Plus, el
+   "Contactar" de Ultra y quien construye en otro país; probar gratis va
+   por /empezar. Cambian los textos, no lo que se manda al servidor.
 
    2026-11-13 (Luis, tanda 0 del plan registro_filtro): antes los mandaba
    a la base vieja del sitio, que ya no existe, y a todos les salía "Sin
@@ -67,7 +71,6 @@ import {
     urlSolicitudDemo,
     type EstadoVerificacion,
 } from "@/lib/demoServidor";
-import { registerUrl } from "@/lib/appUrl";
 import { pagoPlus } from "@/lib/pagoMercadoPago";
 import { botonCrema, botonVerde } from "./botones";
 import PagoPlus from "./PagoPlus";
@@ -92,7 +95,7 @@ const SOCIALES: { label: string; href: string; Icon: React.ComponentType<{ size?
     { label: "Discord", href: "https://discord.gg/2VNC8vhsSP", Icon: DiscordIcon },
 ];
 
-/** Botón de WhatsApp: hermano de "Solicitar demo" (misma forma, en verde).
+/** Botón de WhatsApp: hermano de "Enviar mis datos" (misma forma, en verde).
     Icono de 16 px y el texto; nada más. */
 function WhatsAppCTA({ href, children }: { href: string; children: React.ReactNode }) {
     return (
@@ -219,7 +222,7 @@ export default function Formulario() {
     const [showOtras, setShowOtras] = useState(false);
     const [prefill, setPrefill] = useState<{ nombre?: string; email?: string }>({});
     /* Plan que trae la URL desde la tarjeta de la página (?plan=plus). null =
-       el formulario de siempre (demo). */
+       la hoja de contacto, sin plan. */
     const [planInteres, setPlanInteres] = useState<PlanDeInteres | null>(null);
 
     const paisRef = useRef<HTMLSelectElement>(null);
@@ -531,14 +534,13 @@ export default function Formulario() {
                         {cabecera.entrada}
                     </p>
 
-                    {/* La demo es opcional: quien no quiera esperar puede crear su
-                        cuenta gratis en la app ahora mismo. Se ofrece en todos
-                        los estados. */}
+                    {/* Quien no quiera esperar puede probarla gratis por su cuenta. Se
+                        ofrece en todos los estados. */}
                     <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/45">
                         ¿Prefieres empezar ahora?{" "}
-                        <a href={registerUrl("draft")} rel="noopener" className={enlaceBronce}>
+                        <Link href="/empezar" className={enlaceBronce}>
                             Crea tu cuenta gratis
-                        </a>
+                        </Link>
                     </p>
 
                     <QuePasaDespues canal={canal} modo={modo} className="mt-9 hidden lg:block" />
@@ -822,14 +824,14 @@ export default function Formulario() {
                                 </div>
                             )}
 
-                            {/* Único elemento relleno de la pantalla: el mismo botón que
-                                el "Continuar" del hero. */}
+                            {/* Único elemento relleno de la pantalla: el mismo crema que
+                                el "Empezar ahora" del hero. */}
                             <button type="submit" disabled={enviando} className={`mt-1 ${botonCrema}`}>
                                 {enviando
                                     ? "Enviando…"
                                     : planInteres
                                         ? `Comenzar con ${planInteres.nombre}`
-                                        : "Solicitar demo"}
+                                        : "Enviar mis datos"}
                             </button>
 
                             {/* target="_blank": los campos no son controlados, así que

@@ -21,11 +21,12 @@ import {
 import { armarMensaje, formatearNumeroVisible, numeroWhatsAppVisible, type LeadDatos } from "../whatsapp";
 
 /**
- * Las piezas sin pantalla de "Solicitar demo" (2026-11-13, Luis). Tanda 0 del
+ * Las piezas sin pantalla de la hoja de /registro (2026-11-13, Luis). Tanda 0 del
  * plan registro_filtro: sin servidor nada se guarda, se abre WhatsApp en el
  * mismo clic y la pantalla dice "Falta un paso". Tanda 4: con servidor, "Solicitud
  * recibida" solo si llegó; si no, "No pudimos guardar tu solicitud". Se prueban
- * sin montar el formulario.
+ * sin montar el formulario. 2026-12-30 (JC): sin plan ya no se pide una demo; la
+ * hoja es de contacto.
  */
 
 const PLUS = leerPlanDeInteres("?plan=plus&billing=annual");
@@ -93,16 +94,17 @@ describe("abrir WhatsApp dentro del clic", () => {
 });
 
 describe("Falta un paso: textos por caso", () => {
-    it("demo por WhatsApp", () => {
+    it("sin plan, por WhatsApp", () => {
         expect(textosFaltaUnPaso({ nombre: "Ana López", plan: null, canal: "whatsapp" })).toEqual({
-            antetitulo: "Solicitud de demo",
+            antetitulo: "Contacto",
             titulo: "Falta un paso, Ana",
-            entrada: "Tu solicitud todavía no nos llega: envía el mensaje que ya está escrito y agendamos tu demo.",
+            entrada:
+                "Tu solicitud todavía no nos llega: envía el mensaje que ya está escrito y vemos qué plan le queda a tu empresa.",
             boton: "Continuar en WhatsApp",
         });
     });
 
-    it("Plus por WhatsApp: el remate es el alta, no la demo", () => {
+    it("Plus por WhatsApp: el remate es el alta", () => {
         expect(textosFaltaUnPaso({ nombre: "Ana López", plan: PLUS, canal: "whatsapp" })).toEqual({
             antetitulo: "Plan Plus",
             titulo: "Falta un paso, Ana",
@@ -115,7 +117,7 @@ describe("Falta un paso: textos por caso", () => {
         const t = textosFaltaUnPaso({ nombre: "Ana", plan: null, canal: "correo" });
         expect(t.boton).toBe("Enviar por correo");
         expect(t.entrada).toBe(
-            "Tu solicitud todavía no nos llega: envíanos por correo el mensaje que ya está escrito y agendamos tu demo.",
+            "Tu solicitud todavía no nos llega: envíanos por correo el mensaje que ya está escrito y vemos qué plan le queda a tu empresa.",
         );
     });
 
@@ -140,11 +142,11 @@ describe("Falta un paso: textos por caso", () => {
 });
 
 describe("titular mientras llena la hoja", () => {
-    it("demo: siete datos (el WhatsApp es el séptimo), con servidor o sin él", () => {
+    it("sin plan: siete datos (el WhatsApp es el séptimo), con servidor o sin él", () => {
         const esperado = {
-            antetitulo: "Acceso anticipado",
-            titulo: "Solicita tu demo",
-            entrada: "Siete datos. Con ellos preparamos una demo sobre tu obra, no una presentación genérica.",
+            antetitulo: "Contacto",
+            titulo: "Cuéntanos de tu empresa",
+            entrada: "Siete datos. Con ellos te contactamos para ver qué plan le queda a tu empresa.",
         };
         expect(cabeceraFormulario(null, "whatsapp")).toEqual(esperado);
         expect(cabeceraFormulario(null, "whatsapp", "servidor")).toEqual(esperado);
@@ -203,14 +205,24 @@ describe("qué pasa después", () => {
         ]);
         expect(pasosDespues("whatsapp", "servidor")).toHaveLength(3);
     });
+
+    it("el último paso son sus dudas, no una demo con duración prometida", () => {
+        for (const [canal, modo] of [["whatsapp", "directo"], ["correo", "directo"], ["whatsapp", "servidor"]] as const) {
+            expect(pasosDespues(canal, modo)[2]).toEqual([
+                "Resolvemos tus dudas",
+                "Del plan, del pago y de cómo empezar con tu obra.",
+            ]);
+        }
+    });
 });
 
 describe("Solicitud recibida (solo cuando el servidor la guardó)", () => {
-    it("demo: recibida, gracias y el número al que escribimos", () => {
+    it("sin plan: recibida, gracias y el número al que escribimos", () => {
         expect(textosRecibida({ nombre: "Ana López", plan: null, whatsapp: "+52 55 2468 1357" })).toEqual({
-            antetitulo: "Solicitud de demo",
+            antetitulo: "Contacto",
             titulo: "Solicitud recibida",
-            entrada: "Gracias, Ana. Te escribimos por WhatsApp al +52 55 2468 1357 para agendar tu demo.",
+            entrada:
+                "Gracias, Ana. Te escribimos por WhatsApp al +52 55 2468 1357 para ver qué plan le queda a tu empresa.",
             extra: "No hace falta, pero si prefieres escribirnos tú:",
             boton: "Escríbenos por WhatsApp",
         });
@@ -224,7 +236,7 @@ describe("Solicitud recibida (solo cuando el servidor la guardó)", () => {
 
     it("sin nombre ni número no deja huecos", () => {
         expect(textosRecibida({ nombre: " ", plan: null, whatsapp: "" }).entrada).toBe(
-            "Te escribimos por WhatsApp para agendar tu demo.",
+            "Te escribimos por WhatsApp para ver qué plan le queda a tu empresa.",
         );
     });
 });
@@ -232,7 +244,7 @@ describe("Solicitud recibida (solo cuando el servidor la guardó)", () => {
 describe("No pudimos guardar tu solicitud (el servidor falló)", () => {
     it("con WhatsApp: envíanosla por WhatsApp, sin decir que llegó", () => {
         expect(textosNoGuardada({ plan: null, canal: "whatsapp" })).toEqual({
-            antetitulo: "Solicitud de demo",
+            antetitulo: "Contacto",
             titulo: "No pudimos guardar tu solicitud",
             entrada: "Envíanosla por WhatsApp: el mensaje ya va escrito con tus datos.",
             boton: "Enviar por WhatsApp",
@@ -328,7 +340,7 @@ describe("correo con el mismo mensaje", () => {
     it("va al correo de contacto del pie, con el mismo texto que WhatsApp", () => {
         const { destino, asunto, cuerpo } = partes(buildCorreoUrl(DATOS));
         expect(destino).toBe(`mailto:${CORREO_CONTACTO}`);
-        expect(asunto).toBe("Quiero una demo de BitacorIA");
+        expect(asunto).toBe("Quiero información de BitacorIA");
         // Mismo mensaje; solo cambia el salto de renglón al que esperan los correos.
         expect(cuerpo?.split("\r\n").join("\n")).toBe(armarMensaje(DATOS));
         expect(cuerpo).toContain("Obras activas: 4");

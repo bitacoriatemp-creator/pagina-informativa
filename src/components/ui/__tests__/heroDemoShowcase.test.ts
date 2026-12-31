@@ -168,7 +168,7 @@ describe("HeroDemoShowcase en touch", () => {
         const fila = h.puntos()[0].parentElement!.parentElement!;
         const clases = fila.className.split(/\s+/);
 
-        expect(clases).toContain("lg:pr-8");
+        expect(clases).toContain("lg:pr-10");
         expect(clases).not.toContain("pr-8");
     });
 

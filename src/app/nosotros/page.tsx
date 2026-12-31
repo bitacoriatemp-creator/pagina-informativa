@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import EnlaceEmpezar from "@/components/ui/EnlaceEmpezar";
 import MarketingShell from "@/components/ui/MarketingShell";
 import Revelar from "@/components/ui/Revelar";
 import { assetPath } from "@/lib/assetPath";
@@ -152,8 +152,8 @@ export default function NosotrosPage() {
             ))}
 
             {/* ── Cierre ── */}
-            <section className="px-6 py-24 md:px-10 lg:px-16 lg:py-32">
-                <Revelar className="mx-auto max-w-2xl text-center">
+            <section className="px-6 py-24 text-center md:px-10 lg:px-16 lg:py-32">
+                <Revelar className="mx-auto max-w-2xl">
                     <p className="mb-8 font-display text-2xl font-bold uppercase leading-tight tracking-tight text-[#f5f0e8] sm:text-3xl">
                         Somos ingenieros
                         <br />
@@ -162,13 +162,11 @@ export default function NosotrosPage() {
                     <p className="mb-10 text-[15px] leading-relaxed text-white/55">
                         La IA propone, el ingeniero firma. Nunca al revés.
                     </p>
-                    <Link
-                        href="/registro"
-                        className="inline-flex h-12 items-center justify-center rounded-xl bg-[#f5f0e8] px-8 text-[15px] font-semibold text-[#1a120c] transition-colors duration-200 hover:bg-white"
-                    >
-                        Solicitar demo
-                    </Link>
                 </Revelar>
+                {/* El botón, fuera de Revelar, que esconde lo suyo hasta que llega el JavaScript. */}
+                <EnlaceEmpezar className="inline-flex h-12 items-center justify-center rounded-xl bg-[#f5f0e8] px-8 text-[15px] font-semibold text-[#1a120c] transition-colors duration-200 hover:bg-white">
+                    Empezar ahora
+                </EnlaceEmpezar>
             </section>
         </MarketingShell>
     );

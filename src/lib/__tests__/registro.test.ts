@@ -118,9 +118,9 @@ describe("mensaje de WhatsApp", () => {
     };
     const texto = (url: string | null) => decodeURIComponent((url ?? "").split("?text=")[1] ?? "");
 
-    it("sin plan, es el de siempre", () => {
+    it("sin plan, pide información (2026-12-30: ya no una demo)", () => {
         const msg = texto(buildWhatsAppUrl(base));
-        expect(msg.startsWith("Hola, quiero una demo de BitacorIA.")).toBe(true);
+        expect(msg.startsWith("Hola, quiero información de BitacorIA.")).toBe(true);
         expect(msg).not.toContain("Plan:");
     });
 
@@ -444,7 +444,7 @@ describe("la pantalla no dice que algo llegó si no llegó", () => {
     });
 });
 
-describe("botón de WhatsApp: hermano de Solicitar demo, en verde (opción B de Luis)", () => {
+describe("botón de WhatsApp: hermano de Enviar mis datos, en verde (opción B de Luis)", () => {
     const clases = (c: string) => new Set(c.split(/\s+/).filter(Boolean));
     const COLOR_CREMA = ["bg-[#f5f0e8]", "hover:bg-white"];
     const COLOR_VERDE = ["bg-[#25D366]", "hover:bg-[#3be07a]"];

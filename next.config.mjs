@@ -10,10 +10,11 @@ const nextConfig = {
     },
     async redirects() {
         return [
-            // /registro ya es una página real (el alta completa), así que aquí
+            // /registro es una página real (la hoja de contacto), así que aquí
             // no lleva redirect. Lo que sí sigue vivo es el enlace antiguo
-            // ?registro=1, que abría el modal: ahora va a la página.
-            { source: "/", has: [{ type: "query", key: "registro" }], destination: "/registro", permanent: false },
+            // ?registro=1, que abría el modal de alta: desde el 2026-12-30 va a
+            // /empezar, que es por donde ahora se empieza.
+            { source: "/", has: [{ type: "query", key: "registro" }], destination: "/empezar", permanent: false },
             // /esia dado de baja (la conferencia ya pasó) → manda a la landing.
             { source: "/esia", destination: "/", permanent: false },
             { source: "/esia/:path*", destination: "/", permanent: false },

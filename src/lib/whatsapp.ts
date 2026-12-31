@@ -56,7 +56,7 @@ export function armarMensaje(datos: LeadDatos): string {
     // por este mensaje.
     const plan = datos.plan;
     const lineas = [
-        plan ? `Hola, me interesa el plan ${plan.nombre} de BitacorIA.` : "Hola, quiero una demo de BitacorIA.",
+        plan ? `Hola, me interesa el plan ${plan.nombre} de BitacorIA.` : "Hola, quiero información de BitacorIA.",
         "",
         `Nombre: ${datos.nombre}`,
         `Correo: ${datos.email}`,
@@ -86,6 +86,16 @@ export function armarMensaje(datos: LeadDatos): string {
 export function buildWhatsAppUrl(datos: LeadDatos): string | null {
     if (!hasWhatsApp()) return null;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(armarMensaje(datos))}`;
+}
+
+/**
+ * "Agenda una llamada", en /empezar (2026-12-30): Juan Carlos lo dice al final del
+ * video, para quien todavía no se decide. Abre el chat con el mensaje escrito, sin
+ * pedir datos. null si no hay número: entonces la línea no sale.
+ */
+export function llamadaUrl(): string | null {
+    if (!hasWhatsApp()) return null;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero agendar una llamada para ver BitacorIA con mi equipo.")}`;
 }
 
 /**

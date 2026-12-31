@@ -125,6 +125,11 @@ export default function LogoMenu({
     /* Lockup horizontal (500x191): se mide por ancho y el alto sale solo.
        En slim debe caber en una barra de 48/56px de alto. */
     const tamLogo = variant === "pill" ? "w-36 lg:w-44" : "w-20 lg:w-24";
+    /* El PNG trae ~3 % de aire a cada lado: se le quita con un margen negativo
+       para que lo que se VE (no la caja) quede a plomo con lo de abajo. */
+    const aire = variant === "pill"
+        ? `-ml-[5px] ${aLaDerecha ? "lg:ml-0 lg:-mr-[5px]" : "lg:-ml-[6px]"}`
+        : `-ml-[3px] ${aLaDerecha ? "lg:ml-0 lg:-mr-[3px]" : ""}`;
     const visible = encima || abierto;
 
     return (
@@ -155,7 +160,7 @@ export default function LogoMenu({
                     width={500}
                     height={191}
                     priority
-                    className={`shrink-0 h-auto ${tamLogo}`}
+                    className={`shrink-0 h-auto ${tamLogo} ${aire}`}
                     style={{
                         filter:
                             "brightness(0) invert(1) sepia(1) saturate(0.3) hue-rotate(350deg) brightness(0.85)",

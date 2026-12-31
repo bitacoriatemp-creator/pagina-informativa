@@ -12,8 +12,9 @@ import { describe, expect, it } from "vitest";
  * producción sin que Luis viera el resultado. Este test es la parte mecánica
  * de la regla: ningún componente importa `loginUrl` ni escribe "Iniciar sesión"
  * como texto visible, y la barra (GlobalNavbar, LogoMenu) no enlaza a la app.
- * `loginUrl()` sigue existiendo en src/lib/appUrl.ts por si la decisión cambia;
- * lo que se prohíbe es usarlo desde la UI.
+ *
+ * Única excepción (JC, 2026-12-30; docs/DECISIONES.md): /empezar, con "Entrar con
+ * correo" en letra chica para quien ya tiene cuenta. En lo demás la regla sigue.
  */
 const RAIZ = resolve(__dirname, "../../..");
 const COMPONENTES = join(RAIZ, "components");
@@ -43,7 +44,7 @@ function sinComentarios(fuente: string): string {
         .replace(/^\s*\/\/.*$/gm, "");
 }
 
-describe("la landing no ofrece inicio de sesión", () => {
+describe("la landing no ofrece inicio de sesión, salvo en /empezar", () => {
     const archivos = [...archivosTsx(COMPONENTES), ...archivosTsx(APP)];
 
     it("encuentra los componentes (el test no está mirando una carpeta vacía)", () => {
@@ -52,9 +53,10 @@ describe("la landing no ofrece inicio de sesión", () => {
         expect(archivos.some((a) => a.endsWith("LogoMenu.tsx"))).toBe(true);
     });
 
-    it("ningún componente importa loginUrl", () => {
-        const culpables = archivos.filter((a) => /\bloginUrl\b/.test(sinComentarios(readFileSync(a, "utf8"))));
-        expect(culpables.map((a) => a.slice(RAIZ.length + 1))).toEqual([]);
+    it.each(["loginUrl", "googleLoginUrl"])("%s solo se usa en /empezar", (enlace) => {
+        const nombre = new RegExp(`\\b${enlace}\\b`);
+        const quienes = archivos.filter((a) => nombre.test(sinComentarios(readFileSync(a, "utf8"))));
+        expect(quienes.map((a) => a.slice(RAIZ.length + 1).replace(/\\/g, "/"))).toEqual(["app/empezar/Empezar.tsx"]);
     });
 
     it('ningún componente muestra "Iniciar sesión"', () => {

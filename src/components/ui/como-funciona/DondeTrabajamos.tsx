@@ -22,7 +22,7 @@ import { ANCLAS, DESCRIPCION_GLOBO, DONDE, OTRO_PAIS, PAIS_ACTIVO } from "@/lib/
    - Sin el letrero de normativas: el texto dice lo que la app sí hace
      (precios en pesos ajustados al estado y la pestaña de normativa).
    - Un solo llamado, en contorno: quien construye en otro país va a
-     la solicitud de demo (/registro).
+     la hoja de contacto (/registro).
    ══════════════════════════════════════════════════════════════ */
 
 export default function DondeTrabajamos() {

@@ -3,6 +3,97 @@
 Registro corto de decisiones de producto sobre la landing. Cada entrada dice qué se decidió,
 qué pasó antes y qué regla queda. Se lee antes de tocar cualquier elemento visible del sitio.
 
+## 2026-12-30 — Un solo botón en la portada y la página `/empezar`, con el video (JC, sin revisión de Luis)
+
+**Estado.** JC lo tuvo en local y pidió publicarlo ese mismo día ("sube a prod"). Como cambia los botones de
+la portada, la regla 1 del 12-09 pide que Luis lo vea antes en el Preview; esta vez no lo vio. Salió de la
+rama `wip/jc-embudo-vsl-2026-12-30`, sobre `3f13131`, junto con el cambio del registro de la app (allá,
+`docs/decisions/2026-12-30-final-del-registro.md`).
+
+**Decisión (JC).** "Quiero que en la landing page ya no esté de primeras crear la cuenta, deja solo 1 que
+diga «empezar ahora», luego dirígelos al VSL y a un lado, a la izquierda del video, el botón «quiero
+BitacorIA para mí / mi equipo»; ese botón debe ser el principal, y medio escondidos los botones ahora sí
+de entrar con Google o entrar con correo." Y también: "ya no habrá botón de «solicitar demo», quitaríamos
+esa parte de la landing".
+
+**Qué cambia.**
+- **Portada:** un solo botón, "Empezar ahora", hacia `/empezar`, y debajo "Gratis para probar con una
+  obra. No pedimos tarjeta." El carrusel, los titulares y sus animaciones de entrada siguen igual; el
+  botón entra con CSS y no con framer-motion, para que se vea aunque el JavaScript tarde o no llegue. El
+  de Nosotros tampoco lo espera.
+- **`/empezar` (nueva):** el video de Juan Carlos y, a su izquierda, el botón "Quiero BitacorIA para mí /
+  mi equipo", que abre el registro de la app con el plan gratis. Debajo, en letra chica, "Entrar con
+  Google" y "Entrar con correo" para quien ya tiene cuenta, y "Agenda una llamada", que abre WhatsApp: el
+  video la ofrece al final a quien todavía no se decide. En el teléfono el botón va justo debajo del video.
+  Sin menú ni pie, como `/registro`.
+- **El botón principal:** al pasar el cursor se abre una onda de puntos desde donde entra y se cierra
+  hacia donde sale. También la hace una vez cuando el video dice que le des clic y otra al terminar. Con
+  "reducir movimiento" solo cambia de color.
+- **El video:** corre solo y mudo, sin nada encima de la imagen; el primer clic lo pone desde el principio
+  y con voz. Los controles van debajo. No se repite. No lleva pista de subtítulos: lo que dice ya va
+  escrito en grande dentro del video, así que también se sigue sin sonido.
+- **Nosotros:** "Solicitar demo" pasa a "Empezar ahora". **Planes:** "Empezar Gratis" y "o empieza gratis"
+  van a `/empezar`. El enlace viejo `/?registro=1` también.
+- **`/registro` se queda, pero ya no habla de una demo:** es la hoja de contacto ("Cuéntanos de tu empresa",
+  botón "Enviar mis datos", mensaje "Hola, quiero información de BitacorIA."). Por ahí se pide Plus y
+  llegan el "Contactar" de Ultra y "¿Construyes en otro país?".
+
+**Portada alineada (JC, mismo día: "el hero lo siento ahora descuadrado").** Al quedar un solo botón, los
+tres bloques ya no cuadraban entre sí. Ahora el texto, el botón y la nota forman una columna del ancho de
+"INTELIGENTE." y van centrados a la altura de la tarjeta del demo; la orilla derecha de la tarjeta cae a
+plomo con la del logo, también en pantallas de más de 1600 px. En el teléfono el titular llena el ancho y el
+botón se ve sin deslizar desde 360×640. El logo pasa a la izquierda y el menú a la derecha en teléfono y
+tableta (antes, los dos a la derecha). La regla vive en `.hero-grid` (`globals.css`), que sí cambia.
+
+**Quien ya tiene su cuenta abierta entra directo (JC, mismo día).** "Una ruta muchísimo más corta para los que
+ya tienen cuenta pagando […] que entre solo dando en empezar y ya esté dentro de la app". Los cuatro botones
+que van a `/empezar` (portada, Nosotros y los dos gratis de Planes) usan `EnlaceEmpezar`: si el navegador trae
+el aviso `bitacoria_cuenta` que deja la app, van a `/dashboard`; si no, a `/empezar`. En la portada la nota
+cambia a "Ya tienes cuenta: entras directo a tus obras."
+- La página **solo mira si el aviso está**; no lo lee, no lo guarda y no abre sesión: la app decide. Es la
+  misma cookie que ya describe el Aviso de Privacidad, así que ese texto no cambia.
+- El HTML sale siempre con `/empezar`, para todos igual; el cambio ocurre en el navegador al cargar.
+- Límite: el aviso dura 7 días desde el último uso y se borra al cerrar sesión. En un equipo nuevo se entra
+  una vez con Google o correo desde `/empezar`.
+- **Depende de la app:** hasta el 30-12-2026 el aviso se quedaba en `app.bitacoria.com` y la página no lo veía,
+  porque `NEXT_PUBLIC_COOKIE_DOMAIN` nunca se puso en Vercel. Desde ese día la app lleva `.bitacoria.com` en su
+  código. Quien ya tenía la sesión abierta tiene el atajo después de abrir la app una vez con la versión nueva.
+
+**Qué había antes.** En la portada: "Continuar con Google", "Continuar con correo", la línea legal y
+"¿Quieres que te lo mostremos en vivo? Solicita una demo". Los dos caminos gratis de Planes abrían el
+registro de la app sin pasar por ninguna otra página. `/registro` decía "Solicita tu demo", con el botón
+"Solicitar demo" y "Demo en vivo sobre tu obra. Veinte minutos…".
+
+**Qué reglas de Luis toca.**
+- **12-09, sin inicio de sesión:** `/empezar` sí tiene "Entrar con correo", hacia `/auth`. Es la única
+  excepción; la barra sigue sin enlazar a la app.
+- **13-11, botones sin sombra, sin brillo y sin flecha:** la excepción es solo el botón principal de
+  `/empezar`. Los demás siguen la regla.
+- **03-12, Google directo a la lista de cuentas:** el enlace sigue siendo directo, pero se muda de la
+  portada a `/empezar` y dice "Entrar con Google". Va con `mode=login` y sin plan: si Google no abre, la
+  app ofrece iniciar sesión y no las preguntas del registro. La app lo entiende desde su cambio del mismo
+  día; la versión anterior lo ignora, así que da igual cuál se publique primero.
+- **04-12, "Solicita una demo" más grande en la portada:** se quita.
+
+**Qué no cambia.** Los botones de pago de Planes, con su plan y su ciclo; lo que se manda al servidor
+(rutas, campos y la acción de la verificación); y los Términos y el Aviso, que todavía nombran la demo.
+
+**Regla que queda.**
+1. La portada lleva un solo botón, y va a `/empezar`.
+2. El inicio de sesión (`loginUrl` y `googleLoginUrl`) solo se enlaza desde `/empezar`.
+3. El video y su portada llevan versión en el nombre (`vsl-bitacoria-vN.mp4`,
+   `vsl-bitacoria-poster-vN.jpg`). Al cambiar el video se vuelve a medir `SEGUNDO_BOTON` en `Empezar.tsx`.
+   Un video sin letras en la imagen necesita su pista de subtítulos.
+4. Ni la portada, ni Nosotros ni `/registro` ofrecen una demo.
+
+Lo vigilan `src/components/ui/__tests__/empezar.test.ts`, `sinInicioDeSesion.test.ts` y `planes.test.ts`.
+
+**Falta.** Verlo en teléfono de verdad (iPhone con Safari y Android con Chrome): se probó con un navegador
+que los imita.
+
+**Vuelta atrás.** "Promote to Production" del deploy de `3f13131` en Vercel, o `git revert` del commit, sin
+forzar. La app puede quedarse como está: su registro funciona igual con la portada de antes.
+
 ## 2026-12-27 — El demo de Smart Concepts de la portada es el del análisis de precio unitario (JC, sin revisión de Luis)
 
 **Decisión (JC).** "Sustitúyelo ya por el que está en la landing page en el hero". Se publica sin
@@ -441,6 +532,7 @@ quién va dirigida la página: prospectos, no usuarios.
    `src/lib/appUrl.ts` por si algún día cambia la decisión, pero ningún componente lo usa. El test
    `src/components/ui/__tests__/sinInicioDeSesion.test.ts` revienta si alguien vuelve a importarlo,
    escribe "Iniciar sesión" en un componente, o mete `appUrl`/`app.bitacoria.com` en la barra.
+   (2026-12-30, JC: única excepción, "Entrar con correo" en `/empezar`; ver esa entrada.)
 3. Antes de un despliegue, se mira la página **como la ve un cliente**, en producción, no solo el
    CI. El CI verde de este repo no cubre lo que se ve.
 

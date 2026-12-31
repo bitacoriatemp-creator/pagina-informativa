@@ -11,6 +11,8 @@
                                              → plan de pago con su ciclo
      /auth/google?plan=<plan>                → directo a la lista de cuentas
                                                de Google (2026-12-03)
+     /auth/google?mode=login                 → lo mismo, para quien ya tiene
+                                               cuenta (2026-12-30)
 
    `plan`: draft | resident | manager | executive | project_license.
    `billing` solo viaja con los planes de suscripción; Draft es gratis y
@@ -42,7 +44,8 @@ export function appUrl(path: string, params?: Record<string, string | undefined>
     return `${APP_URL}${path}${query ? `?${query}` : ""}`;
 }
 
-/** Pantalla de inicio de sesión de la app. */
+/** Pantalla de inicio de sesión de la app. Solo la enlaza /empezar, en "Entrar con correo"
+ *  (JC, 2026-12-30); en lo demás sigue la regla de Luis: la página no ofrece iniciar sesión. */
 export function loginUrl(): string {
     return appUrl("/auth");
 }
@@ -61,12 +64,13 @@ export function registerUrl(plan?: PlanKey, billing?: BillingCycle): string {
 }
 
 /**
- * "Continuar con Google" (Luis, 2026-12-03): directo a la lista de cuentas de
- * Google, sin pasar por el alta. El viaje a Google solo lo puede armar la app
- * (su llave de un solo uso vive en app.bitacoria.com), así que www abre la
+ * Google con un plan elegido (Luis, 2026-12-03): directo a la lista de cuentas
+ * de Google, sin pasar por el alta. El viaje a Google solo lo puede armar la
+ * app (su llave de un solo uso vive en app.bitacoria.com), así que www abre la
  * entrada /auth/google de la app y ella reemplaza la página por Google. La
  * cuenta que ya existe entra directo; la nueva contesta el cuestionario de
- * alta al volver de Google, antes de crearse.
+ * alta al volver de Google, antes de crearse. Era el "Continuar con Google"
+ * del hero; desde el 2026-12-30 ninguna pantalla lo enlaza.
  */
 export function googleUrl(plan?: PlanKey, billing?: BillingCycle): string {
     const conCiclo = plan !== undefined && PLANES_SUSCRIPCION.includes(plan);
@@ -74,4 +78,14 @@ export function googleUrl(plan?: PlanKey, billing?: BillingCycle): string {
         plan,
         billing: conCiclo ? billing : undefined,
     });
+}
+
+/**
+ * "Entrar con Google", en /empezar (JC, 2026-12-30): el mismo viaje, para quien
+ * ya tiene cuenta. Con `mode=login`, si Google no abre, la app ofrece iniciar
+ * sesión con el correo; sin él, manda a las preguntas del registro. No lleva
+ * plan: para entrar no hace falta.
+ */
+export function googleLoginUrl(): string {
+    return appUrl("/auth/google", { mode: "login" });
 }

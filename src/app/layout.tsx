@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     locale: "es_MX",
     title: "BitacorIA — Inteligencia de Campo para Construcción",
     description:
-      "Bitácoras, catálogos de conceptos y estimaciones de obra con IA. Regístrate y agenda tu demo.",
+      "Bitácoras, catálogos de conceptos y estimaciones de obra con IA. Empieza gratis con una obra tuya.",
     images: [
       {
         url: "/images/og-image.jpg",

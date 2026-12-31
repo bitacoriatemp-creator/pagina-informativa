@@ -44,8 +44,8 @@ const FONDO_MENU = "#060302";
 
 /* ── Sin botones hacia la app en la barra ──
    La barra es solo el logo y su menú. El embudo hacia la app vive donde el
-   usuario ya está leyendo: "Continuar con Google" (directo a Google) y el correo del hero abren
-   el alta, y cada plan tiene su botón. Hasta el 5 de septiembre de 2026 hubo
+   usuario ya está leyendo: "Empezar ahora", en el hero, lleva a /empezar (ahí están el registro y
+   las entradas con Google y con correo), y cada plan tiene su botón. Hasta el 5 de septiembre de 2026 hubo
    aquí un "Acceder" (la encuesta de /registro); del 9 al 12, "Iniciar sesión"
    y "Empezar gratis" hacia app.bitacoria.com, puestos dentro del PR de enlaces
    a la app sin que Luis viera el resultado. Los quitó los dos: la landing
@@ -55,9 +55,11 @@ const FONDO_MENU = "#060302";
    no vuelva a enlazar a la app. */
 
 export default function GlobalNavbar() {
-    /* La marca va a la derecha SOLO en la home: allí el hero deja libre ese
-       lado. En las demás páginas la foto ocupa la derecha, así que pasa a la
-       izquierda —y con ella la flecha y el lado por el que abre el panel. */
+    /* La marca va a la derecha SOLO en la home y en computadora: allí el hero deja
+       libre ese lado. En las demás páginas la foto ocupa la derecha, así que pasa a
+       la izquierda —y con ella la flecha y el lado por el que abre el panel. En
+       celular y tableta va siempre a la izquierda, con el menú en el otro extremo
+       (JC 2026-12-30: juntos a la derecha, la cabecera se veía cargada a un lado). */
     const enHome = usePathname() === "/";
     const lado = enHome ? "derecha" : "izquierda";
 
@@ -181,9 +183,10 @@ export default function GlobalNavbar() {
             <motion.nav
                 /* Sin pastilla: la marca va suelta sobre el hero, alineada con el
                    titular. Toda la navegación vive dentro del menú del logo. */
-                /* Mismo padding que .hero-grid (px-6 / md:px-10 / lg:px-16) para
-                   que la marca quede a plomo con el titular. */
-                className={`fixed top-4 left-0 right-0 z-50 px-6 md:px-10 lg:top-6 ${enHome ? "lg:px-16" : "lg:px-10"}`}
+                /* Mismos márgenes que .hero-grid (px-6 / md:px-10 / lg:px-16 y, en
+                   pantallas anchas, su tope de 1600 px) para que la marca quede a
+                   plomo con el titular en el teléfono y con el demo en computadora. */
+                className={`fixed top-4 left-0 right-0 z-50 px-6 md:px-10 lg:top-6 ${enHome ? "lg:px-[max(4rem,calc(50%_-_736px))]" : "lg:px-10"}`}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{
                     opacity: isScrolled ? 0 : 1,
@@ -194,7 +197,7 @@ export default function GlobalNavbar() {
                 style={{ pointerEvents: isScrolled ? "none" : "auto" }}
                 aria-hidden={isScrolled}
             >
-                <div className={`flex w-full items-center gap-3 ${enHome ? "justify-end" : "justify-between"}`}>
+                <div className={`flex w-full items-center justify-between gap-3 ${enHome ? "lg:justify-end" : ""}`}>
                     {/* El logo ES la navegación: enlaces, cuenta y todo lo demás
                         viven dentro de su menú (ver LogoMenu). */}
                     <LogoMenu
@@ -224,7 +227,7 @@ export default function GlobalNavbar() {
                 aria-hidden={!isScrolled}
             >
                 <div
-                    className={`flex items-center gap-3 h-12 md:h-14 px-6 md:px-10 ${enHome ? "lg:px-16 justify-end" : "lg:px-10 justify-between"}`}
+                    className={`flex items-center justify-between gap-3 h-12 md:h-14 px-6 md:px-10 ${enHome ? "lg:px-[max(4rem,calc(50%_-_736px))] lg:justify-end" : "lg:px-10"}`}
                     style={{
                         background: "rgba(8, 4, 2, 0.88)",
                         backdropFilter: "blur(20px)",

@@ -213,8 +213,28 @@ describe("la tarjeta de Plus (2026-11-13, Luis)", () => {
         expect(SECTION).not.toMatch(/registerUrl\(\s*["']plus["']/);
         expect(SECTION).toContain('solicitudPlanUrl("plus", billing)');
         // Y debajo, la salida al plan gratis.
-        expect(SECTION).toContain('href={registerUrl("draft")}');
-        expect(SECTION).toContain("o empieza gratis");
+        expect(SECTION).toMatch(/<EnlaceEmpezar className="[^"]*">\s*o empieza gratis\s*<\/EnlaceEmpezar>/);
+    });
+});
+
+describe("a dónde va cada botón (2026-12-30, JC)", () => {
+    const visible = textoVisible(SECTION);
+
+    it("los dos caminos gratis pasan por /empezar, como el hero", () => {
+        // EnlaceEmpezar lleva a /empezar, o directo a la app a quien ya tiene su cuenta abierta (empezar.test.ts).
+        expect(visible.match(/<EnlaceEmpezar\b/g) ?? []).toHaveLength(2);
+        expect(visible).toMatch(
+            /plan\.planKey === "draft" \? \(\s*<EnlaceEmpezar\b[\s\S]{0,300}?\{plan\.cta\}\s*<\/EnlaceEmpezar>/,
+        );
+        expect(visible).not.toContain('registerUrl("draft")');
+    });
+
+    it("los de pago no cambian: van al alta con su plan y su ciclo", () => {
+        // Los tres: el recomendado (Max), el doble de Ultra y el de Pro.
+        expect(visible.match(/href=\{registerUrl\(plan\.planKey, billing\)\}/g) ?? []).toHaveLength(3);
+        expect(visible).toContain('href={registerUrl("project_license")}');
+        expect(visible).toContain('href={solicitudPlanUrl("plus", billing)}');
+        expect(visible).toMatch(/<Link\s+href="\/registro"[\s\S]{0,300}?Contactar\s*<\/Link>/);
     });
 });
 
@@ -270,6 +290,13 @@ describe("el copy no promete lo que no existe", () => {
         "src/components/ui/como-funciona/PasosGenerales.tsx",
         "src/components/ui/como-funciona/DondeTrabajamos.tsx",
         "src/lib/comoFunciona/general.ts",
+        // JC 2026-12-30: el recorrido nuevo de entrada.
+        "src/app/empezar/page.tsx",
+        "src/app/empezar/Empezar.tsx",
+        "src/app/empezar/VideoVsl.tsx",
+        "src/app/empezar/BotonQuiero.tsx",
+        "src/app/empezar/onda.ts",
+        "src/components/ui/GoogleG.tsx",
     ];
 
     it.each(SECCIONES)("%s no trae ninguna promesa sin respaldo", (ruta) => {

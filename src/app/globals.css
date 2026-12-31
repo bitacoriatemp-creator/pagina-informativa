@@ -833,12 +833,23 @@
    tablet (82x46px en 768). En una columna el orden es
    gancho → prueba → petición: copy, demo, y al final el registro.
 
-   En >=1024 las columnas son FLUIDAS (44/56), no un ancho fijo:
+   En >=1024 las columnas son FLUIDAS (43/57), no un ancho fijo:
    así el video crece con la pantalla en vez de recibir las sobras.
-   44/56 es justo la proporción que ya tenía el escritorio a 1440,
-   de modo que ahí no cambia nada.
+
+   JC 2026-12-30, "el hero lo siento descuadrado": con un solo botón, el
+   texto quedaba arriba, el botón lejos y el video más abajo. Ahora:
+   - --hero-letra es el tamaño del titular e "INTELIGENTE." mide 7.5 veces
+     eso, que es el ancho del bloque: titular, texto y botón comparten los
+     dos bordes. En el teléfono, los mismos bordes que el video.
+   - En >=1024 texto y botón van juntos y centrados con el video: los dos
+     renglones reparten lo que sobra y cada parte se pega al centro.
+   - El video llega al margen derecho: la columna de sonido (40 px) cuelga
+     en el margen. Arriba lleva 40 px, lo mismo que miden sus puntos abajo,
+     para que lo que se centre sea el video.
    ═══════════════════════════════════════════════════════════════ */
 .hero-grid {
+  --hero-letra: calc((100vw - 48px) / 7.5);
+  --hero-bloque: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
@@ -846,20 +857,55 @@
     "demo"
     "cta";
   align-content: start;
+  justify-items: center;
+}
+
+@media (min-width: 640px) {
+  .hero-grid {
+    --hero-letra: clamp(3.5rem, 8.6vw, 4.75rem);
+    --hero-bloque: calc(var(--hero-letra) * 7.5);
+  }
 }
 
 @media (min-width: 1024px) {
   .hero-grid {
+    --hero-letra: clamp(2.75rem, 4.6vw, 4.5rem);
     grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
     grid-template-areas:
       "copy demo"
       "cta  demo";
+    column-gap: clamp(2rem, 4vw, 4rem);
+    justify-items: start;
   }
 }
 
-.hero-area-copy { grid-area: copy; }
-.hero-area-demo { grid-area: demo; }
-.hero-area-cta  { grid-area: cta; }
+.hero-area-copy {
+  grid-area: copy;
+  width: min(100%, var(--hero-bloque));
+}
+.hero-area-demo {
+  grid-area: demo;
+  width: 100%;
+  max-width: 56rem;
+  margin-top: 1.25rem;
+}
+.hero-area-cta {
+  grid-area: cta;
+  width: min(100%, var(--hero-bloque));
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-area-copy { align-self: end; }
+  .hero-area-cta { align-self: start; margin-top: 1.75rem; }
+  .hero-area-demo {
+    align-self: center;
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-top: 0;
+    padding-top: 40px;
+  }
+}
 
 /* ═══════════════════════════════════════════════════════════════
    HERO LIQUID GLASS — fondo del hero (ver HeroLiquidGlass.tsx)

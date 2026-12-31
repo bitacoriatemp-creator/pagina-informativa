@@ -13,7 +13,7 @@
 const botonForma =
     "flex h-12 w-full items-center justify-center rounded-xl text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c39767]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0604]";
 
-/** "Solicitar demo" y el correo cuando no hay WhatsApp. */
+/** "Enviar mis datos" y el correo cuando no hay WhatsApp. */
 export const botonCrema = `${botonForma} bg-[#f5f0e8] text-[#1a120c] hover:bg-white disabled:opacity-60`;
 
 /** WhatsApp: la misma forma, con espacio para el icono. Es un enlace, así que

@@ -75,7 +75,7 @@ export interface PasoGeneral {
 export const PASOS_GENERALES: readonly PasoGeneral[] = [
     {
         titulo: "Crea tu cuenta",
-        // HeroHybrid: "Continuar con Google" y "Continuar con correo" abren el alta con Draft ya elegido.
+        // /empezar: el botón principal abre el alta con Draft ya elegido, y ahí se elige Google o correo.
         texto: "Con Google o con tu correo. Empiezas en el plan gratis.",
     },
     {
@@ -140,7 +140,7 @@ export const PAIS_ACTIVO = { codigo: "mx", nombre: "México" } as const;
 /** Leyenda del globo para lectores de pantalla (el lienzo va oculto). */
 export const DESCRIPCION_GLOBO = "Globo de puntos con México resaltado en bronce.";
 
-/** La pregunta para quien construye fuera de México: va a la solicitud de demo. */
+/** La pregunta para quien construye fuera de México: va a la hoja de contacto. */
 export const OTRO_PAIS = { texto: "¿Construyes en otro país? Cuéntanos", href: "/registro" } as const;
 
 /* ═══ 4. Cierre ═══ */
